@@ -7,6 +7,42 @@
   <meta name="description" content="شحن شدات ببجي العالمية بالـ ID فوراً من 65 جنيه، وجواهر فري فاير، FC Points فيفا، بيس، كول اوف ديوتي وموبايل ليجندز، وشراء الشعبية والجحفلة. أسعار بالجنيه المصري وتسليم لحظي." />
   <link rel="canonical" href="https://sg-store-official.github.io/" />
   <meta name="theme-color" content="#090A0F" />
+
+  <!-- ================================================================
+       SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
+       ================================================================
+       كل حاجة ليها علاقة بالبونص بتتظبط من هنا وبس:
+       - enabled: true = البونص شغال لحد تاريخ الانتهاء، false = وقف البونص فوراً.
+       - endsAt: تاريخ وساعة انتهاء الحدث بتوقيت القاهرة (+02:00).
+         أول ما اللحظة دي تعدي، الصفحة بتشيل البونص والعدّاد لوحدها وبتعرض الشدات الأساسية بس.
+       - bonusByPackage: قيمة البونص بالشدات لكل باقة (المفتاح هو id الباقة).
+       بعد كده مفيش أي حاجة تانية في الصفحة محتاجة تعديل.
+       ================================================================ -->
+  <script>
+    window.SG_BONUS_EVENT = {
+      enabled: true,
+      endsAt: '2027-01-01T23:59:59+02:00',
+      bonusByPackage: {
+        'uc-1': 60,
+        'uc-2': 60,
+        'uc-3': 60,
+        'uc-4': 180,
+        'uc-5': 180,
+        'uc-6': 180,
+        'uc-7': 480,
+        'uc-8': 480,
+        'uc-9': 480,
+        'uc-10': 480,
+        'uc-11': 480,
+        'uc-12': 1080,
+        'uc-13': 1080,
+        'uc-14': 1980,
+        'uc-15': 1980,
+        'uc-16': 1980,
+        'uc-17': 1980,
+      },
+    };
+  </script>
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -225,35 +261,56 @@
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-8 space-y-4">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-black">
-            <span>🔥 عرض لفترة محدودة</span>
-            <span class="text-slate-400">•</span>
-            <span>ينتهي يوم 1/1</span>
+          <!-- حالة الحدث شغال -->
+          <div id="heroEventCopy" class="space-y-4">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-black">
+              <span>🔥 عرض لفترة محدودة</span>
+              <span class="text-slate-400">•</span>
+              <span id="eventPillDate">ينتهي يوم 1/1</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              حدث هدايا الشراء رجع تاني!
+              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
+                دلوقتي بتاخد شدات أكتر بكتير من الأول
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
+              للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span id="eventParaDate" class="text-amber-300 font-black">1/1</span>.
+              اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> بأقوى الأسعار في مصر، ومتاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
+            </p>
+
+            <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-3.5 sm:p-4 flex items-start gap-3">
+              <span class="text-xl shrink-0">⚠️</span>
+              <p class="text-xs sm:text-sm font-black text-amber-200 leading-relaxed">
+                ملحوظة مهمة: بتستلم الشدات الأساسية فوراً، وبتستلم <span class="underline decoration-amber-400">الزيادة الإضافية (+)</span> من داخل اللعبة من <span class="text-white">حدث هدايا الشراء</span>.
+              </p>
+            </div>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-            حدث هدايا الشراء رجع تاني!
-            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
-              دلوقتي بتاخد شدات أكتر بكتير من الأول
-            </span>
-          </h1>
+          <!-- حالة الحدث خلص: شدات أساسية بس -->
+          <div id="heroBaseCopy" class="space-y-4 hidden">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric/15 border border-electric/40 text-electric text-xs sm:text-sm font-black">
+              <span>⚡ شحن فوري بالـ ID</span>
+            </div>
 
-          <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
-            للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span class="text-amber-300 font-black">1/1</span>.
-            اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> بأقوى الأسعار في مصر، ومتاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
-          </p>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              اشحن شدات ببجي العالمية UC
+              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
+                بأرخص سعر في مصر
+              </span>
+            </h1>
 
-          <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-3.5 sm:p-4 flex items-start gap-3">
-            <span class="text-xl shrink-0">⚠️</span>
-            <p class="text-xs sm:text-sm font-black text-amber-200 leading-relaxed">
-              ملحوظة مهمة: بتستلم الشدات الأساسية فوراً، وبتستلم <span class="underline decoration-amber-400">الزيادة الإضافية (+)</span> من داخل اللعبة من <span class="text-white">حدث هدايا الشراء</span>.
+            <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
+              اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> واستلم الشدات الأساسية فوراً، ومتاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
             </p>
           </div>
         </div>
 
         <div class="lg:col-span-4 space-y-4">
-          <div class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 sm:p-5 text-center space-y-3">
-            <div class="text-xs font-black text-electric uppercase tracking-wider">
+          <div id="eventCountdownCard" class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 sm:p-5 text-center space-y-3">
+            <div id="eventCountdownLabel" class="text-xs font-black text-electric uppercase tracking-wider">
               الوقت المتبقي على انتهاء الحدث (1/1)
             </div>
             <div id="countdownGrid" dir="ltr" class="grid grid-cols-4 gap-2 num-tabular">
@@ -475,7 +532,7 @@
               <span>أسعار شحن ببجي العالمية 🆔</span>
               <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">17 باقة</span>
             </h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+            <p id="pubgTabSubtitle" class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
               الشحن عن طريق الـ ID فقط — الزيادة تُستلم من حدث هدايا الشراء داخل اللعبة
             </p>
           </div>
@@ -1221,24 +1278,26 @@
     // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
     const ORDER_ENDPOINT = '';
 
+    // البونص مش مكتوب هنا — قيمته بتتقرأ من SG_BONUS_EVENT اللي في أول الملف.
+    // baseTag = اللافتة اللي تظهر لما الحدث يخلص (لو مختلفة عن tag).
     const PUBG_UC_PACKAGES = [
-      { id: 'uc-1', base: 60, bonus: 60, extraGift: false, price: 65, tag: 'بداية سريعة' },
-      { id: 'uc-2', base: 120, bonus: 60, extraGift: false, price: 125, tag: '' },
-      { id: 'uc-3', base: 180, bonus: 60, extraGift: false, price: 180, tag: '' },
-      { id: 'uc-4', base: 325, bonus: 180, extraGift: false, price: 260, tag: 'الأكثر طلباً 🔥' },
-      { id: 'uc-5', base: 385, bonus: 180, extraGift: false, price: 320, tag: '' },
-      { id: 'uc-6', base: 445, bonus: 180, extraGift: false, price: 380, tag: '' },
-      { id: 'uc-7', base: 660, bonus: 480, extraGift: false, price: 520, tag: 'الرويال باس 👑' },
-      { id: 'uc-8', base: 720, bonus: 480, extraGift: false, price: 580, tag: '' },
-      { id: 'uc-9', base: 985, bonus: 480, extraGift: false, price: 810, tag: '' },
-      { id: 'uc-10', base: 1045, bonus: 480, extraGift: false, price: 850, tag: '' },
-      { id: 'uc-11', base: 1320, bonus: 480, extraGift: false, price: 1040, tag: '' },
-      { id: 'uc-12', base: 1800, bonus: 1080, extraGift: false, price: 1300, tag: 'بونص ضخم ⚡' },
-      { id: 'uc-13', base: 1920, bonus: 1080, extraGift: false, price: 1420, tag: '' },
-      { id: 'uc-14', base: 3850, bonus: 1980, extraGift: false, price: 2600, tag: 'VIP ⭐', vip: true },
-      { id: 'uc-15', base: 4175, bonus: 1980, extraGift: false, price: 2860, tag: 'VIP ⭐', vip: true },
-      { id: 'uc-16', base: 8100, bonus: 1980, extraGift: false, price: 5200, tag: 'VIP MAX 💎', vip: true },
-      { id: 'uc-17', base: 16200, bonus: 1980, extraGift: true, price: 10400, tag: 'الباقة الملكية + 🎁', vip: true },
+      { id: 'uc-1', base: 60, extraGift: false, price: 65, tag: 'بداية سريعة' },
+      { id: 'uc-2', base: 120, extraGift: false, price: 125, tag: '' },
+      { id: 'uc-3', base: 180, extraGift: false, price: 180, tag: '' },
+      { id: 'uc-4', base: 325, extraGift: false, price: 260, tag: 'الأكثر طلباً 🔥' },
+      { id: 'uc-5', base: 385, extraGift: false, price: 320, tag: '' },
+      { id: 'uc-6', base: 445, extraGift: false, price: 380, tag: '' },
+      { id: 'uc-7', base: 660, extraGift: false, price: 520, tag: 'الرويال باس 👑' },
+      { id: 'uc-8', base: 720, extraGift: false, price: 580, tag: '' },
+      { id: 'uc-9', base: 985, extraGift: false, price: 810, tag: '' },
+      { id: 'uc-10', base: 1045, extraGift: false, price: 850, tag: '' },
+      { id: 'uc-11', base: 1320, extraGift: false, price: 1040, tag: '' },
+      { id: 'uc-12', base: 1800, extraGift: false, price: 1300, tag: 'بونص ضخم ⚡', baseTag: '' },
+      { id: 'uc-13', base: 1920, extraGift: false, price: 1420, tag: '' },
+      { id: 'uc-14', base: 3850, extraGift: false, price: 2600, tag: 'VIP ⭐', vip: true },
+      { id: 'uc-15', base: 4175, extraGift: false, price: 2860, tag: 'VIP ⭐', vip: true },
+      { id: 'uc-16', base: 8100, extraGift: false, price: 5200, tag: 'VIP MAX 💎', vip: true },
+      { id: 'uc-17', base: 16200, extraGift: true, price: 10400, tag: 'الباقة الملكية + 🎁', baseTag: 'الباقة الملكية', vip: true },
     ];
 
     const POP_CASH_ITEMS = [
@@ -1516,16 +1575,114 @@
       );
     }
 
-    function updateEventCountdown() {
-      const now = new Date();
-      let targetYear = now.getFullYear();
-      let deadline = new Date(targetYear, 0, 1, 23, 59, 59);
+    // ===== حدث هدايا الشراء: كل القيم بتتقرأ من SG_BONUS_EVENT اللي في أول الملف =====
+    const SG_EVENT_TAB_SUBTITLE = 'الشحن عن طريق الـ ID فقط — الزيادة تُستلم من حدث هدايا الشراء داخل اللعبة';
+    const SG_BASE_TAB_SUBTITLE = 'الشحن عن طريق الـ ID فقط — الشدات الأساسية بتوصل فوراً على حسابك';
+    let sgCountdownTimer = null;
+    let sgLastAppliedActive = null;
 
-      if (now > deadline) {
-        deadline = new Date(targetYear + 1, 0, 1, 23, 59, 59);
+    function sgBonusConfig() {
+      return (typeof window !== 'undefined' && window.SG_BONUS_EVENT) || {};
+    }
+
+    function sgEventEndsAt() {
+      const raw = sgBonusConfig().endsAt;
+      const ts = raw ? new Date(raw).getTime() : NaN;
+      return isFinite(ts) ? ts : null;
+    }
+
+    function isPurchaseGiftActive() {
+      const cfg = sgBonusConfig();
+      if (cfg.enabled === false) return false;
+      const ends = sgEventEndsAt();
+      if (ends === null) return false;
+      return Date.now() < ends;
+    }
+
+    function sgBonusFor(pkg) {
+      if (!pkg || !isPurchaseGiftActive()) return 0;
+      const map = sgBonusConfig().bonusByPackage || {};
+      const value = map[pkg.id];
+      if (value === undefined) {
+        if (window.console && console.warn) {
+          console.warn('SG STORE: مفيش بونص متسجل للباقة ' + pkg.id + ' جوه SG_BONUS_EVENT');
+        }
+        return 0;
+      }
+      const bonus = Number(value);
+      return isFinite(bonus) && bonus > 0 ? bonus : 0;
+    }
+
+    function sgEventDateLabel() {
+      const ends = sgEventEndsAt();
+      if (ends === null) return '';
+      const d = new Date(ends);
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Cairo',
+          day: 'numeric',
+          month: 'numeric',
+        }).formatToParts(d);
+        const day = parts.find((part) => part.type === 'day');
+        const month = parts.find((part) => part.type === 'month');
+        if (day && month) return Number(day.value) + '/' + Number(month.value);
+      } catch (e) {}
+      return d.getDate() + '/' + (d.getMonth() + 1);
+    }
+
+    function stopEventCountdown() {
+      if (sgCountdownTimer !== null) {
+        clearInterval(sgCountdownTimer);
+        sgCountdownTimer = null;
+      }
+    }
+
+    // بتظبط كل حاجة ليها علاقة بالبونص: الهيرو، العدّاد، ولافتة قسم ببجي
+    function applyPurchaseGiftState() {
+      const active = isPurchaseGiftActive();
+      const dateLabel = sgEventDateLabel();
+
+      const eventCopy = document.getElementById('heroEventCopy');
+      const baseCopy = document.getElementById('heroBaseCopy');
+      const countdownCard = document.getElementById('eventCountdownCard');
+      const pillDate = document.getElementById('eventPillDate');
+      const paraDate = document.getElementById('eventParaDate');
+      const countdownLabel = document.getElementById('eventCountdownLabel');
+      const tabSubtitle = document.getElementById('pubgTabSubtitle');
+
+      if (eventCopy) eventCopy.classList.toggle('hidden', !active);
+      if (baseCopy) baseCopy.classList.toggle('hidden', active);
+      if (countdownCard) countdownCard.classList.toggle('hidden', !active);
+      if (dateLabel) {
+        if (pillDate) pillDate.textContent = 'ينتهي يوم ' + dateLabel;
+        if (paraDate) paraDate.textContent = dateLabel;
+        if (countdownLabel) countdownLabel.textContent = 'الوقت المتبقي على انتهاء الحدث (' + dateLabel + ')';
+      }
+      if (tabSubtitle) tabSubtitle.textContent = active ? SG_EVENT_TAB_SUBTITLE : SG_BASE_TAB_SUBTITLE;
+
+      if (!active) {
+        stopEventCountdown();
+        ['cdDays', 'cdHours', 'cdMinutes', 'cdSeconds'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '00';
+        });
       }
 
-      const diff = Math.max(0, deadline.getTime() - now.getTime());
+      const changed = sgLastAppliedActive !== active;
+      sgLastAppliedActive = active;
+      if (changed) {
+        renderPubgPackages();
+        if (typeof window.sgRefreshOrderOptions === 'function') window.sgRefreshOrderOptions();
+      }
+    }
+
+    function updateEventCountdown() {
+      if (!isPurchaseGiftActive()) {
+        applyPurchaseGiftState();
+        return;
+      }
+
+      const diff = Math.max(0, sgEventEndsAt() - Date.now());
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
@@ -1551,10 +1708,11 @@
 
       const filtered = PUBG_UC_PACKAGES.filter((pkg) => {
         if (!query) return true;
-        const total = pkg.base + pkg.bonus;
+        const bonus = sgBonusFor(pkg);
+        const total = pkg.base + bonus;
         return (
           String(pkg.base).includes(query) ||
-          String(pkg.bonus).includes(query) ||
+          (bonus > 0 && String(bonus).includes(query)) ||
           String(total).includes(query) ||
           String(pkg.price).includes(query)
         );
@@ -1570,30 +1728,43 @@
       }
 
       grid.innerHTML = filtered.map((pkg) => {
-        const totalUc = pkg.base + pkg.bonus;
+        const bonus = sgBonusFor(pkg);
+        const hasBonus = bonus > 0;
+        const totalUc = pkg.base + bonus;
+        const tagText = hasBonus ? pkg.tag : (pkg.baseTag !== undefined ? pkg.baseTag : pkg.tag);
         const cardBorder = pkg.vip
           ? 'border-amber-500/40 vip-card bg-gradient-to-b from-cardDark to-[#17130D]'
           : 'border-slate-800 bg-cardDark';
 
-        const badgeHtml = pkg.tag
-          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${pkg.tag}</span>`
+        const badgeHtml = tagText
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${tagText}</span>`
           : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">شحن ID 🆔</span>`;
+
+        const giftChip = hasBonus
+          ? `<span class="text-xs font-black text-amber-400 num-tabular">+${bonus} هدية</span>`
+          : '';
+
+        const bonusInline = hasBonus
+          ? ' <span class="text-amber-400">+ ' + bonus + (pkg.extraGift ? ' + 🎁' : '') + '</span>'
+          : '';
+
+        const totalLine = hasBonus
+          ? '<div class="text-xs font-extrabold text-slate-400">الإجمالي: <span class="text-white font-black num-tabular">' + totalUc + '</span> شدة' + (pkg.extraGift ? ' + هدية إضافية 🎁' : '') + '</div>'
+          : '';
 
         return `
           <article class="uc-card rounded-3xl border ${cardBorder} p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
                 ${badgeHtml}
-                <span class="text-xs font-black text-amber-400 num-tabular">+${pkg.bonus} هدية</span>
+                ${giftChip}
               </div>
 
               <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
                 <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-tight">
-                  ${pkg.base} <span class="text-amber-400">+ ${pkg.bonus}${pkg.extraGift ? ' + 🎁' : ''}</span> <span class="text-electric text-base">UC</span>
+                  ${pkg.base}${bonusInline} <span class="text-electric text-base">UC</span>
                 </div>
-                <div class="text-xs font-extrabold text-slate-400">
-                  الإجمالي: <span class="text-white font-black num-tabular">${totalUc}</span> شدة${pkg.extraGift ? ' + هدية إضافية 🎁' : ''}
-                </div>
+                ${totalLine}
               </div>
             </div>
 
@@ -2049,13 +2220,18 @@
       const pkg = PUBG_UC_PACKAGES.find((p) => p.id === pkgId);
       if (!pkg) return;
 
-      const totalUc = pkg.base + pkg.bonus;
+      const bonus = sgBonusFor(pkg);
+      const totalUc = pkg.base + bonus;
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
         badge: 'شحن ببجي العالمية 🆔',
-        title: `${pkg.base} + ${pkg.bonus}${pkg.extraGift ? ' + 🎁' : ''} UC`,
-        subtitle: `الإجمالي: ${totalUc} شدة (منهم ${pkg.bonus} زيادة حدث الشراء)`,
+        title: bonus > 0
+          ? `${pkg.base} + ${bonus}${pkg.extraGift ? ' + 🎁' : ''} UC`
+          : `${pkg.base} UC`,
+        subtitle: bonus > 0
+          ? `الإجمالي: ${totalUc} شدة (منهم ${bonus} زيادة حدث الشراء)`
+          : 'الشحن بالـ ID — الشدات الأساسية بتوصل فوراً',
         unitPrice: pkg.price,
         unitSuffix: 'L.E',
         repeatable: false,
@@ -2420,14 +2596,18 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderPubgPackages();
       renderPopularitySections();
       renderGrowthPackages();
       renderFreeFirePackages();
       renderFifaPackages();
       renderPesPackages();
+      // بتعيد رسم باقات ببجي وبتظبط الهيرو والعدّاد حسب حالة الحدث
+      applyPurchaseGiftState();
       updateEventCountdown();
-      setInterval(updateEventCountdown, 1000);
+      stopEventCountdown();
+      if (isPurchaseGiftActive()) {
+        sgCountdownTimer = setInterval(updateEventCountdown, 1000);
+      }
     });
   </script>
 
@@ -2447,10 +2627,15 @@
 
       function optionsFor(game) {
         if (game === 'PUBG Mobile - شدات UC') {
-          return PUBG_UC_PACKAGES.map((p) => ({
-            label: p.base + ' UC + ' + p.bonus + ' UC بونص — ' + money(p.price),
-            price: p.price,
-          }));
+          return PUBG_UC_PACKAGES.map((p) => {
+            const bonus = sgBonusFor(p);
+            return {
+              label: bonus > 0
+                ? p.base + ' UC + ' + bonus + ' UC بونص — ' + money(p.price)
+                : p.base + ' UC — ' + money(p.price),
+              price: p.price,
+            };
+          });
         }
         if (game === 'Free Fire - جواهر') {
           return FREE_FIRE_PACKAGES.map((p) => ({
@@ -2506,6 +2691,29 @@
         });
         syncWa();
       });
+
+      // بتتنادى لو حالة حدث هدايا الشراء اتغيرت والصفحة مفتوحة (مثلاً العدّاد خلص)
+      // عشان لستة الباقات في فورم الطلب تتحدّث من غير ما العميل يعمل refresh.
+      window.sgRefreshOrderOptions = function () {
+        if (!gameSelect || !packSelect) return;
+        const selectedIndex = packSelect.selectedIndex;
+        const opts = optionsFor(gameSelect.value);
+        if (!opts.length) return;
+        packSelect.innerHTML = '';
+        const head = document.createElement('option');
+        head.value = '';
+        head.textContent = 'اختار الباقة';
+        packSelect.appendChild(head);
+        opts.forEach((o) => {
+          const el = document.createElement('option');
+          el.value = o.label;
+          el.dataset.price = String(o.price);
+          el.textContent = o.label;
+          packSelect.appendChild(el);
+        });
+        packSelect.selectedIndex = selectedIndex;
+        syncWa();
+      };
 
       const waLink = document.getElementById('sgWaLink');
       const doneBox = document.getElementById('sgOrderDone');
