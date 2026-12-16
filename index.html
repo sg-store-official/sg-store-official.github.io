@@ -700,17 +700,13 @@
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-white">اطلب الشحن وارفع إيصال الدفع 📸</h2>
           <p class="text-sm text-slate-400 font-bold mt-1 leading-relaxed">
-            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. طلبك هيوصلنا على طول وهنرد عليك على واتساب.
+            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. اضغط إرسال الطلب وهيتجهز على واتساب بكل التفاصيل جاهز للإرسال.
           </p>
         </div>
         <span class="text-[11px] font-black px-3 py-1 rounded-full bg-electric/15 text-electric border border-electric/40">تسليم فوري بعد التحقق</span>
       </div>
 
-      <form id="sgOrderForm" action="https://formsubmit.co/sohailelsaeed@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-4">
-        <input type="hidden" name="_subject" id="sgOrderSubject" value="طلب شحن جديد - SG STORE" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://sg-store-official.github.io/thank-you.html" />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <form id="sgOrderForm" class="space-y-4" novalidate>
         <input type="hidden" name="price_egp" id="sgPriceField" value="" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -756,7 +752,7 @@
           <span class="block text-sm font-black text-slate-200 mb-2">صورة إيصال التحويل (فودافون كاش / انستاباي)</span>
           <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
             class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989، وترفق الصورة في محادثة واتساب بعد الإرسال.</span>
         </label>
 
         <label class="block">
@@ -780,6 +776,22 @@
         </div>
         <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
       </form>
+
+      <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
+        <p class="text-base font-black text-emerald-300">طلبك اتجهز على واتساب ✅</p>
+        <p class="text-sm font-bold text-slate-200 leading-relaxed">
+          لو واتساب مفتحش لوحده، اضغط الزر الأخضر. ابعت الرسالة زي ما هي، وبعدها ارفق صورة إيصال التحويل في نفس المحادثة.
+        </p>
+        <div id="sgOrderSummary" class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
+        <div class="flex flex-wrap gap-2">
+          <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
+            class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
+          <button type="button" id="sgShareReceipt"
+            class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
+            ابعت صورة الإيصال
+          </button>
+        </div>
+      </div>
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -2410,7 +2422,6 @@
       const packSelect = document.getElementById('sgPackageSelect');
       const priceField = document.getElementById('sgPriceField');
       const totalValue = document.getElementById('sgTotalValue');
-      const subjectField = document.getElementById('sgOrderSubject');
       const receipt = document.getElementById('sgReceipt');
       const form = document.getElementById('sgOrderForm');
       const errBox = document.getElementById('sgFormError');
@@ -2481,17 +2492,34 @@
       });
 
       const waLink = document.getElementById('sgWaLink');
+      const doneBox = document.getElementById('sgOrderDone');
+      const summaryBox = document.getElementById('sgOrderSummary');
+      const orderWaLink = document.getElementById('sgOrderWaLink');
+      const shareBtn = document.getElementById('sgShareReceipt');
+      const SHOP_WA = '201507807760';
+
+      function orderLines() {
+        const lines = [];
+        lines.push('طلب شحن من SG STORE');
+        if (gameSelect.value) lines.push('اللعبة: ' + gameSelect.value);
+        if (packSelect.value) lines.push('الباقة: ' + packSelect.value);
+        if (priceField.value) lines.push('الإجمالي: ' + priceField.value + ' ج.م');
+        const pid = document.getElementById('sgPlayerId').value.trim();
+        if (pid) lines.push('ID اللاعب: ' + pid);
+        const wa = document.getElementById('sgWhatsapp').value.trim();
+        if (wa) lines.push('واتساب للتواصل: ' + wa);
+        const notes = document.getElementById('sgNotes').value.trim();
+        if (notes) lines.push('ملاحظات: ' + notes);
+        return lines;
+      }
+
       function syncWa() {
         if (!waLink) return;
-        const pid = document.getElementById('sgPlayerId').value.trim();
-        const parts = ['طلب شحن من SG STORE'];
-        if (gameSelect.value) parts.push(gameSelect.value);
-        if (packSelect.value) parts.push(packSelect.value);
-        if (priceField.value) parts.push('الإجمالي: ' + priceField.value + ' ج.م');
-        if (pid) parts.push('ID: ' + pid);
-        waLink.href = 'https://wa.me/201507807760?text=' + encodeURIComponent(parts.join(' | '));
+        waLink.href = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(orderLines().join('\n'));
       }
       document.getElementById('sgPlayerId').addEventListener('input', syncWa);
+      document.getElementById('sgWhatsapp').addEventListener('input', syncWa);
+      document.getElementById('sgNotes').addEventListener('input', syncWa);
 
       packSelect.addEventListener('change', () => {
         const sel = packSelect.selectedOptions[0];
@@ -2511,21 +2539,45 @@
       }
 
       form.addEventListener('submit', (e) => {
+        e.preventDefault();
         errBox.classList.add('hidden');
         if (!gameSelect.value || !packSelect.value) {
-          e.preventDefault();
           showError('اختار اللعبة والباقة الأول.');
           return;
         }
+        const pid = document.getElementById('sgPlayerId').value.trim();
+        if (!pid) {
+          showError('اكتب الـ ID بتاعك في اللعبة.');
+          return;
+        }
         if (receipt.files && receipt.files[0] && receipt.files[0].size > 10 * 1024 * 1024) {
-          e.preventDefault();
           showError('صورة الإيصال أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
           return;
         }
-        subjectField.value = 'طلب شحن جديد - ' + gameSelect.value + ' - ' + (priceField.value ? money(priceField.value) : 'باقة مخصصة');
-        const btn = document.getElementById('sgSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'جاري الإرسال...';
+
+        const lines = orderLines();
+        const text = lines.join('\n');
+        const waUrl = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text);
+
+        summaryBox.textContent = text;
+        orderWaLink.href = waUrl;
+        doneBox.classList.remove('hidden');
+        doneBox.scrollIntoView({ block: 'center' });
+
+        // the receipt photo can ride along through the phone's share sheet when the browser allows it
+        if (shareBtn) {
+          const file = receipt.files && receipt.files[0];
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareBtn.classList.remove('hidden');
+            shareBtn.onclick = () => {
+              navigator.share({ files: [file], text: text }).catch(() => {});
+            };
+          } else {
+            shareBtn.classList.add('hidden');
+          }
+        }
+
+        window.open(waUrl, '_blank', 'noopener');
       });
     })();
   </script>
