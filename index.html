@@ -7,6 +7,12 @@
   <meta name="description" content="شحن شدات ببجي العالمية بالـ ID فوراً من 65 جنيه، وجواهر فري فاير، FC Points فيفا، بيس، كول اوف ديوتي وموبايل ليجندز، وشراء الشعبية والجحفلة. أسعار بالجنيه المصري وتسليم لحظي." />
   <link rel="canonical" href="https://sg-store-official.github.io/" />
   <meta name="theme-color" content="#090A0F" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SG STORE" />
 
   <!-- Open Graph (WhatsApp / Telegram / Facebook) -->
   <meta property="og:type" content="website" />
@@ -2522,6 +2528,13 @@
         btn.textContent = 'جاري الإرسال...';
       });
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

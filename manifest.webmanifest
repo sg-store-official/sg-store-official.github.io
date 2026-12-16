@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "SG STORE | متجر شحن شدات ببجي والألعاب",
+  "short_name": "SG STORE",
+  "description": "شحن شدات ببجي UC فوراً بالـ ID، وجواهر فري فاير وفيفا وبيس وكول اوف ديوتي، بأسعار بالجنيه المصري وتسليم لحظي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090A0F",
+  "theme_color": "#090A0F",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
