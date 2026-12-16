@@ -761,10 +761,16 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-obsidian/80 border border-slate-800 px-4 py-3">
           <div class="text-sm font-black text-slate-300">الإجمالي المطلوب: <span id="sgTotalValue" class="text-electric text-lg num-tabular">—</span></div>
-          <button type="submit" id="sgSubmitBtn"
-            class="rounded-xl bg-gradient-to-l from-electric to-babyBlue text-obsidian font-black text-base px-6 py-3 shadow-lg shadow-electric/30 hover:brightness-110 transition">
-            إرسال الطلب
-          </button>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <button type="submit" id="sgSubmitBtn"
+              class="rounded-xl bg-gradient-to-l from-electric to-babyBlue text-obsidian font-black text-base px-6 py-3 shadow-lg shadow-electric/30 hover:brightness-110 transition">
+              إرسال الطلب
+            </button>
+            <a id="sgWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
+              class="rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-5 py-3 text-center hover:bg-emerald-500/20 transition">
+              أو ابعت الطلب على واتساب
+            </a>
+          </div>
         </div>
         <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
       </form>
@@ -2465,7 +2471,21 @@
           el.textContent = o.label;
           packSelect.appendChild(el);
         });
+        syncWa();
       });
+
+      const waLink = document.getElementById('sgWaLink');
+      function syncWa() {
+        if (!waLink) return;
+        const pid = document.getElementById('sgPlayerId').value.trim();
+        const parts = ['طلب شحن من SG STORE'];
+        if (gameSelect.value) parts.push(gameSelect.value);
+        if (packSelect.value) parts.push(packSelect.value);
+        if (priceField.value) parts.push('الإجمالي: ' + priceField.value + ' ج.م');
+        if (pid) parts.push('ID: ' + pid);
+        waLink.href = 'https://wa.me/201507807760?text=' + encodeURIComponent(parts.join(' | '));
+      }
+      document.getElementById('sgPlayerId').addEventListener('input', syncWa);
 
       packSelect.addEventListener('change', () => {
         const sel = packSelect.selectedOptions[0];
@@ -2476,6 +2496,7 @@
         } else {
           resetTotal();
         }
+        syncWa();
       });
 
       function showError(msg) {
