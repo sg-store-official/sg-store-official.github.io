@@ -732,7 +732,14 @@
           </label>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">اسمك (اختياري)</span>
+            <input type="text" name="customer_name" id="sgName" autocomplete="name"
+              placeholder="اكتب اسمك لو حابب"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none" />
+          </label>
+
           <label class="block">
             <span class="block text-sm font-black text-slate-200 mb-2">الـ ID بتاعك في اللعبة</span>
             <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
@@ -786,6 +793,7 @@
           لو واتساب مفتحش لوحده، اضغط الزر الأخضر. ابعت الرسالة زي ما هي، وبعدها ارفق صورة إيصال التحويل في نفس المحادثة.
         </p>
         <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
+        <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <div class="flex flex-wrap gap-2">
           <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
             class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
@@ -1209,6 +1217,9 @@
     const WHATSAPP_NUMBER = '201507807760';
     const TELEGRAM_HANDLE = '@SG_STORE_1';
     const TELEGRAM_STORE_URL = 'https://t.me/SG_STORE_1';
+    // رابط تطبيق Google Apps Script بعد النشر (بينتهي بـ /exec).
+    // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
+    const ORDER_ENDPOINT = '';
 
     const PUBG_UC_PACKAGES = [
       { id: 'uc-1', base: 60, bonus: 60, extraGift: false, price: 65, tag: 'بداية سريعة' },
@@ -2506,6 +2517,9 @@
       function orderLines() {
         const lines = [];
         lines.push('طلب شحن من SG STORE');
+        const nameEl = document.getElementById('sgName');
+        const customerName = nameEl ? nameEl.value.trim() : '';
+        if (customerName) lines.push('الاسم: ' + customerName);
         if (gameSelect.value) lines.push('اللعبة: ' + gameSelect.value);
         if (packSelect.value) lines.push('الباقة: ' + packSelect.value);
         if (priceField.value) lines.push('الإجمالي: ' + priceField.value + ' ج.م');
@@ -2538,6 +2552,60 @@
         syncWa();
       });
 
+      const ORDER_SESSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+
+      function orderRefFor(text) {
+        let h = 0;
+        for (let i = 0; i < text.length; i++) {
+          h = (h * 31 + text.charCodeAt(i)) >>> 0;
+        }
+        return ORDER_SESSION_ID + '-' + h.toString(36);
+      }
+
+      function setSheetStatus(kind, message) {
+        if (!sheetStatus) return;
+        sheetStatus.classList.remove('hidden', 'text-slate-300', 'text-emerald-300', 'text-amber-300');
+        sheetStatus.classList.add(kind === 'ok' ? 'text-emerald-300' : kind === 'warn' ? 'text-amber-300' : 'text-slate-300');
+        sheetStatus.textContent = message;
+      }
+
+      // الصورة بتتصغر قبل الإرسال عشان ترفع بسرعة على النت الضعيف
+      function shrinkReceipt(file) {
+        return new Promise((resolve) => {
+          if (!file) { resolve(null); return; }
+          const reader = new FileReader();
+          reader.onerror = () => resolve(null);
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => resolve(null);
+            img.onload = () => {
+              try {
+                const max = 1400;
+                const scale = Math.min(1, max / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                resolve({ name: file.name, mime: 'image/jpeg', data: dataUrl.split(',')[1] });
+              } catch (e) {
+                resolve(null);
+              }
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function sendOrderToSheet(payload) {
+        const body = new URLSearchParams();
+        body.set('payload', JSON.stringify(payload));
+        return fetch(ORDER_ENDPOINT, { method: 'POST', body: body, redirect: 'follow' })
+          .then((res) => res.text())
+          .then((raw) => JSON.parse(raw));
+      }
+
       function showError(msg) {
         errBox.textContent = msg;
         errBox.classList.remove('hidden');
@@ -2548,6 +2616,8 @@
       const doneHint = document.getElementById('sgDoneHint');
       const orderTgLink = document.getElementById('sgOrderTgLink');
       const copyOrderBtn = document.getElementById('sgCopyOrder');
+      const nameInput = document.getElementById('sgName');
+      const sheetStatus = document.getElementById('sgSheetStatus');
       const WA_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
       const TG_DONE_HINT = 'تم نسخ الطلب. لو تيليجرام مفتحش لوحده، اضغط زر تيليجرام تحت. بعدها الصق الرسالة (لصق) وابعت، وارفق صورة إيصال التحويل في نفس المحادثة.';
 
@@ -2605,6 +2675,39 @@
           window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
         } else {
           window.open(waUrl, '_blank', 'noopener');
+        }
+
+        // تسجيل الطلب في شيت المتجر (لو الإندبوينت متظبط)
+        if (ORDER_ENDPOINT) {
+          const chatLabel = isTelegram ? 'تيليجرام' : 'واتساب';
+          const payload = {
+            ref: orderRefFor(text),
+            name: nameInput ? nameInput.value.trim() : '',
+            game: gameSelect.value,
+            package: packSelect.value,
+            amount: priceField.value,
+            playerId: document.getElementById('sgPlayerId').value.trim(),
+            contact: document.getElementById('sgWhatsapp').value.trim(),
+            notes: document.getElementById('sgNotes').value.trim(),
+            channel: platform,
+            receipt: null,
+          };
+          setSheetStatus('pending', 'جاري تسجيل الطلب في قائمة المتجر...');
+          shrinkReceipt(receipt.files && receipt.files[0])
+            .then((image) => {
+              payload.receipt = image;
+              return sendOrderToSheet(payload);
+            })
+            .then((res) => {
+              if (res && res.ok) {
+                setSheetStatus('ok', 'تم تسجيل الطلب في قائمة المتجر ✅');
+              } else {
+                setSheetStatus('warn', 'مقدرناش نسجّل الطلب في القائمة أوتوماتيك. رسالتك جاهزة على ' + chatLabel + ' — ابعتها وهنسجّله بإيدينا.');
+              }
+            })
+            .catch(() => {
+              setSheetStatus('warn', 'مقدرناش نسجّل الطلب في القائمة أوتوماتيك. رسالتك جاهزة على ' + chatLabel + ' — ابعتها وهنسجّله بإيدينا.');
+            });
         }
       }
 
