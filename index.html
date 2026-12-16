@@ -3,7 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SG STORE | متجر شحن شدات ببجي والألعاب</title>
+  <title>SG STORE | شحن شدات ببجي UC والألعاب بأرخص سعر في مصر</title>
+  <meta name="description" content="شحن شدات ببجي العالمية بالـ ID فوراً من 65 جنيه، وجواهر فري فاير، FC Points فيفا، بيس، كول اوف ديوتي وموبايل ليجندز، وشراء الشعبية والجحفلة. أسعار بالجنيه المصري وتسليم لحظي." />
+  <link rel="canonical" href="https://sg-store-official.github.io/" />
+  <meta name="theme-color" content="#090A0F" />
+
+  <!-- Open Graph (WhatsApp / Telegram / Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SG STORE" />
+  <meta property="og:url" content="https://sg-store-official.github.io/" />
+  <meta property="og:title" content="SG STORE | شحن شدات ببجي UC والألعاب بأرخص سعر في مصر" />
+  <meta property="og:description" content="اشحن شدات ببجي UC بالـ ID واستلم فوراً، من 65 جنيه. شحن فري فاير وفيفا وبيس وكول اوف ديوتي وموبايل ليجندز، وشراء الشعبية والجحفلة، بأسعار بالجنيه المصري وتسليم لحظي." />
+  <meta property="og:image" content="https://sg-store-official.github.io/og-image.png" />
+  <meta property="og:image:secure_url" content="https://sg-store-official.github.io/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SG STORE - شحن شدات ببجي UC والألعاب فوراً بالـ ID" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SG STORE | شحن شدات ببجي UC والألعاب بأرخص سعر في مصر" />
+  <meta name="twitter:description" content="اشحن شدات ببجي UC بالـ ID واستلم فوراً، من 65 جنيه. شحن فري فاير وفيفا وبيس وكول اوف ديوتي وموبايل ليجندز، وشراء الشعبية والجحفلة، بأسعار بالجنيه المصري وتسليم لحظي." />
+  <meta name="twitter:image" content="https://sg-store-official.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="SG STORE - شحن شدات ببجي UC والألعاب فوراً بالـ ID" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -662,6 +687,89 @@
     </section>
 
     <!-- Trust & How to Order Section -->
+
+    <!-- ===== نموذج طلب الشحن (Order Form) ===== -->
+    <section id="orderFormSection" aria-label="نموذج طلب الشحن" class="rounded-3xl bg-slateDark border border-electric/30 p-5 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">اطلب الشحن وارفع إيصال الدفع 📸</h2>
+          <p class="text-sm text-slate-400 font-bold mt-1 leading-relaxed">
+            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. طلبك هيوصلنا على طول وهنرد عليك على واتساب.
+          </p>
+        </div>
+        <span class="text-[11px] font-black px-3 py-1 rounded-full bg-electric/15 text-electric border border-electric/40">تسليم فوري بعد التحقق</span>
+      </div>
+
+      <form id="sgOrderForm" action="https://formsubmit.co/sohailelsaeed@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <input type="hidden" name="_subject" id="sgOrderSubject" value="طلب شحن جديد - SG STORE" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" value="https://sg-store-official.github.io/thank-you.html" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="price_egp" id="sgPriceField" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">اللعبة</span>
+            <select id="sgGameSelect" name="game" required
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
+              <option value="">اختار اللعبة</option>
+              <option value="PUBG Mobile - شدات UC">ببجي موبايل - شدات UC</option>
+              <option value="Free Fire - جواهر">فري فاير - جواهر</option>
+              <option value="FIFA / FC - FC Points">فيفا - FC Points</option>
+              <option value="eFootball PES - كوينز">بيس - كوينز</option>
+              <option value="لعبة أخرى">لعبة أخرى (اكتب التفاصيل في الملاحظات)</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">الباقة والسعر</span>
+            <select id="sgPackageSelect" name="package" required
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
+              <option value="">اختار اللعبة الأول</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">الـ ID بتاعك في اللعبة</span>
+            <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
+              placeholder="مثال: 5123456789"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
+          </label>
+
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</span>
+            <input type="tel" name="whatsapp" id="sgWhatsapp" required autocomplete="tel" dir="ltr"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="block text-sm font-black text-slate-200 mb-2">صورة إيصال التحويل (فودافون كاش / انستاباي)</span>
+          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
+            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
+          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+        </label>
+
+        <label class="block">
+          <span class="block text-sm font-black text-slate-200 mb-2">ملاحظات (اختياري)</span>
+          <textarea name="notes" id="sgNotes" rows="2" placeholder="أي تفاصيل إضافية عن الطلب"
+            class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-obsidian/80 border border-slate-800 px-4 py-3">
+          <div class="text-sm font-black text-slate-300">الإجمالي المطلوب: <span id="sgTotalValue" class="text-electric text-lg num-tabular">—</span></div>
+          <button type="submit" id="sgSubmitBtn"
+            class="rounded-xl bg-gradient-to-l from-electric to-babyBlue text-obsidian font-black text-base px-6 py-3 shadow-lg shadow-electric/30 hover:brightness-110 transition">
+            إرسال الطلب
+          </button>
+        </div>
+        <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
+      </form>
+    </section>
+
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
         <div class="w-10 h-10 rounded-xl bg-electric/15 text-electric font-black flex items-center justify-center text-lg">1</div>
@@ -2281,6 +2389,118 @@
       updateEventCountdown();
       setInterval(updateEventCountdown, 1000);
     });
+  </script>
+
+  <script>
+    // ===== SG STORE order form =====
+    (function () {
+      const gameSelect = document.getElementById('sgGameSelect');
+      const packSelect = document.getElementById('sgPackageSelect');
+      const priceField = document.getElementById('sgPriceField');
+      const totalValue = document.getElementById('sgTotalValue');
+      const subjectField = document.getElementById('sgOrderSubject');
+      const receipt = document.getElementById('sgReceipt');
+      const form = document.getElementById('sgOrderForm');
+      const errBox = document.getElementById('sgFormError');
+      if (!gameSelect || !packSelect) return;
+
+      const money = (n) => n + ' ج.م';
+
+      function optionsFor(game) {
+        if (game === 'PUBG Mobile - شدات UC') {
+          return PUBG_UC_PACKAGES.map((p) => ({
+            label: p.base + ' UC + ' + p.bonus + ' UC بونص — ' + money(p.price),
+            price: p.price,
+          }));
+        }
+        if (game === 'Free Fire - جواهر') {
+          return FREE_FIRE_PACKAGES.map((p) => ({
+            label: p.gems + ' جواهر — ' + money(p.price),
+            price: p.price,
+          }));
+        }
+        if (game === 'FIFA / FC - FC Points') {
+          return FIFA_FC_PACKAGES.map((p) => ({
+            label: p.points + ' FC Points — ' + money(p.price),
+            price: p.price,
+          }));
+        }
+        if (game === 'eFootball PES - كوينز') {
+          return PES_COIN_PACKAGES.map((p) => ({
+            label: p.coins + ' كوينز — ' + money(p.price),
+            price: p.price,
+          }));
+        }
+        return [];
+      }
+
+      function resetTotal() {
+        priceField.value = '';
+        totalValue.textContent = '—';
+      }
+
+      gameSelect.addEventListener('change', () => {
+        const opts = optionsFor(gameSelect.value);
+        packSelect.innerHTML = '';
+        resetTotal();
+        if (!opts.length) {
+          const o = document.createElement('option');
+          o.value = gameSelect.value === 'لعبة أخرى' ? 'باقة مخصصة - السعر يتحدد بعد المراجعة' : '';
+          o.textContent = gameSelect.value === 'لعبة أخرى' ? 'اكتب الباقة المطلوبة في الملاحظات' : 'اختار اللعبة الأول';
+          packSelect.appendChild(o);
+          if (gameSelect.value === 'لعبة أخرى') {
+            priceField.value = 'يتحدد بعد المراجعة';
+            totalValue.textContent = 'يتحدد بعد المراجعة';
+          }
+          return;
+        }
+        const head = document.createElement('option');
+        head.value = '';
+        head.textContent = 'اختار الباقة';
+        packSelect.appendChild(head);
+        opts.forEach((o, i) => {
+          const el = document.createElement('option');
+          el.value = o.label;
+          el.dataset.price = String(o.price);
+          el.textContent = o.label;
+          packSelect.appendChild(el);
+        });
+      });
+
+      packSelect.addEventListener('change', () => {
+        const sel = packSelect.selectedOptions[0];
+        const price = sel && sel.dataset ? sel.dataset.price : '';
+        if (price) {
+          priceField.value = price;
+          totalValue.textContent = money(price);
+        } else {
+          resetTotal();
+        }
+      });
+
+      function showError(msg) {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+
+      form.addEventListener('submit', (e) => {
+        errBox.classList.add('hidden');
+        if (!gameSelect.value || !packSelect.value) {
+          e.preventDefault();
+          showError('اختار اللعبة والباقة الأول.');
+          return;
+        }
+        if (receipt.files && receipt.files[0] && receipt.files[0].size > 10 * 1024 * 1024) {
+          e.preventDefault();
+          showError('صورة الإيصال أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
+          return;
+        }
+        subjectField.value = 'طلب شحن جديد - ' + gameSelect.value + ' - ' + (priceField.value ? money(priceField.value) : 'باقة مخصصة');
+        const btn = document.getElementById('sgSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري الإرسال...';
+      });
+    })();
   </script>
 </body>
 </html>
