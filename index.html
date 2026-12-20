@@ -1357,10 +1357,11 @@
     // مفيش أي مفتاح أو توكن هنا: formAction و entry IDs معرّفات عامة بتاعة الفورم.
     // سيبه enabled=false لحد ما الفورم يتعمل و entry IDs تتكتب في fields.
     const SG_ORDER_CAPTURE = {
-      enabled: false,
+      enabled: true,
       // 'web3forms' أو 'formsubmit'
-      provider: 'web3forms',
-      endpoint: '',   // web3forms: https://api.web3forms.com/submit | formsubmit: https://formsubmit.co/ajax/<العنوان أو الهاش>
+      provider: 'formsubmit',
+      // FormSubmit: العنوان بالهاش مش الإيميل، عشان الإيميل ميظهرش في الصفحة
+      endpoint: 'https://formsubmit.co/ajax/5632f8c5bab2a59c06cd9052c624e653',
       accessKey: '',  // web3forms فقط، ومفتاح عام بطبيعته
       subject: 'طلب جديد من SG STORE',
       // ٣ حقول بس: الطلب (بلوك واحد مقروء)، الـ ID، رقم الواتساب
@@ -1395,9 +1396,12 @@
           if (!name) return;
           payload[name] = values[key] || '';
         });
-        payload._subject = cfg.subject;
-        payload.subject = cfg.subject;
         payload.from_name = 'SG STORE';
+        if (cfg.provider === 'formsubmit') {
+          payload._subject = cfg.subject;
+        } else {
+          payload.subject = cfg.subject;
+        }
         if (cfg.provider === 'web3forms' && cfg.accessKey) {
           payload.access_key = cfg.accessKey;
         }
