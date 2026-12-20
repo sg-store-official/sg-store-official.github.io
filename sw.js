@@ -1,6 +1,6 @@
 /* SG STORE service worker: makes the shop installable and keeps the last copy
    of the pages and icons so it opens even on a bad connection. */
-const CACHE = 'sg-store-v2';
+const CACHE = 'sg-store-v3';
 const SHELL = ['/', '/thank-you.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
