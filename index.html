@@ -1359,27 +1359,37 @@
     const SG_ORDER_CAPTURE = {
       enabled: false,
       formAction: '',
+      // ٣ أسئلة بس: الطلب (بلوك واحد مقروء)، الـ ID، رقم الواتساب
       fields: {
-        type: '',
-        game: '',
-        pkg: '',
-        price: '',
+        order: '',
         playerId: '',
         contact: '',
-        notes: '',
       },
     };
+
+    function sgOrderBlock(data) {
+      const lines = [data.type || 'طلب شحن'];
+      if (data.game) lines.push('اللعبة: ' + data.game);
+      if (data.pkg) lines.push('الباقة: ' + data.pkg);
+      if (data.price) lines.push('السعر: ' + data.price);
+      if (data.payment) lines.push('الدفع: ' + data.payment);
+      return lines.join('\n');
+    }
 
     function sgCaptureOrder(data) {
       try {
         const cfg = SG_ORDER_CAPTURE;
         if (!cfg || cfg.enabled !== true || !cfg.formAction) return;
+        const values = {
+          order: sgOrderBlock(data || {}),
+          playerId: data && data.playerId != null ? String(data.playerId) : '',
+          contact: data && data.contact != null ? String(data.contact) : '',
+        };
         const body = new URLSearchParams();
         Object.keys(cfg.fields).forEach(function (key) {
           const entry = cfg.fields[key];
           if (!entry) return;
-          const value = data && data[key] != null ? String(data[key]) : '';
-          body.append(entry, value);
+          body.append(entry, values[key] || '');
         });
         fetch(cfg.formAction, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
       } catch (e) {}
@@ -2704,9 +2714,11 @@
         game: item.badge,
         pkg: item.repeatable ? `${item.title} × ${checkoutState.quantity}` : item.title,
         price: displayTotal,
+        payment: isSell
+          ? (checkoutState.paymentMethod === 'uc' ? 'استلام شدات UC' : 'استلام كاش')
+          : (checkoutState.paymentMethod === 'vodafone' ? 'فودافون كاش' : 'انستاباي'),
         playerId: isSell && checkoutState.paymentMethod !== 'uc' ? '' : playerIdVal,
         contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : '',
-        notes: formattedMessage,
       });
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
@@ -2766,9 +2778,9 @@
         game: gameName,
         pkg: packName,
         price: '',
+        payment: '',
         playerId: playerId,
         contact: '',
-        notes: message,
       });
 
       if (platform === 'whatsapp') {
@@ -3070,10 +3082,10 @@
           type: 'طلب شحن',
           game: gameSelect.value,
           pkg: packSelect.value,
-          price: priceField.value,
+          price: priceField.value ? priceField.value + ' ج.م' : '',
+          payment: 'فودافون كاش',
           playerId: document.getElementById('sgPlayerId').value.trim(),
           contact: document.getElementById('sgWhatsapp').value.trim(),
-          notes: text,
         });
         const waUrl = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text);
 
