@@ -1399,6 +1399,8 @@
         payload.from_name = 'SG STORE';
         if (cfg.provider === 'formsubmit') {
           payload._subject = cfg.subject;
+          payload._template = 'table';
+          payload._captcha = 'false';
         } else {
           payload.subject = cfg.subject;
         }
