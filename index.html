@@ -1352,6 +1352,39 @@
     // انستاباي: حطها true أول ما الحساب يبقى جاهز، وهترجع في كل مكان لوحدها.
     const SG_INSTAPAY_ENABLED = false;
 
+    // ===== تسجيل الطلبات =====
+    // بيبعت نسخة من الطلب على Google Form، فالطلب مبيضيعش لو العميل قفل واتساب.
+    // مفيش أي مفتاح أو توكن هنا: formAction و entry IDs معرّفات عامة بتاعة الفورم.
+    // سيبه enabled=false لحد ما الفورم يتعمل و entry IDs تتكتب في fields.
+    const SG_ORDER_CAPTURE = {
+      enabled: false,
+      formAction: '',
+      fields: {
+        type: '',
+        game: '',
+        pkg: '',
+        price: '',
+        playerId: '',
+        contact: '',
+        notes: '',
+      },
+    };
+
+    function sgCaptureOrder(data) {
+      try {
+        const cfg = SG_ORDER_CAPTURE;
+        if (!cfg || cfg.enabled !== true || !cfg.formAction) return;
+        const body = new URLSearchParams();
+        Object.keys(cfg.fields).forEach(function (key) {
+          const entry = cfg.fields[key];
+          if (!entry) return;
+          const value = data && data[key] != null ? String(data[key]) : '';
+          body.append(entry, value);
+        });
+        fetch(cfg.formAction, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
+      } catch (e) {}
+    }
+
     // ===== تحقق من الـ ID ورقم الواتساب =====
     function sgNormalizeDigits(value) {
       return String(value == null ? '' : value)
@@ -2666,6 +2699,16 @@
         formattedMessage = lines.join('\n');
       }
 
+      sgCaptureOrder({
+        type: isSell ? 'بيع شعبية/جحفلة' : 'طلب شحن',
+        game: item.badge,
+        pkg: item.repeatable ? `${item.title} × ${checkoutState.quantity}` : item.title,
+        price: displayTotal,
+        playerId: isSell && checkoutState.paymentMethod !== 'uc' ? '' : playerIdVal,
+        contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : '',
+        notes: formattedMessage,
+      });
+
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
 
       if (platform === 'whatsapp') {
@@ -2717,6 +2760,16 @@
         `• المطلوب: ${packName}`,
         playerId ? `• الـ ID: ${playerId}` : null,
       ].filter(Boolean).join('\n');
+
+      sgCaptureOrder({
+        type: 'طلب لعبة أخرى',
+        game: gameName,
+        pkg: packName,
+        price: '',
+        playerId: playerId,
+        contact: '',
+        notes: message,
+      });
 
       if (platform === 'whatsapp') {
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -3013,6 +3066,15 @@
 
         const isTelegram = platform === 'telegram';
         const text = orderLines().join('\n');
+        sgCaptureOrder({
+          type: 'طلب شحن',
+          game: gameSelect.value,
+          pkg: packSelect.value,
+          price: priceField.value,
+          playerId: document.getElementById('sgPlayerId').value.trim(),
+          contact: document.getElementById('sgWhatsapp').value.trim(),
+          notes: text,
+        });
         const waUrl = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text);
 
         summaryBox.textContent = text;
