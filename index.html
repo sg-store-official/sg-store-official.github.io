@@ -1358,12 +1358,16 @@
     // سيبه enabled=false لحد ما الفورم يتعمل و entry IDs تتكتب في fields.
     const SG_ORDER_CAPTURE = {
       enabled: false,
-      formAction: '',
-      // ٣ أسئلة بس: الطلب (بلوك واحد مقروء)، الـ ID، رقم الواتساب
+      // 'web3forms' أو 'formsubmit'
+      provider: 'web3forms',
+      endpoint: '',   // web3forms: https://api.web3forms.com/submit | formsubmit: https://formsubmit.co/ajax/<العنوان أو الهاش>
+      accessKey: '',  // web3forms فقط، ومفتاح عام بطبيعته
+      subject: 'طلب جديد من SG STORE',
+      // ٣ حقول بس: الطلب (بلوك واحد مقروء)، الـ ID، رقم الواتساب
       fields: {
-        order: '',
-        playerId: '',
-        contact: '',
+        order: 'الطلب',
+        playerId: 'الـ ID',
+        contact: 'رقم الواتساب',
       },
     };
 
@@ -1379,19 +1383,30 @@
     function sgCaptureOrder(data) {
       try {
         const cfg = SG_ORDER_CAPTURE;
-        if (!cfg || cfg.enabled !== true || !cfg.formAction) return;
+        if (!cfg || cfg.enabled !== true || !cfg.endpoint) return;
         const values = {
           order: sgOrderBlock(data || {}),
           playerId: data && data.playerId != null ? String(data.playerId) : '',
           contact: data && data.contact != null ? String(data.contact) : '',
         };
-        const body = new URLSearchParams();
+        const payload = {};
         Object.keys(cfg.fields).forEach(function (key) {
-          const entry = cfg.fields[key];
-          if (!entry) return;
-          body.append(entry, values[key] || '');
+          const name = cfg.fields[key];
+          if (!name) return;
+          payload[name] = values[key] || '';
         });
-        fetch(cfg.formAction, { method: 'POST', mode: 'no-cors', body: body, keepalive: true }).catch(function () {});
+        payload._subject = cfg.subject;
+        payload.subject = cfg.subject;
+        payload.from_name = 'SG STORE';
+        if (cfg.provider === 'web3forms' && cfg.accessKey) {
+          payload.access_key = cfg.accessKey;
+        }
+        fetch(cfg.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).catch(function () {});
       } catch (e) {}
     }
 
