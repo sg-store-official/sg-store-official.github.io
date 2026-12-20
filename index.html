@@ -352,6 +352,30 @@
       </div>
     </section>
 
+    <!-- ===== إزاي تشحن في ٣ خطوات ===== -->
+    <section id="sgHowTo" aria-label="إزاي تشحن في ٣ خطوات" class="rounded-3xl bg-slateDark border border-electric/25 p-5 sm:p-7 space-y-4 shadow-xl">
+      <h2 class="text-lg sm:text-2xl font-black text-white">إزاي تشحن في ٣ خطوات</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4 space-y-1.5">
+          <div class="w-9 h-9 rounded-xl bg-electric/15 text-electric font-black flex items-center justify-center text-base">1</div>
+          <h3 class="text-sm sm:text-base font-black text-white">اختار اللعبة والباقة</h3>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">دوس على اللعبة، واختار الباقة، واكتب الـ ID بتاعك.</p>
+        </div>
+        <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4 space-y-1.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center text-base">2</div>
+          <h3 class="text-sm sm:text-base font-black text-white">حوّل على فودافون كاش</h3>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">حوّل مبلغ الطلب على رقم <span dir="ltr" class="text-white font-black">01033511989</span></p>
+          <button type="button" onclick="copyCashNumber('تم نسخ رقم فودافون كاش')" class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-1.5 cursor-pointer">نسخ الرقم</button>
+        </div>
+        <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4 space-y-1.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center text-base">3</div>
+          <h3 class="text-sm sm:text-base font-black text-white">ابعت صورة التحويل على واتساب</h3>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">خد اسكرين شوت لرسالة التأكيد وابعتها على واتساب <span dir="ltr" class="text-emerald-300 font-black">015078807760</span></p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm font-black text-emerald-300">بنشحن أول ما نتأكد إن التحويل وصل.</p>
+    </section>
+
     <!-- Supported Games Strip -->
     <section aria-label="الألعاب المتاحة للشحن" class="space-y-3">
       <div class="flex items-center justify-between">
@@ -422,14 +446,14 @@
     <!-- Category Tabs & Search/Filter Bar -->
     <section id="storeSection" class="space-y-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slateDark/90 border border-slate-800 p-3 sm:p-4 rounded-3xl">
-        <div role="tablist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 w-full md:w-auto flex-1">
+        <div role="tablist" class="flex gap-2 w-full md:w-auto flex-1 overflow-x-auto pb-1">
           <button
             id="tabBtn-pubg"
             type="button"
             role="tab"
             aria-selected="true"
             onclick="switchTab('pubg')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-electric text-obsidian font-black text-xs sm:text-sm shadow-lg shadow-electric/20 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-electric text-obsidian font-black text-xs sm:text-sm shadow-lg shadow-electric/20 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🆔</span>
             <span>ببجي UC</span>
@@ -441,7 +465,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('freefire')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>💎</span>
             <span>فري فاير</span>
@@ -453,7 +477,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('fifa')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>⚽</span>
             <span>فيفا FC</span>
@@ -465,7 +489,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('popularity')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🔥</span>
             <span>شعبية وجحفلة</span>
@@ -477,7 +501,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('growth')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🌟</span>
             <span>الازدهار QR</span>
@@ -489,7 +513,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('pes')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🏆</span>
             <span>بيس Coins</span>
@@ -501,7 +525,7 @@
             role="tab"
             aria-selected="false"
             onclick="switchTab('other')"
-            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>🎮</span>
             <span>ألعاب أخرى</span>
@@ -749,7 +773,25 @@
       </div>
     </section>
 
-    <!-- Trust & How to Order Section -->
+    <!-- ===== شريط الثقة ===== -->
+    <section aria-label="ليه تشحن من SG STORE" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="rounded-2xl bg-slateDark border border-emerald-500/30 p-3 text-center">
+        <div class="text-lg">🛡️</div>
+        <div class="text-xs sm:text-sm font-black text-emerald-300">شحن مضمون</div>
+      </div>
+      <div class="rounded-2xl bg-slateDark border border-slate-800 p-3 text-center">
+        <div class="text-lg">💵</div>
+        <div class="text-xs sm:text-sm font-black text-slate-200">فودافون كاش / انستاباي</div>
+      </div>
+      <div class="rounded-2xl bg-slateDark border border-slate-800 p-3 text-center">
+        <div class="text-lg">🆔</div>
+        <div class="text-xs sm:text-sm font-black text-slate-200">الشحن بالـ ID من غير باسورد</div>
+      </div>
+      <div class="rounded-2xl bg-slateDark border border-slate-800 p-3 text-center">
+        <div class="text-lg">🇪🇬</div>
+        <div class="text-xs sm:text-sm font-black text-slate-200">أسعار بالجنيه المصري</div>
+      </div>
+    </section>
 
     <!-- ===== نموذج طلب الشحن (Order Form) ===== -->
     <section id="orderFormSection" aria-label="نموذج طلب الشحن" class="rounded-3xl bg-slateDark border border-electric/30 p-5 sm:p-8 space-y-5 shadow-2xl">
@@ -847,7 +889,7 @@
       <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
         <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتجهز على واتساب ✅</p>
         <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
-          لو واتساب مفتحش لوحده، اضغط الزر الأخضر. ابعت الرسالة زي ما هي، وبعدها ارفق صورة إيصال التحويل في نفس المحادثة.
+          ابعت صورة التحويل على واتساب في نفس المحادثة عشان نبدأ الشحن. لو واتساب مفتحش لوحده، اضغط الزر الأخضر تحت.
         </p>
         <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
         <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
@@ -865,32 +907,6 @@
             ابعت صورة الإيصال
           </button>
         </div>
-      </div>
-    </section>
-
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
-        <div class="w-10 h-10 rounded-xl bg-electric/15 text-electric font-black flex items-center justify-center text-lg">1</div>
-        <h3 class="text-base sm:text-lg font-black text-white">اختر الباقة واكتب الـ ID</h3>
-        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
-          اضغط على زر "اطلب الآن" أو "بيع الآن"، واكتب رقم الـ ID بتاعك في اللعبة بدقة.
-        </p>
-      </div>
-
-      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center text-lg">2</div>
-        <h3 class="text-base sm:text-lg font-black text-white">الدفع والاستلام فودافون كاش / انستاباي</h3>
-        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
-          رقم التحويل والاستلام الرسمي هو <span dir="ltr" class="text-white font-black">01033511989</span> مع إرسال إسكرين شوت للتأكيد.
-        </p>
-      </div>
-
-      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center text-lg">3</div>
-        <h3 class="text-base sm:text-lg font-black text-white">تواصل عبر واتساب أو تيليجرام</h3>
-        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
-          ابعت رسالتك الجاهزة على واتساب (<span dir="ltr" class="text-emerald-300 font-black">01507807760</span>) أو تيليجرام (<span dir="ltr" class="text-electric font-black">@SG_STORE_1</span>) للتنفيذ الفوري.
-        </p>
       </div>
     </section>
 
@@ -1017,6 +1033,31 @@
           </button>
         </div>
       </div>
+    </section>
+
+    <!-- ===== الأسئلة الشائعة ===== -->
+    <section id="sgFaq" aria-label="أسئلة شائعة" class="rounded-3xl bg-slateDark border border-slate-800 p-5 sm:p-7 space-y-3">
+      <h2 class="text-lg sm:text-2xl font-black text-white">أسئلة شائعة</h2>
+      <details class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4">
+        <summary class="text-sm sm:text-base font-black text-white cursor-pointer">الشحن بياخد وقت قد إيه؟</summary>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed mt-2">بنشحن أول ما نتأكد إن التحويل وصل، وهنبعتلك رسالة على واتساب أول ما الشحن يخلص.</p>
+      </details>
+      <details class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4">
+        <summary class="text-sm sm:text-base font-black text-white cursor-pointer">محتاج أبعت إيه؟</summary>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed mt-2">اللعبة، والباقة، والـ ID بتاعك، وصورة تحويل فودافون كاش على <span dir="ltr" class="text-white font-black">01033511989</span>.</p>
+      </details>
+      <details class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4">
+        <summary class="text-sm sm:text-base font-black text-white cursor-pointer">لو الـ ID غلط؟</summary>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed mt-2">الشدات بتتشحن على الـ ID اللي بتكتبه، فاتأكد منه قبل ما تحوّل. لو لاحظت إنه غلط، كلمنا على واتساب قبل ما نبدأ الشحن.</p>
+      </details>
+      <details class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4">
+        <summary class="text-sm sm:text-base font-black text-white cursor-pointer">بدفع إزاي؟</summary>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed mt-2">فودافون كاش على <span dir="ltr" class="text-white font-black">01033511989</span>، أو انستاباي.</p>
+      </details>
+      <details class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4">
+        <summary class="text-sm sm:text-base font-black text-white cursor-pointer">اللعبة بتاعتي مش موجودة في القائمة؟</summary>
+        <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed mt-2">من قسم «ألعاب أخرى» اختار اللعبة واكتب الباقة أو الكمية المطلوبة، وهنرد عليك بالسعر.</p>
+      </details>
     </section>
 
   </main>
@@ -1255,6 +1296,17 @@
           </button>
         </div>
 
+        <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
+          <p class="text-sm sm:text-base font-black text-emerald-300">تم تجهيز طلبك ✅</p>
+          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">ابعت صورة التحويل على واتساب <span dir="ltr" class="text-emerald-300 font-black">015078807760</span> في نفس المحادثة عشان نبدأ الشحن.</p>
+          <p class="text-[11px] font-bold text-slate-300 leading-relaxed">لو واتساب مفتحش لوحده، دوس الزرار الأخضر تحت.</p>
+          <div class="flex flex-wrap gap-2">
+            <a data-sg-wa href="https://wa.me/201507807760" target="_blank" rel="noopener" class="rounded-xl bg-emerald-500 text-obsidian font-black text-xs px-4 py-2.5">افتح واتساب وابعت الصورة</a>
+            <a data-sg-tg href="https://t.me/SG_STORE_1" target="_blank" rel="noopener" class="rounded-xl bg-electric text-obsidian font-black text-xs px-4 py-2.5">افتح تيليجرام</a>
+            <button type="button" data-sg-copy class="rounded-xl border border-electric/60 bg-electric/10 text-electric font-black text-xs px-4 py-2.5 cursor-pointer">انسخ الطلب</button>
+          </div>
+        </div>
+
         <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
           <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
             📋 نسخ رقم الواتساب: <span dir="ltr" class="num-tabular font-black">01507807760</span>
@@ -1277,6 +1329,32 @@
     // رابط تطبيق Google Apps Script بعد النشر (بينتهي بـ /exec).
     // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
     const ORDER_ENDPOINT = '';
+
+    // ===== تحقق من الـ ID ورقم الواتساب =====
+    function sgNormalizeDigits(value) {
+      return String(value == null ? '' : value)
+        .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+        .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+        .replace(/[\s\-_.,]/g, '');
+    }
+    function sgCheckPlayerId(rawValue, kind) {
+      const raw = String(rawValue == null ? '' : rawValue).trim();
+      if (kind === 'none') return { ok: true, value: raw };
+      if (!raw) return { ok: false, message: kind === 'digits' ? 'اكتب رقم الـ ID بتاعك في اللعبة الأول.' : 'اكتب الـ ID أو بيانات حسابك الأول.' };
+      if (kind === 'digits') {
+        const digits = sgNormalizeDigits(raw);
+        if (!/^[0-9]+$/.test(digits)) return { ok: false, message: 'الـ ID لازم أرقام إنجليزي بس (0-9). اكتبه تاني من غير حروف أو مسافات.' };
+        if (digits.length < 8 || digits.length > 12) return { ok: false, message: 'رقم الـ ID بيتكون من 8 لـ 12 رقم. اتأكد من الـ ID اللي جوه اللعبة.' };
+        return { ok: true, value: digits };
+      }
+      if (raw.length < 3) return { ok: false, message: 'اكتب الـ ID أو بيانات حسابك كاملة الأول.' };
+      return { ok: true, value: raw };
+    }
+    function sgCheckPhone(rawValue) {
+      const digits = sgNormalizeDigits(rawValue);
+      if (!/^01[0-9]{9}$/.test(digits)) return { ok: false, message: 'رقم الواتساب لازم 11 رقم ويبدأ بـ 01.' };
+      return { ok: true, value: digits };
+    }
 
     // البونص مش مكتوب هنا — قيمته بتتقرأ من SG_BONUS_EVENT اللي في أول الملف.
     // baseTag = اللافتة اللي تظهر لما الحدث يخلص (لو مختلفة عن tag).
@@ -1962,7 +2040,8 @@
         unitPrice: pkg.price,
         unitSuffix: 'L.E',
         repeatable: false,
-        requiresId: false,
+        requiresId: true,
+        idKind: 'text',
         idLabel: 'بيانات حسابك في بيس (ID / Konami ID)',
         idPlaceholder: 'اكتب بيانات أو ID حسابك في بيس',
         idHint: 'اكتب بيانات الحساب المطلوبة للشحن بدقة.',
@@ -2036,7 +2115,8 @@
         unitPrice: pkg.price,
         unitSuffix: 'L.E',
         repeatable: false,
-        requiresId: false,
+        requiresId: true,
+        idKind: 'text',
         idLabel: 'الـ ID أو بيانات الحساب في فيفا',
         idPlaceholder: 'اكتب الـ ID أو بيانات حسابك في فيفا',
         idHint: 'اكتب الـ ID أو تفاصيل الحساب المطلوبة للشحن بدقة.',
@@ -2111,6 +2191,7 @@
         unitSuffix: 'L.E',
         repeatable: false,
         requiresId: true,
+        idKind: 'digits',
         idLabel: 'أدخل رقم الـ ID في فري فاير *',
         idPlaceholder: 'مثال: 1234567890',
         idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك في فري فاير بدقة.',
@@ -2187,6 +2268,11 @@
         }
       });
 
+      const activeBtn = document.getElementById('tabBtn-' + tabKey);
+      if (activeBtn && activeBtn.scrollIntoView) {
+        try { activeBtn.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+      }
+
       const searchWrap = document.getElementById('pubgSearchWrapper');
       if (searchWrap) {
         if (tabKey === 'pubg') {
@@ -2236,6 +2322,7 @@
         unitSuffix: 'L.E',
         repeatable: false,
         requiresId: true,
+        idKind: 'digits',
         idLabel: 'أدخل رقم الـ ID في ببجي العالمية *',
         idPlaceholder: 'مثال: 5123456789',
         idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك بدقة.',
@@ -2259,6 +2346,7 @@
         repeatable: pack.repeatable,
         qtyLabel: 'الكمية (متاح التكرار):',
         requiresId: pack.requiresId,
+        idKind: pack.requiresId ? 'digits' : 'none',
         idLabel: pack.requiresId
           ? 'أدخل رقم الـ ID في اللعبة *'
           : 'ملاحظات أو بيانات الحساب (شحن QR)',
@@ -2291,6 +2379,7 @@
         repeatable: found.repeatable,
         qtyLabel: found.qtyLabel || 'الكمية:',
         requiresId: isUcMode,
+        idKind: isUcMode ? 'digits' : 'none',
         idLabel: 'أدخل رقم الـ ID اللي هيستلم الشدات UC *',
         idPlaceholder: 'مثال: 5123456789',
         idHint: 'اكتب رقم الـ ID اللي هتستلم عليه الشدات فقط.',
@@ -2301,6 +2390,8 @@
 
     function openModalUI() {
       const backdrop = document.getElementById('orderModalBackdrop');
+      const doneReset = document.getElementById('modalDoneBox');
+      if (doneReset) doneReset.classList.add('hidden');
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
       if (idInput) idInput.value = '';
@@ -2464,29 +2555,28 @@
 
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
-      const playerIdVal = idInput ? idInput.value.trim() : '';
-      const receiverVal = receiverInput ? receiverInput.value.trim() : '';
+      let playerIdVal = idInput ? idInput.value.trim() : '';
+      let receiverVal = receiverInput ? receiverInput.value.trim() : '';
 
       const isSell = checkoutState.mode === 'sell';
 
       if (isSell) {
         if (checkoutState.paymentMethod === 'uc') {
-          if (!playerIdVal) {
-            showToast('من فضلك اكتب رقم الـ ID فقط أولاً!');
-            if (idInput) idInput.focus();
-            return;
-          }
+          const idCheck = sgCheckPlayerId(playerIdVal, 'digits');
+          if (!idCheck.ok) { showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+          playerIdVal = idCheck.value;
+          if (idInput) idInput.value = playerIdVal;
         } else {
-          if (!receiverVal) {
-            showToast('من فضلك اكتب رقم الكاش فقط أولاً!');
-            if (receiverInput) receiverInput.focus();
-            return;
-          }
+          const phoneCheck = sgCheckPhone(receiverVal);
+          if (!phoneCheck.ok) { showToast(phoneCheck.message); if (receiverInput) receiverInput.focus(); return; }
+          receiverVal = phoneCheck.value;
+          if (receiverInput) receiverInput.value = receiverVal;
         }
-      } else if (item.requiresId && !playerIdVal) {
-        showToast('من فضلك اكتب رقم الـ ID الخاص بحسابك في اللعبة أولاً!');
-        if (idInput) idInput.focus();
-        return;
+      } else {
+        const idCheck = sgCheckPlayerId(playerIdVal, item.idKind || (item.requiresId ? 'digits' : 'none'));
+        if (!idCheck.ok) { showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+        playerIdVal = idCheck.value;
+        if (idInput) idInput.value = playerIdVal;
       }
 
       const totalAmount = item.unitPrice * checkoutState.quantity;
@@ -2506,7 +2596,7 @@
 
         const lines = [
           'السلام عليكم SG STORE 👋',
-          'عايز ابدل شعبيه / فوري',
+          'عايز أبدّل شعبية / جحفلة',
           `• القسم: ${item.badge}`,
           `• البند: ${item.title}`,
         ];
@@ -2536,14 +2626,16 @@
         }
 
         lines.push(`• الإجمالي: ${displayTotal}`);
-        lines.push(`• ${item.requiresId ? 'ID اللاعب' : 'ملاحظات'}: ${playerIdVal || 'شحن QR'}`);
+        const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
+        lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن QR'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
         lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
       }
 
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+
       if (platform === 'whatsapp') {
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       } else {
         copyTextToClipboard(
@@ -2551,6 +2643,22 @@
           'تم نسخ تفاصيل طلبك! الصق الرسالة في تيليجرام SG STORE.'
         );
         window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
+      }
+
+      const doneBox = document.getElementById('modalDoneBox');
+      if (doneBox) {
+        const waDone = doneBox.querySelector('[data-sg-wa]');
+        const tgDone = doneBox.querySelector('[data-sg-tg]');
+        const copyDone = doneBox.querySelector('[data-sg-copy]');
+        if (waDone) waDone.href = waUrl;
+        if (tgDone) tgDone.href = TELEGRAM_STORE_URL;
+        if (copyDone) {
+          copyDone.onclick = function () {
+            copyTextToClipboard(formattedMessage, 'تم نسخ الطلب. الصقه في واتساب أو تيليجرام.');
+          };
+        }
+        doneBox.classList.remove('hidden');
+        try { doneBox.scrollIntoView({ block: 'center' }); } catch (e) {}
       }
     }
 
@@ -2730,7 +2838,7 @@
         if (customerName) lines.push('الاسم: ' + customerName);
         if (gameSelect.value) lines.push('اللعبة: ' + gameSelect.value);
         if (packSelect.value) lines.push('الباقة: ' + packSelect.value);
-        if (priceField.value) lines.push('الإجمالي: ' + priceField.value + ' ج.م');
+        if (priceField.value) lines.push('الإجمالي: ' + (/^[0-9]+$/.test(priceField.value) ? priceField.value + ' ج.م' : priceField.value));
         const pid = document.getElementById('sgPlayerId').value.trim();
         if (pid) lines.push('ID اللاعب: ' + pid);
         const wa = document.getElementById('sgWhatsapp').value.trim();
@@ -2835,10 +2943,27 @@
           showError('اختار اللعبة والباقة الأول.');
           return false;
         }
-        const pid = document.getElementById('sgPlayerId').value.trim();
-        if (!pid) {
-          showError('اكتب الـ ID بتاعك في اللعبة.');
+        const gameValue = gameSelect.value;
+        const idKindForGame = (gameValue === 'PUBG Mobile - شدات UC' || gameValue === 'Free Fire - جواهر') ? 'digits'
+          : (gameValue === 'FIFA / FC - FC Points' || gameValue === 'eFootball PES - كوينز') ? 'text'
+          : (gameValue === 'لعبة أخرى' ? 'none' : 'digits');
+        const idField = document.getElementById('sgPlayerId');
+        const pidCheck = sgCheckPlayerId(idField.value, idKindForGame);
+        if (!pidCheck.ok) {
+          showError(pidCheck.message);
+          idField.focus();
           return false;
+        }
+        idField.value = pidCheck.value;
+        const waField = document.getElementById('sgWhatsapp');
+        if (waField.value.trim()) {
+          const phoneCheck = sgCheckPhone(waField.value);
+          if (!phoneCheck.ok) {
+            showError(phoneCheck.message);
+            waField.focus();
+            return false;
+          }
+          waField.value = phoneCheck.value;
         }
         if (receipt.files && receipt.files[0] && receipt.files[0].size > 10 * 1024 * 1024) {
           showError('صورة الإيصال أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
