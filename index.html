@@ -884,13 +884,17 @@
           <div class="text-sm font-black text-slate-300">الإجمالي المطلوب: <span id="sgTotalValue" class="text-electric text-lg num-tabular">—</span></div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <button type="submit" id="sgSubmitBtn"
+              class="rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-base px-6 py-3 shadow-lg shadow-electric/25 transition flex items-center justify-center gap-2">
+              <span>اطلب الآن</span>
+            </button>
+            <button type="button" onclick="sgWhatsAppInquiry()"
               class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base px-6 py-3 shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2">
-              <span>إرسال الطلب عبر واتساب</span>
+              <span>استفسار على واتساب</span>
             </button>
           </div>
         </div>
         <p class="text-[11px] font-bold text-slate-500 leading-relaxed">
-          واتساب بيفتح الرسالة جاهزة للإرسال. الصقها وابعتها.
+          اطلب الآن يبعت الطلب على طول. واتساب للاستفسار بس.
         </p>
         <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
       </form>
@@ -3273,7 +3277,7 @@
           }
         }
 
-        window.open(waUrl, '_blank', 'noopener');
+        // واتساب بقى للاستفسار بس، فالطلب مش بيفتحه لوحده
 
         // تسجيل الطلب في شيت المتجر (لو الإندبوينت متظبط)
         if (ORDER_ENDPOINT) {
