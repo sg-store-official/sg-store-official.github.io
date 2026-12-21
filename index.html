@@ -2759,7 +2759,7 @@
         showToast('ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.');
         return;
       }
-      if (shotFile.size > 10 * 1024 * 1024) {
+      if (shotFile && shotFile.size > 10 * 1024 * 1024) {
         if (modalReceiptError) {
           modalReceiptError.textContent = 'الصورة أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.';
           modalReceiptError.classList.remove('hidden');
