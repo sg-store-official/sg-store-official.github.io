@@ -771,21 +771,13 @@
             />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="grid grid-cols-1 gap-3 pt-2">
             <button
               type="button"
-              onclick="submitCustomGameOrder('whatsapp')"
+              onclick="submitCustomGameOrder()"
               class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>استفسار / طلب عبر واتساب</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="submitCustomGameOrder('telegram')"
-              class="py-4 px-5 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-base shadow-lg shadow-electric/20 transition flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>نسخ الطلب وفتح تيليجرام</span>
             </button>
           </div>
         </div>
@@ -893,14 +885,10 @@
               class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base px-6 py-3 shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2">
               <span>إرسال الطلب عبر واتساب</span>
             </button>
-            <button type="button" id="sgTelegramBtn"
-              class="rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-base px-6 py-3 shadow-lg shadow-electric/25 transition flex items-center justify-center gap-2">
-              <span>إرسال الطلب عبر تيليجرام</span>
-            </button>
           </div>
         </div>
         <p class="text-[11px] font-bold text-slate-500 leading-relaxed">
-          واتساب بيفتح الرسالة جاهزة للإرسال. تيليجرام بينسخ الطلب ويفتح المحادثة. الصقه وابعته.
+          واتساب بيفتح الرسالة جاهزة للإرسال. الصقها وابعتها.
         </p>
         <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
       </form>
@@ -915,12 +903,6 @@
         <div class="flex flex-wrap gap-2">
           <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
             class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
-          <a id="sgOrderTgLink" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener"
-            class="hidden rounded-xl bg-electric text-obsidian font-black px-5 py-2.5">افتح محادثة تيليجرام</a>
-          <button type="button" id="sgCopyOrder"
-            class="hidden rounded-xl border border-electric/60 bg-electric/10 text-electric font-black text-sm px-4 py-2.5">
-            انسخ الطلب
-          </button>
           <button type="button" id="sgShareReceipt"
             class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
             ابعت صورة الإيصال
@@ -1290,28 +1272,19 @@
         </div>
 
         <div id="modalReminderBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs font-black text-amber-200 leading-relaxed">
-          📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب أو تيليجرام.
+          📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب.
         </div>
       </div>
 
       <div class="space-y-2.5 pt-1">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-3">
           <button
             type="button"
-            onclick="submitModalOrder('whatsapp')"
+            onclick="submitModalOrder()"
             class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
           >
             <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
             <span dir="ltr" class="text-[11px] font-extrabold text-emerald-100 mt-0.5 num-tabular">01507807760</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="submitModalOrder('telegram')"
-            class="py-3.5 px-4 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm sm:text-base shadow-lg shadow-electric/25 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
-          >
-            <span id="submitTelegramText">إرسال الطلب عبر تيليجرام</span>
-            <span dir="ltr" class="text-[11px] font-black text-obsidian/80 mt-0.5">@SG_STORE_1</span>
           </button>
         </div>
 
@@ -1321,8 +1294,6 @@
           <p class="text-[11px] font-bold text-slate-300 leading-relaxed">لو واتساب مفتحش لوحده، دوس الزرار الأخضر تحت.</p>
           <div class="flex flex-wrap gap-2">
             <a data-sg-wa href="https://wa.me/201507807760" target="_blank" rel="noopener" class="rounded-xl bg-emerald-500 text-obsidian font-black text-xs px-4 py-2.5">افتح واتساب وابعت الصورة</a>
-            <a data-sg-tg href="https://t.me/SG_STORE_1" target="_blank" rel="noopener" class="rounded-xl bg-electric text-obsidian font-black text-xs px-4 py-2.5">افتح تيليجرام</a>
-            <button type="button" data-sg-copy class="rounded-xl border border-electric/60 bg-electric/10 text-electric font-black text-xs px-4 py-2.5 cursor-pointer">انسخ الطلب</button>
           </div>
         </div>
 
@@ -1344,7 +1315,6 @@
     const WHATSAPP_LOCAL_NUMBER = '01507807760';
     const WHATSAPP_NUMBER = '201507807760';
     const TELEGRAM_HANDLE = '@SG_STORE_1';
-    const TELEGRAM_STORE_URL = 'https://t.me/SG_STORE_1';
     // رابط تطبيق Google Apps Script بعد النشر (بينتهي بـ /exec).
     // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
     const ORDER_ENDPOINT = '';
@@ -2601,7 +2571,6 @@
         }
 
         document.getElementById('submitWhatsappText').textContent = 'إرسال طلب البيع عبر واتساب';
-        document.getElementById('submitTelegramText').textContent = 'إرسال طلب البيع عبر تيليجرام';
       } else {
         if (methodHeading) {
           methodHeading.classList.remove('hidden');
@@ -2631,9 +2600,8 @@
           ussdBox.classList.add('hidden');
         }
 
-        reminderBox.innerHTML = '📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب أو تيليجرام.';
+        reminderBox.innerHTML = '📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب.';
         document.getElementById('submitWhatsappText').textContent = 'إرسال الطلب عبر واتساب';
-        document.getElementById('submitTelegramText').textContent = 'إرسال الطلب عبر تيليجرام';
 
         if (!SG_INSTAPAY_ENABLED) {
           if (ipBtn) ipBtn.classList.add('hidden');
@@ -2645,7 +2613,7 @@
       }
     }
 
-    function submitModalOrder(platform) {
+    function submitModalOrder() {
       const item = checkoutState.item;
       if (!item) return;
 
@@ -2743,34 +2711,18 @@
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
 
-      if (platform === 'whatsapp') {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        copyTextToClipboard(
-          formattedMessage,
-          'تم نسخ تفاصيل طلبك! الصق الرسالة في تيليجرام SG STORE.'
-        );
-        window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
-      }
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
 
       const doneBox = document.getElementById('modalDoneBox');
       if (doneBox) {
         const waDone = doneBox.querySelector('[data-sg-wa]');
-        const tgDone = doneBox.querySelector('[data-sg-tg]');
-        const copyDone = doneBox.querySelector('[data-sg-copy]');
         if (waDone) waDone.href = waUrl;
-        if (tgDone) tgDone.href = TELEGRAM_STORE_URL;
-        if (copyDone) {
-          copyDone.onclick = function () {
-            copyTextToClipboard(formattedMessage, 'تم نسخ الطلب. الصقه في واتساب أو تيليجرام.');
-          };
-        }
         doneBox.classList.remove('hidden');
         try { doneBox.scrollIntoView({ block: 'center' }); } catch (e) {}
       }
     }
 
-    function submitCustomGameOrder(platform) {
+    function submitCustomGameOrder() {
       const gameEl = document.getElementById('customGameSelect');
       const packEl = document.getElementById('customGamePackInput');
       const idEl = document.getElementById('customGamePlayerId');
@@ -2803,16 +2755,8 @@
         contact: '',
       });
 
-      if (platform === 'whatsapp') {
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        copyTextToClipboard(
-          message,
-          'تم نسخ تفاصيل طلبك! جاري فتح تيليجرام المتجر...'
-        );
-        window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
-      }
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
     document.getElementById('orderModalBackdrop').addEventListener('click', (event) => {
@@ -3048,15 +2992,11 @@
         errBox.classList.remove('hidden');
       }
 
-      const tgBtn = document.getElementById('sgTelegramBtn');
       const doneTitle = document.getElementById('sgDoneTitle');
       const doneHint = document.getElementById('sgDoneHint');
-      const orderTgLink = document.getElementById('sgOrderTgLink');
-      const copyOrderBtn = document.getElementById('sgCopyOrder');
       const nameInput = document.getElementById('sgName');
       const sheetStatus = document.getElementById('sgSheetStatus');
       const WA_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
-      const TG_DONE_HINT = 'تم نسخ الطلب. لو تيليجرام مفتحش لوحده، اضغط زر تيليجرام تحت. بعدها الصق الرسالة (لصق) وابعت، وارفق صورة إيصال التحويل في نفس المحادثة.';
 
       function validateOrder() {
         errBox.classList.add('hidden');
@@ -3093,10 +3033,9 @@
         return true;
       }
 
-      function sendOrder(platform) {
+      function sendOrder() {
         if (!validateOrder()) return;
 
-        const isTelegram = platform === 'telegram';
         const text = orderLines().join('\n');
         sgCaptureOrder({
           type: 'طلب شحن',
@@ -3111,10 +3050,8 @@
 
         summaryBox.textContent = text;
         orderWaLink.href = waUrl;
-        if (doneTitle) doneTitle.textContent = isTelegram ? 'طلبك اتجهز على تيليجرام ✅' : 'طلبك اتجهز على واتساب ✅';
-        if (doneHint) doneHint.textContent = isTelegram ? TG_DONE_HINT : WA_DONE_HINT;
-        if (orderTgLink) orderTgLink.classList.toggle('hidden', !isTelegram);
-        if (copyOrderBtn) copyOrderBtn.classList.toggle('hidden', !isTelegram);
+        if (doneTitle) doneTitle.textContent = 'طلبك اتجهز على واتساب ✅';
+        if (doneHint) doneHint.textContent = WA_DONE_HINT;
         doneBox.classList.remove('hidden');
         doneBox.scrollIntoView({ block: 'center' });
 
@@ -3131,18 +3068,11 @@
           }
         }
 
-        if (isTelegram) {
-          // copy while the click is still active so the clipboard call keeps the user gesture,
-          // then open the chat in the same tick so the new tab is not treated as a popup
-          copyTextToClipboard(text, 'تم نسخ الطلب! الصقه في محادثة تيليجرام وابعت.');
-          window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
-        } else {
-          window.open(waUrl, '_blank', 'noopener');
-        }
+        window.open(waUrl, '_blank', 'noopener');
 
         // تسجيل الطلب في شيت المتجر (لو الإندبوينت متظبط)
         if (ORDER_ENDPOINT) {
-          const chatLabel = isTelegram ? 'تيليجرام' : 'واتساب';
+          const chatLabel = 'واتساب';
           const payload = {
             ref: orderRefFor(text),
             name: nameInput ? nameInput.value.trim() : '',
@@ -3152,7 +3082,7 @@
             playerId: document.getElementById('sgPlayerId').value.trim(),
             contact: document.getElementById('sgWhatsapp').value.trim(),
             notes: document.getElementById('sgNotes').value.trim(),
-            channel: platform,
+            channel: 'whatsapp',
             receipt: null,
           };
           setSheetStatus('pending', 'جاري تسجيل الطلب في قائمة المتجر...');
@@ -3176,18 +3106,9 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        sendOrder('whatsapp');
+        sendOrder();
       });
 
-      if (tgBtn) {
-        tgBtn.addEventListener('click', () => sendOrder('telegram'));
-      }
-
-      if (copyOrderBtn) {
-        copyOrderBtn.addEventListener('click', () => {
-          copyTextToClipboard(summaryBox.textContent || '', 'تم نسخ الطلب. الصقه في تيليجرام وابعت.');
-        });
-      }
     })();
   </script>
   <script>
