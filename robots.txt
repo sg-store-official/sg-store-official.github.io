@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sg-store-official.github.io/sitemap.xml
+Sitemap: https://sg-store-official.github.io/sg-shop/sitemap.xml
