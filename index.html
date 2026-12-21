@@ -2725,6 +2725,14 @@
       const modalReceiptError = document.getElementById('modalReceiptError');
       if (modalReceiptError) { modalReceiptError.textContent = ''; modalReceiptError.classList.add('hidden'); }
       if (!shotFile) {
+        const idElTop = document.getElementById('modalPlayerIdInput');
+        const needsIdTop = !(checkoutState.mode === 'sell' && checkoutState.paymentMethod !== 'uc');
+        if (needsIdTop && idElTop && !idElTop.value.trim()) {
+          sgModalIdError('اكتب رقم الـ ID بتاعك في اللعبة الأول.');
+          showToast('اكتب رقم الـ ID بتاعك في اللعبة الأول.');
+          try { idElTop.focus(); } catch (e) {}
+          return;
+        }
         if (modalReceiptError) {
           modalReceiptError.textContent = 'ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.';
           modalReceiptError.classList.remove('hidden');
