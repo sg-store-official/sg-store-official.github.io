@@ -1,6 +1,6 @@
 /* SG STORE service worker: makes the shop installable and keeps the last copy
    of the pages and icons so it opens even on a bad connection. */
-const CACHE = 'sg-store-v7';
+const CACHE = 'sg-store-v8';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/assets/art/pubg.webp', '/assets/art/freefire.webp', '/assets/art/fifa.webp',
   '/assets/art/pes.webp', '/assets/art/growth.webp', '/assets/art/popularity.webp'];
