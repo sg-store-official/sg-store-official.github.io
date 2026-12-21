@@ -307,6 +307,7 @@
               <option value="Free Fire - جواهر">فري فاير - جواهر</option>
               <option value="FIFA / FC - FC Points">فيفا - FC Points</option>
               <option value="eFootball PES - كوينز">بيس - كوينز</option>
+              <option value="جواهر ببجي وحزم الازدهار">جواهر ببجي وحزم الازدهار</option>
               <option value="لعبة أخرى">لعبة أخرى (اكتب التفاصيل في الملاحظات)</option>
             </select>
           </label>
@@ -333,6 +334,7 @@
             <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
               placeholder="مثال: 5123456789"
               class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
+            <span id="sgPlayerIdError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
           </label>
 
           <label class="block">
@@ -354,10 +356,11 @@
         </div>
 
         <label class="block">
-          <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> (اختياري)</span>
-          <input type="file" name="receipt" id="sgReceipt" accept="image/*"
+          <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> <span class="text-red-400">*</span></span>
+          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
             class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">لو حوّلت خلاص، ارفع صورة التحويل وهتيجي مع الطلب على طول. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+          <span id="sgReceiptError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
         </label>
 
         <label class="block">
@@ -2519,6 +2522,7 @@
           : 'حزمة الازدهار تُشحن بنظام QR عند التواصل معنا.',
       };
       checkoutState.quantity = 1;
+      if (!checkoutState.item.repeatable && sgPrefillOrderForm('جواهر ببجي وحزم الازدهار', checkoutState.item.unitPrice, checkoutState.item.title)) return;
       openModalUI();
     }
 
@@ -2550,7 +2554,7 @@
     }
 
     // بيملّي فورم الطلب اللي فوق ويطلّعه في الشاشة لما العميل يختار باقة
-    function sgPrefillOrderForm(formGame, price) {
+    function sgPrefillOrderForm(formGame, price, label) {
       try {
         const gameSel = document.getElementById('sgGameSelect');
         const packSel = document.getElementById('sgPackageSelect');
@@ -2559,9 +2563,16 @@
         gameSel.value = formGame;
         gameSel.dispatchEvent(new Event('change', { bubbles: true }));
         let idx = -1;
-        for (let i = 0; i < packSel.options.length; i++) {
-          const opt = packSel.options[i];
-          if (opt.dataset && String(opt.dataset.price) === String(price)) { idx = i; break; }
+        if (label) {
+          for (let i = 0; i < packSel.options.length; i++) {
+            if (String(packSel.options[i].value).indexOf(label) === 0) { idx = i; break; }
+          }
+        }
+        if (idx < 0) {
+          for (let i = 0; i < packSel.options.length; i++) {
+            const opt = packSel.options[i];
+            if (opt.dataset && String(opt.dataset.price) === String(price)) { idx = i; break; }
+          }
         }
         if (idx < 0) return false;
         packSel.selectedIndex = idx;
@@ -2988,6 +2999,12 @@
             price: p.price,
           }));
         }
+        if (game === 'جواهر ببجي وحزم الازدهار') {
+          return GROWTH_PACKAGES.map((p) => ({
+            label: p.title + ' — ' + money(p.price),
+            price: p.price,
+          }));
+        }
         if (game === 'eFootball PES - كوينز') {
           return PES_COIN_PACKAGES.map((p) => ({
             label: p.coins + ' كوينز — ' + money(p.price),
@@ -3176,10 +3193,25 @@
       const nameInput = document.getElementById('sgName');
       const sheetStatus = document.getElementById('sgSheetStatus');
       const shotStatus = document.getElementById('sgShotStatus');
+      const playerIdError = document.getElementById('sgPlayerIdError');
+      const receiptError = document.getElementById('sgReceiptError');
       const WA_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
+
+      function showFieldError(el, msg) {
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+      function hideFieldError(el) {
+        if (!el) return;
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
 
       function validateOrder() {
         errBox.classList.add('hidden');
+        hideFieldError(playerIdError);
+        hideFieldError(receiptError);
         if (!gameSelect.value || !packSelect.value) {
           showError('اختار اللعبة والباقة الأول.');
           return false;
@@ -3191,6 +3223,7 @@
         const idField = document.getElementById('sgPlayerId');
         const pidCheck = sgCheckPlayerId(idField.value, idKindForGame);
         if (!pidCheck.ok) {
+          showFieldError(playerIdError, pidCheck.message);
           showError(pidCheck.message);
           idField.focus();
           return false;
@@ -3206,8 +3239,17 @@
           }
           waField.value = phoneCheck.value;
         }
-        if (receipt.files && receipt.files[0] && receipt.files[0].size > 10 * 1024 * 1024) {
-          showError('صورة الإيصال أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
+        if (!receipt.files || !receipt.files[0]) {
+          const msg = 'ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.';
+          showFieldError(receiptError, msg);
+          showError(msg);
+          try { receipt.focus(); } catch (e) {}
+          return false;
+        }
+        if (receipt.files[0].size > 10 * 1024 * 1024) {
+          const msg = 'الصورة أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.';
+          showFieldError(receiptError, msg);
+          showError(msg);
           return false;
         }
         return true;
