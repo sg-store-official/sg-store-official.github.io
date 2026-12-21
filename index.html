@@ -1198,6 +1198,31 @@
           </p>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modalNameInput" class="block text-sm font-black text-slate-200 mb-2">اسمك (اختياري)</label>
+            <input
+              id="modalNameInput"
+              type="text"
+              autocomplete="name"
+              placeholder="اكتب اسمك لو حابب"
+              class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right"
+            />
+          </div>
+          <div>
+            <label for="modalWhatsappInput" class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</label>
+            <input
+              id="modalWhatsappInput"
+              type="tel"
+              autocomplete="tel"
+              dir="ltr"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right num-tabular"
+            />
+            <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبت رقمك، نتواصل معاك عليه لو احتجنا.</p>
+          </div>
+        </div>
+
         <div id="modalReceiverFieldWrapper" class="hidden">
           <label id="modalReceiverLabel" for="modalReceiverInput" class="block text-sm font-black text-slate-200 mb-2">
             رقم الاستلام <span class="text-red-400">*</span>
@@ -2686,6 +2711,21 @@
         return;
       }
 
+      const modalNameInput = document.getElementById('modalNameInput');
+      const modalWaInput = document.getElementById('modalWhatsappInput');
+      const customerName = modalNameInput ? modalNameInput.value.trim() : '';
+      let customerWa = modalWaInput ? modalWaInput.value.trim() : '';
+      if (customerWa) {
+        const waCheck = sgCheckPhone(customerWa);
+        if (!waCheck.ok) {
+          showToast(waCheck.message);
+          if (modalWaInput) modalWaInput.focus();
+          return;
+        }
+        customerWa = waCheck.value;
+        if (modalWaInput) modalWaInput.value = customerWa;
+      }
+
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
       let playerIdVal = idInput ? idInput.value.trim() : '';
@@ -2777,7 +2817,8 @@
           ? (checkoutState.paymentMethod === 'uc' ? 'استلام شدات UC' : 'استلام كاش')
           : (checkoutState.paymentMethod === 'vodafone' ? 'فودافون كاش' : 'انستاباي'),
         playerId: isSell && checkoutState.paymentMethod !== 'uc' ? '' : playerIdVal,
-        contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : '',
+        contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : customerWa,
+        customerName: customerName,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
