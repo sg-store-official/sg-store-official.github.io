@@ -7,6 +7,11 @@
   <meta name="description" content="شحن شدات ببجي UC وجواهر فري فاير وفيفا وبيس فوراً بالـ ID في مصر. ادفع بفودافون كاش، ابعت صورة التحويل على واتساب، والشحن يبدأ أول ما نتأكد إن التحويل وصل." />
   <link rel="canonical" href="https://sg-store-official.github.io/" />
   <meta name="theme-color" content="#090A0F" />
+  <!-- Never let an old copy of this page or its assets win over a fresh one. -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="sg-build" content="2026-12-21.29" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -84,8 +89,8 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest?v=29" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=29" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -3423,7 +3428,20 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/sw.js?v=29').then((reg) => {
+          try { reg.update(); } catch (e) {}
+        }).catch(() => {});
+        // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
+        // الزائر يشوف آخر نسخة من غير ما يمسح الكاش بإيده.
+        let sgReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (sgReloading) return;
+          if (sessionStorage.getItem('sgSwReloaded') === '1') return;
+          sgReloading = true;
+          try { sessionStorage.setItem('sgSwReloaded', '1'); } catch (e) {}
+          location.reload();
+        });
+        setTimeout(() => { try { sessionStorage.removeItem('sgSwReloaded'); } catch (e) {} }, 4000);
       });
     }
   </script>

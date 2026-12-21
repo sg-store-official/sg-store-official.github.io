@@ -1,6 +1,7 @@
 /* SG STORE service worker: makes the shop installable and keeps the last copy
    of the pages and icons so it opens even on a bad connection. */
-const CACHE = 'sg-store-v28';
+const CACHE = 'sg-store-v29';
+const BUILD = '2026-12-21.29';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/assets/art/pubg.webp', '/assets/art/freefire.webp', '/assets/art/fifa.webp',
   '/assets/art/pes.webp', '/assets/art/growth.webp', '/assets/art/popularity.webp'];
@@ -21,16 +22,24 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data === 'sg-skip-waiting') self.skipWaiting();
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Always ask the network for a fresh copy: cache: 'no-store' skips the browser's
+  // HTTP cache too, so a page that was cached before a release can never win.
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-store' })
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
