@@ -195,6 +195,52 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #00D4FF;
     }
+
+    /* ---- shop-style payment card ---- */
+    .sg-pay { display: flex; align-items: center; gap: 10px; padding: 13px; border-radius: 14px;
+      border: 1px solid rgba(239, 68, 68, .55); background: rgba(239, 68, 68, .10); }
+    .sg-pay .sg-dot { width: 11px; height: 11px; border-radius: 50%; background: #E60000; flex: 0 0 auto;
+      box-shadow: 0 0 0 3px rgba(230, 0, 0, .22); }
+    .sg-pay b { display: block; font-size: 14px; font-weight: 900; color: #fff; }
+    .sg-pay small { display: block; font-size: 10.5px; color: #FFC9C9; font-weight: 800; }
+    .sg-wallet { border: 1px solid rgba(148, 163, 184, .22); border-radius: 14px; padding: 12px; background: #0B101B; }
+    .sg-wallet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sg-wallet-label { font-size: 11px; color: #94A3B8; font-weight: 800; }
+    .sg-wallet-num { font-size: 19px; font-weight: 900; letter-spacing: .5px; color: #fff; }
+    .sg-copy { border: 1px solid rgba(0, 212, 255, .4); background: rgba(0, 212, 255, .10); color: #00D4FF;
+      border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+    .sg-ussd { margin-top: 11px; padding-top: 11px; border-top: 1px dashed rgba(148, 163, 184, .22); }
+    .sg-ussd-label { font-size: 11px; color: #94A3B8; font-weight: 800; margin-bottom: 5px; }
+    .sg-ussd-code { display: block; font-size: 15px; font-weight: 900; color: #FFD37A; letter-spacing: .3px;
+      background: rgba(255, 176, 32, .09); border: 1px dashed rgba(255, 176, 32, .4);
+      border-radius: 10px; padding: 8px 10px; text-align: center; }
+    .sg-ussd-call { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
+      border-radius: 10px; padding: 9px; background: #C81E1E; color: #fff; font-size: 12.5px; font-weight: 900; }
+    .sg-ussd-call:hover { background: #E12A2A; }
+    .sg-drop { display: block; border: 1px dashed rgba(148, 163, 184, .35); border-radius: 14px; padding: 14px;
+      background: #0B101B; text-align: center; cursor: pointer; }
+    .sg-drop.has { border-style: solid; border-color: rgba(34, 197, 94, .45); background: rgba(34, 197, 94, .08); }
+    .sg-drop.invalid { border-color: #F87171; background: rgba(248, 113, 113, .08); }
+    .sg-file { display: none; }
+    .sg-up-ic { display: flex; justify-content: center; color: #00D4FF; }
+    .sg-up-t { display: block; font-size: 12.5px; font-weight: 900; color: #E2E8F0; margin-top: 4px; }
+    .sg-up-s { display: block; font-size: 10.5px; color: #94A3B8; font-weight: 700; margin-top: 2px; }
+    .sg-req { font-size: 11px; font-weight: 800; color: #F87171; margin-top: 6px; }
+    .sg-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px;
+      border: 0; border-radius: 14px; font-size: 15px; font-weight: 900; color: #04141A; cursor: pointer;
+      background: linear-gradient(140deg, #00D4FF, #1D9BFF); box-shadow: 0 10px 24px rgba(0, 212, 255, .22); }
+    .sg-note { font-size: 11px; color: #94A3B8; font-weight: 700; text-align: center; margin-top: 8px; }
+    .sg-sticky { position: sticky; bottom: -1px; z-index: 5; display: flex; align-items: center; gap: 12px;
+      background: rgba(9, 10, 15, .96); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(148, 163, 184, .18);
+      margin: 0 -20px -20px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); }
+    .sg-sticky .sg-total { flex: 0 0 auto; min-width: 92px; line-height: 1.15; }
+    .sg-sticky .sg-total small { display: block; font-size: 10.5px; color: #94A3B8; font-weight: 800; }
+    .sg-sticky .sg-total b { font-size: 18px; font-weight: 900; color: #fff; white-space: nowrap; }
+    .sg-sticky .sg-btn { flex: 1 1 auto; height: 46px; font-size: 14px; }
+    @media (min-width: 640px) {
+      .sg-sticky { margin: 0 -24px -24px; padding-left: 24px; padding-right: 24px; }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
@@ -866,13 +912,17 @@
           </label>
         </div>
 
-        <label class="block">
+        <div class="block">
           <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> <span class="text-red-400">*</span></span>
-          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
-            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+          <label class="sg-drop" id="sgDropBoxForm" for="sgReceipt">
+            <input type="file" name="receipt" id="sgReceipt" accept="image/*" required class="sg-file" onchange="sgFormShotChosen(this)" />
+            <span class="sg-up-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8.4h2.6l1.4-2.2h8l1.4 2.2H20a1.6 1.6 0 0 1 1.6 1.6v7.6A1.6 1.6 0 0 1 20 19.2H4a1.6 1.6 0 0 1-1.6-1.6v-7.6A1.6 1.6 0 0 1 4 8.4z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <span class="sg-up-t" id="sgUpTitleForm">ارفع صورة التحويل</span>
+            <span class="sg-up-s" id="sgUpSubForm">صورة واحدة، أقل من 10 ميجا</span>
+          </label>
+          <span class="sg-req block">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
           <span id="sgReceiptError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
-        </label>
+        </div>
 
         <label class="block">
           <span class="block text-sm font-black text-slate-200 mb-2">ملاحظات (اختياري)</span>
@@ -1269,46 +1319,48 @@
           </button>
         </div>
 
-        <div id="paymentInfoBox" class="rounded-2xl bg-obsidian border border-slate-800 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div id="paymentMethodTitle" class="text-xs font-extrabold text-slate-400">
-                رقم محفظة فودافون كاش:
-              </div>
-              <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-wider">
-                01033511989
-              </div>
-            </div>
+        <div id="sgPayPanel" class="sg-pay">
+          <span class="sg-dot"></span>
+          <div>
+            <b>فودافون كاش</b>
+            <small>حوّل مبلغ الطلب على الرقم اللي تحت</small>
+          </div>
+        </div>
 
+        <div id="paymentInfoBox" class="sg-wallet">
+          <div class="sg-wallet-top">
+            <div>
+              <div id="paymentMethodTitle" class="sg-wallet-label">رقم محفظة فودافون كاش</div>
+              <div dir="ltr" class="sg-wallet-num num-tabular">01033511989</div>
+            </div>
             <button
               type="button"
               onclick="copyCashNumber('تم نسخ الرقم 01033511989 بنجاح!')"
-              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs transition cursor-pointer"
+              class="sg-copy"
             >
               نسخ الرقم
             </button>
           </div>
 
-          <div id="vodafoneUssdBox" class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold text-slate-400">
-              كود التحويل السريع:
-              <span id="modalUssdCodeText" dir="ltr" class="text-amber-300 font-black num-tabular">*9*7*01033511989*65#</span>
-            </div>
-            <a
-              id="modalUssdDialLink"
-              href="tel:*9*7*01033511989*65%23"
-              class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs shadow-md transition inline-flex items-center gap-1.5"
-            >
-              <span>📞 اطلب كود التحويل</span>
+          <div id="vodafoneUssdBox" class="sg-ussd">
+            <div class="sg-ussd-label">كود التحويل السريع (بمبلغ الطلب)</div>
+            <span id="modalUssdCodeText" dir="ltr" class="sg-ussd-code num-tabular">*9*7*01033511989*65#</span>
+            <a id="modalUssdDialLink" href="tel:*9*7*01033511989*65%23" class="sg-ussd-call">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6.6 3.4h3l1.4 3.6-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.6 5.6a2 2 0 0 1 2-2.2z" fill="currentColor"/></svg>
+              <span>اطلب كود التحويل</span>
             </a>
           </div>
         </div>
 
         <div class="pt-1" id="modalShotWrapper">
-          <label for="modalReceiptInput" class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش <span class="text-red-400">*</span></label>
-          <input type="file" id="modalReceiptInput" accept="image/*" required
-            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <p class="text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا.</p>
+          <div class="block text-sm font-black text-slate-200 mb-2">صورة التحويل <span class="text-red-400">*</span></div>
+          <label for="modalReceiptInput" class="sg-drop" id="sgDropBox">
+            <input type="file" id="modalReceiptInput" accept="image/*" required class="sg-file" onchange="sgModalShotChosen(this)" />
+            <span class="sg-up-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8.4h2.6l1.4-2.2h8l1.4 2.2H20a1.6 1.6 0 0 1 1.6 1.6v7.6A1.6 1.6 0 0 1 20 19.2H4a1.6 1.6 0 0 1-1.6-1.6v-7.6A1.6 1.6 0 0 1 4 8.4z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <span class="sg-up-t" id="sgUpTitle">ارفع صورة التحويل</span>
+            <span class="sg-up-s" id="sgUpSub">صورة واحدة، أقل من 10 ميجا</span>
+          </label>
+          <p class="sg-req">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت.</p>
           <p id="modalReceiptError" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
         </div>
 
@@ -1320,7 +1372,7 @@
       <div class="space-y-2.5 pt-1">
         <div class="rounded-2xl border-2 border-electric/40 bg-electric/5 p-3 space-y-2.5">
           <div class="text-center text-base font-black text-white">اطلب الآن</div>
-          <p class="text-center text-[11px] font-bold text-slate-300 leading-relaxed">اكتب الـ ID، ارفع صورة التحويل، واضغط الزرار الأخضر.</p>
+          <p class="text-center text-[11px] font-bold text-slate-300 leading-relaxed">اطلب الآن يبعت الطلب على طول. واتساب للاستفسار بس.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
@@ -1360,6 +1412,13 @@
             📋 نسخ تيليجرام: <span dir="ltr" class="font-black">@SG_STORE_1</span>
           </button>
         </div>
+      </div>
+      <div class="sg-sticky" id="sgStickyBar">
+        <div class="sg-total">
+          <small id="sgBarLabel">الإجمالي المطلوب</small>
+          <b id="sgBarTotal" class="num-tabular">—</b>
+        </div>
+        <button type="button" class="sg-btn" onclick="submitModalOrder('bot')">اطلب الآن</button>
       </div>
     </div>
   </div>
@@ -2626,12 +2685,16 @@
       document.getElementById('modalTotalLabel').textContent = isSell
         ? 'إجمالي المقابل لك'
         : 'الإجمالي المطلوب';
+      const sgBarLabel = document.getElementById('sgBarLabel');
+      if (sgBarLabel) sgBarLabel.textContent = isSell ? 'إجمالي المقابل لك' : 'الإجمالي المطلوب';
 
       let displayTotal = `${totalAmount} ${item.unitSuffix}`;
       if (item.customDisplay && checkoutState.quantity === 1) {
         displayTotal = item.customDisplay;
       }
       document.getElementById('modalTotalPrice').textContent = displayTotal;
+      const sgBarTotal = document.getElementById('sgBarTotal');
+      if (sgBarTotal) sgBarTotal.textContent = displayTotal;
 
       const qtyRow = document.getElementById('modalQuantityRow');
       const qtyLabel = document.getElementById('modalQuantityLabel');
@@ -2710,8 +2773,10 @@
         if (checkoutState.paymentMethod === 'vodafone') {
           vfBtn.className = 'py-3 px-3 rounded-2xl border-2 border-red-500 bg-red-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
           ipBtn.className = 'py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
-          payTitle.textContent = 'رقم محفظة فودافون كاش:';
+          payTitle.textContent = 'رقم محفظة فودافون كاش';
           ussdBox.classList.remove('hidden');
+          const sgPayPanelVf = document.getElementById('sgPayPanel');
+          if (sgPayPanelVf) sgPayPanelVf.classList.remove('hidden');
 
           const rawUssd = `*9*7*${PAYMENT_NUMBER}*${totalAmount}#`;
           ussdText.textContent = rawUssd;
@@ -2719,8 +2784,10 @@
         } else {
           ipBtn.className = 'py-3 px-3 rounded-2xl border-2 border-purple-500 bg-purple-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
           vfBtn.className = 'py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
-          payTitle.textContent = 'رقم حساب انستاباي (InstaPay):';
+          payTitle.textContent = 'رقم حساب انستاباي (InstaPay)';
           ussdBox.classList.add('hidden');
+          const sgPayPanelIp = document.getElementById('sgPayPanel');
+          if (sgPayPanelIp) sgPayPanelIp.classList.add('hidden');
         }
 
         const shotWrapBuy = document.getElementById('modalShotWrapper');
@@ -2737,6 +2804,27 @@
         }
       }
     }
+
+    function sgDropUpdate(boxId, titleId, subId, input) {
+      const box = document.getElementById(boxId);
+      const t = document.getElementById(titleId);
+      const sub = document.getElementById(subId);
+      if (!box || !t || !sub) return;
+      const f = input && input.files && input.files[0];
+      if (f) {
+        box.classList.add('has');
+        box.classList.remove('invalid');
+        t.textContent = f.name;
+        sub.textContent = Math.max(1, Math.round(f.size / 1024)) + ' كيلو — هتيجي مع الطلب';
+      } else {
+        box.classList.remove('has');
+        t.textContent = 'ارفع صورة التحويل';
+        sub.textContent = 'صورة واحدة، أقل من 10 ميجا';
+      }
+    }
+
+    function sgModalShotChosen(input) { sgDropUpdate('sgDropBox', 'sgUpTitle', 'sgUpSub', input); }
+    function sgFormShotChosen(input) { sgDropUpdate('sgDropBoxForm', 'sgUpTitleForm', 'sgUpSubForm', input); }
 
     function submitModalOrder(channel) {
       const item = checkoutState.item;
@@ -2756,6 +2844,8 @@
           try { idElTop.focus(); } catch (e) {}
           return;
         }
+        const sgDropBoxErr = document.getElementById('sgDropBox');
+        if (sgDropBoxErr) sgDropBoxErr.classList.add('invalid');
         if (modalReceiptError) {
           modalReceiptError.textContent = 'ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.';
           modalReceiptError.classList.remove('hidden');
