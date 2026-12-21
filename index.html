@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-21.37" />
+  <meta name="sg-build" content="2026-12-21.38" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=37" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=38" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2234,7 +2234,7 @@
           <label class="block">
             <span class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</span>
             <input type="tel" name="whatsapp" id="sgWhatsapp" required autocomplete="tel" dir="ltr"
-              placeholder="01xxxxxxxxx أو +213xxxxxxxxx"
+              placeholder="مثال: 01012345678"
               class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
           </label>
         </div>
@@ -2273,11 +2273,10 @@
       </form>
 
       <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
-        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتبعت على تيليجرام ✅</p>
+        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتبعت</p>
         <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
-          الطلب وصلنا على تيليجرام ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل. لو محتاج تبعت أي حاجة تانية، ابعتها على نفس الحساب @SG_STORE_1.
+          وصلنا على تيليجرام مع صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.
         </p>
-        <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
         <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <div class="flex flex-wrap gap-2">
@@ -2609,7 +2608,7 @@
               type="tel"
               autocomplete="tel"
               dir="ltr"
-              placeholder="01xxxxxxxxx أو +213xxxxxxxxx"
+              placeholder="مثال: 01012345678"
               class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right num-tabular"
             />
             <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبت رقمك، نتواصل معاك عليه لو احتجنا.</p>
@@ -2722,8 +2721,8 @@
         </div>
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
-          <p class="text-sm sm:text-base font-black text-emerald-300">تم تجهيز طلبك ✅</p>
-          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب اتبعت على تيليجرام <span dir="ltr" class="text-[#4FC3F7] font-black">@SG_STORE_1</span> ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
+          <p class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
+          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">وصلنا على تيليجرام مع صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
           <div class="flex flex-wrap gap-2">
             <a data-sg-tg href="https://t.me/SG_STORE_1" target="_blank" rel="noopener" class="rounded-xl bg-[#229ED9] text-white font-black text-xs px-4 py-2.5">افتح تيليجرام</a>
@@ -4518,7 +4517,6 @@
       };
 
       const doneBox = document.getElementById('sgOrderDone');
-      const summaryBox = document.getElementById('sgOrderSummary');
       const shareBtn = document.getElementById('sgShareReceipt');
       const SHOP_WA = '201507807760';
 
@@ -4697,8 +4695,7 @@
         });
         // مفيش أي لينك واتساب للطلب: التيليجرام هو قناة الطلبات الوحيدة.
         window.__sgOrderText = text;
-        summaryBox.textContent = text;
-        if (doneTitle) doneTitle.textContent = 'طلبك اتبعت على تيليجرام ✅';
+        if (doneTitle) doneTitle.textContent = 'طلبك اتبعت';
         if (doneHint) doneHint.textContent = TG_DONE_HINT;
         doneBox.classList.remove('hidden');
         doneBox.scrollIntoView({ block: 'center' });
@@ -4762,7 +4759,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=37').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=38').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
