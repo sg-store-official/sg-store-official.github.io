@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-21.39" />
+  <meta name="sg-build" content="2026-12-21.40" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=39" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=40" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -1756,7 +1756,7 @@
         <div class="rounded-2xl bg-obsidian/70 border border-slate-800 p-4 space-y-1.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center text-base">3</div>
           <h3 class="text-sm sm:text-base font-black text-white">ارفع صورة التحويل مع الطلب</h3>
-          <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">خد اسكرين شوت لرسالة التأكيد وارفعها مع الطلب — بتروح لنا على تيليجرام <span dir="ltr" class="text-[#4FC3F7] font-black">@SG_STORE_1</span></p>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">خد اسكرين شوت لرسالة التأكيد وارفعها مع الطلب — بتروح للمتجر على طول، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
         </div>
       </div>
       <p class="text-xs sm:text-sm font-black text-emerald-300">بنشحن أول ما نتأكد إن التحويل وصل.</p>
@@ -2150,7 +2150,7 @@
               onclick="submitCustomGameOrder()"
               class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>استفسار / طلب عبر تيليجرام</span>
+              <span>استفسار / طلب لعبة تانية</span>
             </button>
           </div>
         </div>
@@ -2183,7 +2183,7 @@
         <div>
           <h2 class="text-xl sm:text-2xl font-black text-white">اطلب الشحن وارفع إيصال الدفع 📸</h2>
           <p class="text-sm text-slate-400 font-bold mt-1 leading-relaxed">
-            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. اضغط إرسال الطلب وهيوصلنا على تيليجرام بكل التفاصيل.
+            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. اضغط إرسال الطلب وهيوصل للمتجر بكل التفاصيل على طول.
           </p>
         </div>
         <span class="text-[11px] font-black px-3 py-1 rounded-full bg-electric/15 text-electric border border-electric/40">تسليم فوري بعد التحقق</span>
@@ -2266,9 +2266,6 @@
             </button>
           </div>
         </div>
-        <p class="text-[11px] font-bold text-slate-500 leading-relaxed">
-          اطلب الآن يبعت الطلب على طول. واتساب للاستفسار بس.
-        </p>
         <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
       </form>
 
@@ -2696,14 +2693,13 @@
         </div>
 
         <div id="modalReminderBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs font-black text-amber-200 leading-relaxed">
-          📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب على تيليجرام. لو حصلت مشكلة في الرفع، ابعتنا على @SG_STORE_1.
+          📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب، والشحن يبدأ أول ما نتأكد إن التحويل وصل.
         </div>
       </div>
 
       <div class="space-y-2.5 pt-1">
         <div class="rounded-2xl border-2 border-electric/40 bg-electric/5 p-3 space-y-2.5">
           <div class="text-center text-base font-black text-white">اطلب الآن</div>
-          <p class="text-center text-[11px] font-bold text-slate-300 leading-relaxed">اطلب الآن يبعت الطلب على طول. واتساب للاستفسار بس.</p>
           <div class="grid grid-cols-1 gap-3">
             <button
               type="button"
@@ -4117,7 +4113,7 @@
 
         const shotWrapBuy = document.getElementById('modalShotWrapper');
         if (shotWrapBuy) shotWrapBuy.classList.remove('hidden');
-        reminderBox.innerHTML = '📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب على تيليجرام. لو حصلت مشكلة في الرفع، ابعتنا على @SG_STORE_1.';
+        reminderBox.innerHTML = '📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب، والشحن يبدأ أول ما نتأكد إن التحويل وصل.';
 
         if (!SG_INSTAPAY_ENABLED) {
           if (ipBtn) ipBtn.classList.add('hidden');
@@ -4371,7 +4367,7 @@
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(message).catch(() => {});
       } catch (e) {}
       window.open('https://t.me/SG_STORE_1', '_blank', 'noopener,noreferrer');
-      showToast('الطلب اتنسخ — ابعته على تيليجرام @SG_STORE_1.');
+      showToast('الطلب اتنسخ — ابعته وهنستلمه على طول.');
     }
 
     document.getElementById('orderModalBackdrop').addEventListener('click', (event) => {
@@ -4709,7 +4705,7 @@
 
         // تسجيل الطلب في شيت المتجر (لو الإندبوينت متظبط)
         if (ORDER_ENDPOINT) {
-          const chatLabel = 'تيليجرام';
+          const chatLabel = 'المتجر';
           const payload = {
             ref: orderRefFor(text),
             name: nameInput ? nameInput.value.trim() : '',
@@ -4751,7 +4747,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=39').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=40').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
