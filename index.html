@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-21.38" />
+  <meta name="sg-build" content="2026-12-21.39" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=38" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=39" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2275,15 +2275,11 @@
       <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
         <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتبعت</p>
         <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
-          وصلنا على تيليجرام مع صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.
+          الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.
         </p>
         <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <div class="flex flex-wrap gap-2">
-          <a id="sgOrderTgLink" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener"
-            class="rounded-xl bg-[#229ED9] text-white font-black px-5 py-2.5">افتح تيليجرام</a>
-          <button type="button" onclick="sgCopyOrderText()"
-            class="rounded-xl border border-slate-600 text-slate-200 font-black px-4 py-2.5">نسخ الطلب</button>
           <button type="button" id="sgShareReceipt"
             class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
             ابعت صورة الإيصال
@@ -2722,12 +2718,8 @@
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
           <p class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
-          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">وصلنا على تيليجرام مع صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
+          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
-          <div class="flex flex-wrap gap-2">
-            <a data-sg-tg href="https://t.me/SG_STORE_1" target="_blank" rel="noopener" class="rounded-xl bg-[#229ED9] text-white font-black text-xs px-4 py-2.5">افتح تيليجرام</a>
-            <button type="button" onclick="sgCopyOrderText()" class="rounded-xl border border-slate-600 text-slate-200 font-black text-xs px-4 py-2.5">نسخ الطلب</button>
-          </div>
         </div>
 
         <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
@@ -2798,7 +2790,7 @@
         el.textContent = '✅ صورة التحويل وصلت مع الطلب. مش محتاج تبعتها تاني.';
       } else {
         el.classList.add('text-amber-300');
-        el.textContent = '⚠️ مقدرناش نرفع صورة التحويل. ابعتها على تيليجرام @SG_STORE_1 في نفس المحادثة.';
+        el.textContent = '⚠️ مقدرناش نرفع صورة التحويل — ابعت الصورة تاني عشان نبدأ الشحن.';
       }
     }
 
@@ -4759,7 +4751,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=38').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=39').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
