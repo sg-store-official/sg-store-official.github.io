@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-21.41" />
+  <meta name="sg-build" content="2026-12-21.42" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=41" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=42" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2137,7 +2137,9 @@
             </label>
             <input
               id="customGamePlayerId"
-              type="text"
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]*"
               dir="ltr"
               placeholder="Player ID / Tag"
               class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-black text-white placeholder-slate-500 text-right"
@@ -2225,7 +2227,7 @@
 
           <label class="block">
             <span class="block text-sm font-black text-slate-200 mb-2">الـ ID بتاعك في اللعبة</span>
-            <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
+            <input type="tel" name="player_id" id="sgPlayerId" required inputmode="numeric" pattern="[0-9]*" autocomplete="off"
               placeholder="مثال: 5123456789"
               class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
             <span id="sgPlayerIdError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
@@ -2233,7 +2235,7 @@
 
           <label class="block">
             <span class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</span>
-            <input type="tel" name="whatsapp" id="sgWhatsapp" required autocomplete="tel" dir="ltr"
+            <input type="tel" name="whatsapp" id="sgWhatsapp" required inputmode="numeric" pattern="[0-9]*" autocomplete="tel" dir="ltr"
               placeholder="مثال: 01012345678"
               class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
           </label>
@@ -2572,7 +2574,9 @@
           </label>
           <input
             id="modalPlayerIdInput"
-            type="text"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
             dir="ltr"
             placeholder="مثال: 5123456789"
             class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base sm:text-lg font-black text-white placeholder-slate-500 text-right num-tabular"
@@ -2599,6 +2603,8 @@
             <input
               id="modalWhatsappInput"
               type="tel"
+              inputmode="numeric"
+              pattern="[0-9]*"
               autocomplete="tel"
               dir="ltr"
               placeholder="مثال: 01012345678"
@@ -2614,7 +2620,9 @@
           </label>
           <input
             id="modalReceiverInput"
-            type="text"
+            type="tel"
+            inputmode="numeric"
+            pattern="[0-9]*"
             dir="ltr"
             placeholder=""
             class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-amber-400 outline-none px-4 py-3.5 text-base sm:text-lg font-black text-white placeholder-slate-500 text-right num-tabular"
@@ -2716,6 +2724,15 @@
           <p class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
           <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
+        </div>
+        <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
+          <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
+            📋 نسخ رقم الواتساب: <span dir="ltr" class="num-tabular font-black">01507807760</span>
+          </button>
+          <span>•</span>
+          <button type="button" onclick="copyTelegramHandle()" class="hover:text-electric transition cursor-pointer">
+            📋 نسخ تيليجرام: <span dir="ltr" class="font-black">@SG_STORE_1</span>
+          </button>
         </div>
 
       </div>
@@ -4738,7 +4755,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=41').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=42').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
