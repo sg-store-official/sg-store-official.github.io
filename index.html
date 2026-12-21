@@ -283,130 +283,6 @@
   <!-- Main Content -->
   <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
 
-    <section id="orderFormSection" aria-label="نموذج طلب الشحن" class="rounded-3xl bg-slateDark border border-electric/30 p-5 sm:p-8 space-y-5 shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">اطلب الشحن وارفع إيصال الدفع 📸</h2>
-          <p class="text-sm text-slate-400 font-bold mt-1 leading-relaxed">
-            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. اضغط إرسال الطلب وهيتجهز على واتساب بكل التفاصيل جاهز للإرسال.
-          </p>
-        </div>
-        <span class="text-[11px] font-black px-3 py-1 rounded-full bg-electric/15 text-electric border border-electric/40">تسليم فوري بعد التحقق</span>
-      </div>
-
-      <form id="sgOrderForm" class="space-y-4" novalidate>
-        <input type="hidden" name="price_egp" id="sgPriceField" value="" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <label class="block">
-            <span class="block text-sm font-black text-slate-200 mb-2">اللعبة</span>
-            <select id="sgGameSelect" name="game" required
-              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
-              <option value="">اختار اللعبة</option>
-              <option value="PUBG Mobile - شدات UC">ببجي موبايل - شدات UC</option>
-              <option value="Free Fire - جواهر">فري فاير - جواهر</option>
-              <option value="FIFA / FC - FC Points">فيفا - FC Points</option>
-              <option value="eFootball PES - كوينز">بيس - كوينز</option>
-              <option value="جواهر ببجي وحزم الازدهار">جواهر ببجي وحزم الازدهار</option>
-              <option value="لعبة أخرى">لعبة أخرى (اكتب التفاصيل في الملاحظات)</option>
-            </select>
-          </label>
-
-          <label class="block">
-            <span class="block text-sm font-black text-slate-200 mb-2">الباقة والسعر</span>
-            <select id="sgPackageSelect" name="package" required
-              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
-              <option value="">اختار اللعبة الأول</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <label class="block">
-            <span class="block text-sm font-black text-slate-200 mb-2">اسمك (اختياري)</span>
-            <input type="text" name="customer_name" id="sgName" autocomplete="name"
-              placeholder="اكتب اسمك لو حابب"
-              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none" />
-          </label>
-
-          <label class="block">
-            <span class="block text-sm font-black text-slate-200 mb-2">الـ ID بتاعك في اللعبة</span>
-            <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
-              placeholder="مثال: 5123456789"
-              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
-            <span id="sgPlayerIdError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
-          </label>
-
-          <label class="block">
-            <span class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</span>
-            <input type="tel" name="whatsapp" id="sgWhatsapp" required autocomplete="tel" dir="ltr"
-              placeholder="01xxxxxxxxx"
-              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
-          </label>
-        </div>
-
-        <label class="block">
-          <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> <span class="text-red-400">*</span></span>
-          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
-            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
-          <span id="sgReceiptError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
-        </label>
-
-        <label class="block">
-          <span class="block text-sm font-black text-slate-200 mb-2">ملاحظات (اختياري)</span>
-          <textarea name="notes" id="sgNotes" rows="2" placeholder="أي تفاصيل إضافية عن الطلب"
-            class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none"></textarea>
-        </label>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-obsidian/80 border border-slate-800 px-4 py-3">
-          <div class="text-sm font-black text-slate-300">الإجمالي المطلوب: <span id="sgTotalValue" class="text-electric text-lg num-tabular">—</span></div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <button type="submit" id="sgSubmitBtn"
-              class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base px-6 py-3 shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2">
-              <span>إرسال الطلب عبر واتساب</span>
-            </button>
-          </div>
-        </div>
-        <div class="rounded-2xl bg-obsidian/80 border border-slate-800 px-4 py-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-black text-slate-300">تحوّل على فودافون كاش: <span dir="ltr" class="text-amber-300 font-black num-tabular">01033511989</span></div>
-            <button type="button" onclick="copyCashNumber('تم نسخ الرقم 01033511989 بنجاح!')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs transition cursor-pointer">نسخ الرقم</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold text-slate-400">كود التحويل السريع:
-              <span id="sgUssdCode" dir="ltr" class="text-amber-300 font-black num-tabular">*9*7*01033511989*#</span>
-            </div>
-            <a id="sgUssdDial" href="tel:*9*7*01033511989%23" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs shadow-md transition inline-flex items-center gap-1.5">
-              <span>📞 اطلب كود التحويل</span>
-            </a>
-          </div>
-        </div>
-        <p class="text-[11px] font-bold text-slate-500 leading-relaxed">
-          واتساب بيفتح الرسالة جاهزة للإرسال. الصقها وابعتها.
-        </p>
-        <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
-      </form>
-
-      <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
-        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتجهز على واتساب ✅</p>
-        <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
-          ابعت صورة التحويل على واتساب في نفس المحادثة عشان نبدأ الشحن. لو واتساب مفتحش لوحده، اضغط الزر الأخضر تحت.
-        </p>
-        <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
-        <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
-        <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
-        <div class="flex flex-wrap gap-2">
-          <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
-            class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
-          <button type="button" id="sgShareReceipt"
-            class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
-            ابعت صورة الإيصال
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- Hero & Active Purchase Gift Event Banner -->
     <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slateDark via-[#101829] to-obsidian border border-electric/30 p-6 sm:p-9 shadow-2xl">
       <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-electric/15 blur-3xl"></div>
@@ -929,6 +805,115 @@
     </section>
 
     <!-- ===== نموذج طلب الشحن (Order Form) ===== -->
+    <section id="orderFormSection" aria-label="نموذج طلب الشحن" class="rounded-3xl bg-slateDark border border-electric/30 p-5 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">اطلب الشحن وارفع إيصال الدفع 📸</h2>
+          <p class="text-sm text-slate-400 font-bold mt-1 leading-relaxed">
+            اختار اللعبة والباقة، اكتب الـ ID، وارفع صورة إيصال فودافون كاش. اضغط إرسال الطلب وهيتجهز على واتساب بكل التفاصيل جاهز للإرسال.
+          </p>
+        </div>
+        <span class="text-[11px] font-black px-3 py-1 rounded-full bg-electric/15 text-electric border border-electric/40">تسليم فوري بعد التحقق</span>
+      </div>
+
+      <form id="sgOrderForm" class="space-y-4" novalidate>
+        <input type="hidden" name="price_egp" id="sgPriceField" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">اللعبة</span>
+            <select id="sgGameSelect" name="game" required
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
+              <option value="">اختار اللعبة</option>
+              <option value="PUBG Mobile - شدات UC">ببجي موبايل - شدات UC</option>
+              <option value="Free Fire - جواهر">فري فاير - جواهر</option>
+              <option value="FIFA / FC - FC Points">فيفا - FC Points</option>
+              <option value="eFootball PES - كوينز">بيس - كوينز</option>
+              <option value="لعبة أخرى">لعبة أخرى (اكتب التفاصيل في الملاحظات)</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">الباقة والسعر</span>
+            <select id="sgPackageSelect" name="package" required
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none">
+              <option value="">اختار اللعبة الأول</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">اسمك (اختياري)</span>
+            <input type="text" name="customer_name" id="sgName" autocomplete="name"
+              placeholder="اكتب اسمك لو حابب"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none" />
+          </label>
+
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">الـ ID بتاعك في اللعبة</span>
+            <input type="text" name="player_id" id="sgPlayerId" required inputmode="numeric" autocomplete="off"
+              placeholder="مثال: 5123456789"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
+            <span id="sgPlayerIdError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
+          </label>
+
+          <label class="block">
+            <span class="block text-sm font-black text-slate-200 mb-2">رقم واتساب للتواصل</span>
+            <input type="tel" name="whatsapp" id="sgWhatsapp" required autocomplete="tel" dir="ltr"
+              placeholder="01xxxxxxxxx"
+              class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none num-tabular" />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> <span class="text-red-400">*</span></span>
+          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
+            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
+          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
+          <span id="sgReceiptError" class="hidden block text-[11px] font-black text-rose-400 mt-1.5"></span>
+        </label>
+
+        <label class="block">
+          <span class="block text-sm font-black text-slate-200 mb-2">ملاحظات (اختياري)</span>
+          <textarea name="notes" id="sgNotes" rows="2" placeholder="أي تفاصيل إضافية عن الطلب"
+            class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 focus:border-electric focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-obsidian/80 border border-slate-800 px-4 py-3">
+          <div class="text-sm font-black text-slate-300">الإجمالي المطلوب: <span id="sgTotalValue" class="text-electric text-lg num-tabular">—</span></div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <button type="submit" id="sgSubmitBtn"
+              class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base px-6 py-3 shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2">
+              <span>إرسال الطلب عبر واتساب</span>
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] font-bold text-slate-500 leading-relaxed">
+          واتساب بيفتح الرسالة جاهزة للإرسال. الصقها وابعتها.
+        </p>
+        <p id="sgFormError" class="hidden text-sm font-black text-rose-400"></p>
+      </form>
+
+      <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
+        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتجهز على واتساب ✅</p>
+        <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
+          ابعت صورة التحويل على واتساب في نفس المحادثة عشان نبدأ الشحن. لو واتساب مفتحش لوحده، اضغط الزر الأخضر تحت.
+        </p>
+        <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
+        <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
+        <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2">
+          <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
+            class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
+          <button type="button" id="sgShareReceipt"
+            class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
+            ابعت صورة الإيصال
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Direct Official Contact & Channels Section -->
     <section aria-label="قنوات التواصل الرسمية" class="rounded-3xl bg-slateDark border border-slate-800 p-5 sm:p-7 space-y-5 shadow-xl">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1315,10 +1300,11 @@
         </div>
 
         <div class="pt-1">
-          <label for="modalReceiptInput" class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش (اختياري)</label>
-          <input type="file" id="modalReceiptInput" accept="image/*"
+          <label for="modalReceiptInput" class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش <span class="text-red-400">*</span></label>
+          <input type="file" id="modalReceiptInput" accept="image/*" required
             class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <p class="text-[11px] font-bold text-slate-500 mt-1.5">لو حوّلت خلاص، ارفع صورة التحويل وهتيجي مع الطلب. صورة واحدة، أقل من 10 ميجا.</p>
+          <p class="text-[11px] font-bold text-slate-500 mt-1.5">صورة التحويل مطلوبة — من غيرها الطلب مش هيتبعت. صورة واحدة، أقل من 10 ميجا.</p>
+          <p id="modalReceiptError" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
         </div>
 
         <div id="modalReminderBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs font-black text-amber-200 leading-relaxed">
@@ -2206,7 +2192,6 @@
         idHint: 'اكتب بيانات الحساب المطلوبة للشحن بدقة.',
       };
       checkoutState.quantity = 1;
-      if (!checkoutState.item.repeatable && sgPrefillOrderForm('eFootball PES - كوينز', checkoutState.item.unitPrice)) return;
       openModalUI();
     }
 
@@ -2282,7 +2267,6 @@
         idHint: 'اكتب الـ ID أو تفاصيل الحساب المطلوبة للشحن بدقة.',
       };
       checkoutState.quantity = 1;
-      if (!checkoutState.item.repeatable && sgPrefillOrderForm('FIFA / FC - FC Points', checkoutState.item.unitPrice)) return;
       openModalUI();
     }
 
@@ -2358,7 +2342,6 @@
         idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك في فري فاير بدقة.',
       };
       checkoutState.quantity = 1;
-      if (!checkoutState.item.repeatable && sgPrefillOrderForm('Free Fire - جواهر', checkoutState.item.unitPrice)) return;
       openModalUI();
     }
 
@@ -2490,7 +2473,6 @@
         idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك بدقة.',
       };
       checkoutState.quantity = 1;
-      if (!checkoutState.item.repeatable && sgPrefillOrderForm('PUBG Mobile - شدات UC', checkoutState.item.unitPrice)) return;
       openModalUI();
     }
 
@@ -2521,7 +2503,6 @@
           : 'حزمة الازدهار تُشحن بنظام QR عند التواصل معنا.',
       };
       checkoutState.quantity = 1;
-      if (!checkoutState.item.repeatable && sgPrefillOrderForm('جواهر ببجي وحزم الازدهار', checkoutState.item.unitPrice, checkoutState.item.title)) return;
       openModalUI();
     }
 
@@ -2550,46 +2531,6 @@
       };
       checkoutState.quantity = 1;
       openModalUI();
-    }
-
-    // بيملّي فورم الطلب اللي فوق ويطلّعه في الشاشة لما العميل يختار باقة
-    function sgPrefillOrderForm(formGame, price, label) {
-      try {
-        const gameSel = document.getElementById('sgGameSelect');
-        const packSel = document.getElementById('sgPackageSelect');
-        const section = document.getElementById('orderFormSection');
-        if (!gameSel || !packSel) return false;
-        gameSel.value = formGame;
-        gameSel.dispatchEvent(new Event('change', { bubbles: true }));
-        let idx = -1;
-        if (label) {
-          for (let i = 0; i < packSel.options.length; i++) {
-            if (String(packSel.options[i].value).indexOf(label) === 0) { idx = i; break; }
-          }
-        }
-        if (idx < 0) {
-          for (let i = 0; i < packSel.options.length; i++) {
-            const opt = packSel.options[i];
-            if (opt.dataset && String(opt.dataset.price) === String(price)) { idx = i; break; }
-          }
-        }
-        if (idx < 0) return false;
-        packSel.selectedIndex = idx;
-        packSel.dispatchEvent(new Event('change', { bubbles: true }));
-        if (section) {
-          try { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-          catch (e) { section.scrollIntoView(); }
-        }
-        const idEl = document.getElementById('sgPlayerId');
-        if (idEl) {
-          setTimeout(function () {
-            try { idEl.focus({ preventScroll: true }); } catch (e) {}
-          }, 450);
-        }
-        return true;
-      } catch (e) {
-        return false;
-      }
     }
 
     function openModalUI() {
@@ -2768,7 +2709,21 @@
 
       const shotInput = document.getElementById('modalReceiptInput');
       const shotFile = shotInput && shotInput.files && shotInput.files[0] ? shotInput.files[0] : null;
-      if (shotFile && shotFile.size > 10 * 1024 * 1024) {
+      const modalReceiptError = document.getElementById('modalReceiptError');
+      if (modalReceiptError) { modalReceiptError.textContent = ''; modalReceiptError.classList.add('hidden'); }
+      if (!shotFile) {
+        if (modalReceiptError) {
+          modalReceiptError.textContent = 'ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.';
+          modalReceiptError.classList.remove('hidden');
+        }
+        showToast('ارفع صورة التحويل الأول — الطلب مش هيتبعت من غيرها.');
+        return;
+      }
+      if (shotFile.size > 10 * 1024 * 1024) {
+        if (modalReceiptError) {
+          modalReceiptError.textContent = 'الصورة أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.';
+          modalReceiptError.classList.remove('hidden');
+        }
         showToast('الصورة أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
         return;
       }
@@ -2998,12 +2953,6 @@
             price: p.price,
           }));
         }
-        if (game === 'جواهر ببجي وحزم الازدهار') {
-          return GROWTH_PACKAGES.map((p) => ({
-            label: p.title + ' — ' + money(p.price),
-            price: p.price,
-          }));
-        }
         if (game === 'eFootball PES - كوينز') {
           return PES_COIN_PACKAGES.map((p) => ({
             label: p.coins + ' كوينز — ' + money(p.price),
@@ -3013,19 +2962,9 @@
         return [];
       }
 
-      const ussdCodeEl = document.getElementById('sgUssdCode');
-      const ussdDialEl = document.getElementById('sgUssdDial');
-      function sgSyncUssd() {
-        const raw = String(priceField.value || '').trim();
-        const amount = /^[0-9]+$/.test(raw) ? raw : '';
-        if (ussdCodeEl) ussdCodeEl.textContent = '*9*7*' + PAYMENT_NUMBER + (amount ? '*' + amount : '*') + '#';
-        if (ussdDialEl) ussdDialEl.href = 'tel:*9*7*' + PAYMENT_NUMBER + (amount ? '*' + amount + '%23' : '%23');
-      }
-
       function resetTotal() {
         priceField.value = '';
         totalValue.textContent = '—';
-        sgSyncUssd();
       }
 
       gameSelect.addEventListener('change', () => {
@@ -3122,11 +3061,8 @@
         } else {
           resetTotal();
         }
-        sgSyncUssd();
         syncWa();
       });
-
-      sgSyncUssd();
 
       const ORDER_SESSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 
