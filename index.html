@@ -1300,7 +1300,7 @@
           </div>
         </div>
 
-        <div class="pt-1">
+        <div class="pt-1" id="modalShotWrapper">
           <label for="modalReceiptInput" class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش <span class="text-red-400">*</span></label>
           <input type="file" id="modalReceiptInput" accept="image/*" required
             class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
@@ -2687,6 +2687,8 @@
           receiverHint.textContent = 'اكتب رقم الكاش اللي هيستلم الفلوس فقط.';
         }
 
+        const shotWrapSell = document.getElementById('modalShotWrapper');
+        if (shotWrapSell) shotWrapSell.classList.add('hidden');
         document.getElementById('submitWhatsappText').textContent = 'استفسار على واتساب';
       } else {
         if (methodHeading) {
@@ -2717,6 +2719,8 @@
           ussdBox.classList.add('hidden');
         }
 
+        const shotWrapBuy = document.getElementById('modalShotWrapper');
+        if (shotWrapBuy) shotWrapBuy.classList.remove('hidden');
         reminderBox.innerHTML = '📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب. لو حبيت، ابعتها كمان على واتساب.';
         document.getElementById('submitWhatsappText').textContent = 'استفسار على واتساب';
 
@@ -2738,7 +2742,8 @@
       const shotFile = shotInput && shotInput.files && shotInput.files[0] ? shotInput.files[0] : null;
       const modalReceiptError = document.getElementById('modalReceiptError');
       if (modalReceiptError) { modalReceiptError.textContent = ''; modalReceiptError.classList.add('hidden'); }
-      if (!shotFile) {
+      const isSellMode = checkoutState.mode === 'sell';
+      if (!shotFile && !isSellMode) {
         const idElTop = document.getElementById('modalPlayerIdInput');
         const needsIdTop = !(checkoutState.mode === 'sell' && checkoutState.paymentMethod !== 'uc');
         if (needsIdTop && idElTop && !idElTop.value.trim()) {
