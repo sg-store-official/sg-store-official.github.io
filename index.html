@@ -1317,10 +1317,18 @@
         <div class="rounded-2xl border-2 border-electric/40 bg-electric/5 p-3 space-y-2.5">
           <div class="text-center text-base font-black text-white">اطلب الآن</div>
           <p class="text-center text-[11px] font-bold text-slate-300 leading-relaxed">اكتب الـ ID، ارفع صورة التحويل، واضغط الزرار الأخضر.</p>
-          <div class="grid grid-cols-1 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
-              onclick="submitModalOrder()"
+              onclick="submitModalOrder('bot')"
+              class="py-3.5 px-4 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm sm:text-base shadow-lg shadow-electric/25 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
+            >
+              <span>اطلب الآن</span>
+              <span class="text-[11px] font-extrabold text-obsidian/70 mt-0.5">يوصلنا على طول</span>
+            </button>
+            <button
+              type="button"
+              onclick="submitModalOrder('whatsapp')"
               class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
             >
               <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
@@ -2716,7 +2724,7 @@
       }
     }
 
-    function submitModalOrder() {
+    function submitModalOrder(channel) {
       const item = checkoutState.item;
       if (!item) return;
 
@@ -2865,7 +2873,9 @@
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (channel === 'whatsapp') {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
 
       const doneBox = document.getElementById('modalDoneBox');
       if (doneBox) {
