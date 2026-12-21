@@ -1352,6 +1352,63 @@
     // انستاباي: حطها true أول ما الحساب يبقى جاهز، وهترجع في كل مكان لوحدها.
     const SG_INSTAPAY_ENABLED = false;
 
+    // ===== إشعار الطلبات على تيليجرام =====
+    // التوكن والـ chat id في مكان واحد بس، عشان يتغيروا بسهولة.
+    const SG_TELEGRAM = {
+      enabled: true,
+      token: '9115185997:AAEr4j93EGtxN2IBUqiPpQVvHY0Mc4Y5JuE',
+      chatId: '2023869368',
+    };
+
+    function sgTelegramTime() {
+      try {
+        return new Date().toLocaleString('ar-EG-u-nu-latn', {
+          timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: true,
+        });
+      } catch (e) { return new Date().toISOString(); }
+    }
+
+    function sgTelegramLine(label, value) {
+      const v = String(value == null ? '' : value).trim();
+      if (!v) return null;
+      return label + ': ' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // بيبعت الطلب على تيليجرام في الخلفية. لو فشل، الطلب بيكمل عادي زي ما هو.
+    function sgNotifyTelegram(data) {
+      try {
+        const cfg = SG_TELEGRAM;
+        if (!cfg || cfg.enabled !== true || !cfg.token || !cfg.chatId) return;
+        const d = data || {};
+        const nameEl = document.getElementById('sgName');
+        const customerName = String(d.customerName || (nameEl && nameEl.value ? nameEl.value : '')).trim();
+        const rows = [
+          '🛒 <b>طلب جديد - SG STORE</b>',
+          sgTelegramLine('النوع', d.type),
+          sgTelegramLine('اللعبة', d.game),
+          sgTelegramLine('الباقة', d.pkg),
+          sgTelegramLine('السعر', d.price),
+          sgTelegramLine('طريقة الدفع', d.payment),
+          sgTelegramLine('ID اللاعب', d.playerId),
+          sgTelegramLine('اسم العميل', customerName),
+          sgTelegramLine('واتساب العميل', d.contact),
+          sgTelegramLine('الوقت', sgTelegramTime()),
+        ].filter(Boolean);
+        const body = new URLSearchParams();
+        body.set('chat_id', cfg.chatId);
+        body.set('text', rows.join('\n'));
+        body.set('parse_mode', 'HTML');
+        body.set('disable_web_page_preview', 'true');
+        fetch('https://api.telegram.org/bot' + cfg.token + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: body.toString(),
+          keepalive: true,
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
     // ===== تسجيل الطلبات =====
     // كل مسارات الإرسال بتعدي من هنا، وبيتبعت إشعار الطلب على تيليجرام.
     function sgCaptureOrder(data) {
