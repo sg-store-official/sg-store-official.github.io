@@ -1328,10 +1328,10 @@
             </button>
             <button
               type="button"
-              onclick="submitModalOrder('whatsapp')"
+              onclick="sgWhatsAppInquiry()"
               class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
             >
-              <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
+              <span id="submitWhatsappText">استفسار على واتساب</span>
               <span dir="ltr" class="text-[11px] font-extrabold text-emerald-100 mt-0.5 num-tabular">01507807760</span>
             </button>
           </div>
@@ -2544,6 +2544,12 @@
       };
       checkoutState.quantity = 1;
       openModalUI();
+    }
+
+    // الواتساب للاستفسار بس، مش للطلب
+    function sgWhatsAppInquiry() {
+      const msg = 'السلام عليكم SG STORE 👋 عايز أستفسر عن باقات الشحن والشحن بالـ ID.';
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     }
 
     function sgModalIdError(msg) {
