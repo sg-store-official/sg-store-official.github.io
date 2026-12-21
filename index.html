@@ -241,6 +241,15 @@
     @media (min-width: 640px) {
       .sg-sticky { margin: 0 -24px -24px; padding-left: 24px; padding-right: 24px; }
     }
+    /* ---- game art tiles ---- */
+    .sg-game-art { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #0B101B; }
+    .sg-game-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sg-game-badge { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2;
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 8px;
+      background: rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .25); color: #fff;
+      backdrop-filter: blur(4px); }
+    .sg-game-badge.blue { color: #00D4FF; border-color: rgba(0, 212, 255, .5); background: rgba(0, 212, 255, .18); }
+    .sg-game-badge.gold { color: #FBBF24; border-color: rgba(251, 191, 36, .5); background: rgba(251, 191, 36, .16); }
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
@@ -462,49 +471,65 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-        <button type="button" onclick="switchTab('pubg')" class="game-pill group rounded-2xl bg-slateDark border border-electric/50 p-3 text-right hover:border-electric transition cursor-pointer">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🪂</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-electric/15 text-electric">ID شحن</span>
-          </div>
-          <div class="text-sm font-black text-white group-hover:text-electric transition">ببجي العالمية</div>
-          <div class="text-[11px] font-bold text-slate-400">PUBG Mobile</div>
+        <button type="button" onclick="switchTab('pubg')" class="game-pill group rounded-2xl bg-slateDark border border-electric/50 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/pubg.webp" alt="PUBG Mobile" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge blue">ID شحن</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">ببجي العالمية</span>
+            <span class="block text-[11px] font-bold text-slate-400">PUBG Mobile</span>
+          </span>
         </button>
-
-        <button type="button" onclick="switchTab('popularity')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-amber-400/60 transition cursor-pointer">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🔥</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300">شراء شعبية</span>
-          </div>
-          <div class="text-sm font-black text-white group-hover:text-amber-300 transition">شعبية وجحفلة</div>
-          <div class="text-[11px] font-bold text-slate-400">الناس تبيع لـ SG</div>
+        <button type="button" onclick="switchTab('freefire', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/freefire.webp" alt="Free Fire" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge ">جواهر</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">فري فاير</span>
+            <span class="block text-[11px] font-bold text-slate-400">Free Fire</span>
+          </span>
         </button>
-
-        <button type="button" onclick="switchTab('freefire', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">💎</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">جواهر</span>
-          </div>
-          <div class="text-sm font-black text-white group-hover:text-electric transition">فري فاير</div>
-          <div class="text-[11px] font-bold text-slate-400">Free Fire</div>
+        <button type="button" onclick="switchTab('fifa', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/fifa.webp" alt="EA SPORTS FC Mobile" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge ">FC Points</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">فيفا</span>
+            <span class="block text-[11px] font-bold text-slate-400">FIFA / FC</span>
+          </span>
         </button>
-
-        <button type="button" onclick="switchTab('fifa', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">⚽</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">FC Points</span>
-          </div>
-          <div class="text-sm font-black text-white group-hover:text-electric transition">فيفا</div>
-          <div class="text-[11px] font-bold text-slate-400">FIFA / FC</div>
+        <button type="button" onclick="switchTab('pes', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/pes.webp" alt="eFootball" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge ">كوينز</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">بيس</span>
+            <span class="block text-[11px] font-bold text-slate-400">eFootball PES</span>
+          </span>
         </button>
-
-        <button type="button" onclick="switchTab('pes', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-lg">🏆</span>
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">كوينز</span>
-          </div>
-          <div class="text-sm font-black text-white group-hover:text-electric transition">بيس</div>
-          <div class="text-[11px] font-bold text-slate-400">eFootball PES</div>
+        <button type="button" onclick="switchTab('growth')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/growth.webp" alt="حزم الازدهار والجواهر" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge gold">الازدهار QR</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">حزم الازدهار</span>
+            <span class="block text-[11px] font-bold text-slate-400">QR والجواهر</span>
+          </span>
+        </button>
+        <button type="button" onclick="switchTab('popularity')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
+          <span class="sg-game-art">
+            <img src="assets/art/popularity.webp" alt="بيع شعبية وجحفلة" width="256" height="256" loading="lazy" decoding="async" />
+            <span class="sg-game-badge gold">شراء شعبية</span>
+          </span>
+          <span class="block p-2.5">
+            <span class="block text-sm font-black text-white group-hover:text-electric transition">شعبية وجحفلة</span>
+            <span class="block text-[11px] font-bold text-slate-400">الناس تبيع لـ SG</span>
+          </span>
         </button>
       </div>
     </section>
