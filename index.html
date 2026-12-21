@@ -866,10 +866,10 @@
         </div>
 
         <label class="block">
-          <span class="block text-sm font-black text-slate-200 mb-2">صورة إيصال التحويل (فودافون كاش<span class="sg-instapay-only"> / انستاباي</span>)</span>
-          <input type="file" name="receipt" id="sgReceipt" accept="image/*" required
+          <span class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش<span class="sg-instapay-only"> / انستاباي</span> (اختياري)</span>
+          <input type="file" name="receipt" id="sgReceipt" accept="image/*"
             class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
-          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989، وترفق الصورة في محادثة واتساب بعد الإرسال.</span>
+          <span class="block text-[11px] font-bold text-slate-500 mt-1.5">لو حوّلت خلاص، ارفع صورة التحويل وهتيجي مع الطلب على طول. صورة واحدة، أقل من 10 ميجا. تحوّل على الرقم الرسمي 01033511989.</span>
         </label>
 
         <label class="block">
@@ -899,6 +899,7 @@
           ابعت صورة التحويل على واتساب في نفس المحادثة عشان نبدأ الشحن. لو واتساب مفتحش لوحده، اضغط الزر الأخضر تحت.
         </p>
         <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
+        <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <div class="flex flex-wrap gap-2">
           <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
@@ -1271,8 +1272,15 @@
           </div>
         </div>
 
+        <div class="pt-1">
+          <label for="modalReceiptInput" class="block text-sm font-black text-slate-200 mb-2">صورة تحويل فودافون كاش (اختياري)</label>
+          <input type="file" id="modalReceiptInput" accept="image/*"
+            class="w-full rounded-xl bg-obsidian border border-dashed border-slate-600 text-slate-300 font-bold px-4 py-3 file:ml-3 file:rounded-lg file:border-0 file:bg-electric/20 file:text-electric file:font-black file:px-4 file:py-2 focus:border-electric focus:outline-none" />
+          <p class="text-[11px] font-bold text-slate-500 mt-1.5">لو حوّلت خلاص، ارفع صورة التحويل وهتيجي مع الطلب. صورة واحدة، أقل من 10 ميجا.</p>
+        </div>
+
         <div id="modalReminderBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs font-black text-amber-200 leading-relaxed">
-          📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب.
+          📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب. لو حبيت، ابعتها كمان على واتساب.
         </div>
       </div>
 
@@ -1292,6 +1300,7 @@
           <p class="text-sm sm:text-base font-black text-emerald-300">تم تجهيز طلبك ✅</p>
           <p class="text-xs sm:text-sm font-black text-white leading-relaxed">ابعت صورة التحويل على واتساب <span dir="ltr" class="text-emerald-300 font-black">015078807760</span> في نفس المحادثة عشان نبدأ الشحن.</p>
           <p class="text-[11px] font-bold text-slate-300 leading-relaxed">لو واتساب مفتحش لوحده، دوس الزرار الأخضر تحت.</p>
+          <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
           <div class="flex flex-wrap gap-2">
             <a data-sg-wa href="https://wa.me/201507807760" target="_blank" rel="noopener" class="rounded-xl bg-emerald-500 text-obsidian font-black text-xs px-4 py-2.5">افتح واتساب وابعت الصورة</a>
           </div>
@@ -1345,6 +1354,39 @@
       return label + ': ' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    // حالة صورة التحويل في بوكس التأكيد: sending / ok / fail
+    function sgSetShotStatus(el, state) {
+      if (!el) return;
+      if (!state) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.classList.remove('hidden', 'text-emerald-300', 'text-amber-300', 'text-slate-300');
+      if (state === 'sending') {
+        el.classList.add('text-slate-300');
+        el.textContent = '⏳ جاري إرسال صورة التحويل مع الطلب...';
+      } else if (state === 'ok') {
+        el.classList.add('text-emerald-300');
+        el.textContent = '✅ صورة التحويل وصلت مع الطلب. مش محتاج تبعتها تاني.';
+      } else {
+        el.classList.add('text-amber-300');
+        el.textContent = '⚠️ مقدرناش نرفع صورة التحويل. ابعتها على واتساب في نفس المحادثة.';
+      }
+    }
+
+    function sgTelegramText(base, cfg, text) {
+      try {
+        const body = new URLSearchParams();
+        body.set('chat_id', cfg.chatId);
+        body.set('text', text);
+        body.set('parse_mode', 'HTML');
+        body.set('disable_web_page_preview', 'true');
+        fetch(base + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: body.toString(),
+          keepalive: true,
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
     // بيبعت الطلب على تيليجرام في الخلفية. لو فشل، الطلب بيكمل عادي زي ما هو.
     function sgNotifyTelegram(data) {
       try {
@@ -1365,18 +1407,38 @@
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
-        const body = new URLSearchParams();
-        body.set('chat_id', cfg.chatId);
-        body.set('text', rows.join('\n'));
-        body.set('parse_mode', 'HTML');
-        body.set('disable_web_page_preview', 'true');
-        fetch('https://api.telegram.org/bot' + cfg.token + '/sendMessage', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: body.toString(),
-          keepalive: true,
-        }).catch(function () {});
-      } catch (e) {}
+        const text = rows.join('\n');
+        const base = 'https://api.telegram.org/bot' + cfg.token;
+        const report = function (state) {
+          try { if (typeof d.onResult === 'function') d.onResult(state); } catch (e) {}
+        };
+        const file = d.file || null;
+
+        if (file) {
+          report('sending');
+          const fd = new FormData();
+          fd.set('chat_id', cfg.chatId);
+          fd.set('caption', text);
+          fd.set('parse_mode', 'HTML');
+          fd.set('photo', file, file.name || 'receipt.jpg');
+          fetch(base + '/sendPhoto', { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j && j.ok) { report('ok'); return; }
+              sgTelegramText(base, cfg, text);
+              report('fail');
+            })
+            .catch(function () {
+              sgTelegramText(base, cfg, text);
+              report('fail');
+            });
+          return;
+        }
+
+        sgTelegramText(base, cfg, text);
+      } catch (e) {
+        try { if (data && typeof data.onResult === 'function') data.onResult('fail'); } catch (e2) {}
+      }
     }
 
     // ===== تسجيل الطلبات =====
@@ -2600,7 +2662,7 @@
           ussdBox.classList.add('hidden');
         }
 
-        reminderBox.innerHTML = '📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب.';
+        reminderBox.innerHTML = '📸 بعد التحويل، ارفع صورة التحويل فوق وهتيجي مع الطلب. لو حبيت، ابعتها كمان على واتساب.';
         document.getElementById('submitWhatsappText').textContent = 'إرسال الطلب عبر واتساب';
 
         if (!SG_INSTAPAY_ENABLED) {
@@ -2616,6 +2678,13 @@
     function submitModalOrder() {
       const item = checkoutState.item;
       if (!item) return;
+
+      const shotInput = document.getElementById('modalReceiptInput');
+      const shotFile = shotInput && shotInput.files && shotInput.files[0] ? shotInput.files[0] : null;
+      if (shotFile && shotFile.size > 10 * 1024 * 1024) {
+        showToast('الصورة أكبر من 10 ميجا. صوّرها بجودة أقل وحاول تاني.');
+        return;
+      }
 
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
@@ -2697,6 +2766,8 @@
         formattedMessage = lines.join('\n');
       }
 
+      const modalShotStatus = document.getElementById('modalShotStatus');
+      sgSetShotStatus(modalShotStatus, null);
       sgCaptureOrder({
         type: isSell ? 'بيع شعبية/جحفلة' : 'طلب شحن',
         game: item.badge,
@@ -2707,6 +2778,8 @@
           : (checkoutState.paymentMethod === 'vodafone' ? 'فودافون كاش' : 'انستاباي'),
         playerId: isSell && checkoutState.paymentMethod !== 'uc' ? '' : playerIdVal,
         contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : '',
+        file: shotFile,
+        onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
@@ -2996,6 +3069,7 @@
       const doneHint = document.getElementById('sgDoneHint');
       const nameInput = document.getElementById('sgName');
       const sheetStatus = document.getElementById('sgSheetStatus');
+      const shotStatus = document.getElementById('sgShotStatus');
       const WA_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
 
       function validateOrder() {
@@ -3037,6 +3111,8 @@
         if (!validateOrder()) return;
 
         const text = orderLines().join('\n');
+        const shotFile = receipt && receipt.files && receipt.files[0] ? receipt.files[0] : null;
+        sgSetShotStatus(shotStatus, null);
         sgCaptureOrder({
           type: 'طلب شحن',
           game: gameSelect.value,
@@ -3045,6 +3121,8 @@
           payment: 'فودافون كاش',
           playerId: document.getElementById('sgPlayerId').value.trim(),
           contact: document.getElementById('sgWhatsapp').value.trim(),
+          file: shotFile,
+          onResult: function (state) { sgSetShotStatus(shotStatus, state); },
         });
         const waUrl = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text);
 
