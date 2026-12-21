@@ -483,7 +483,7 @@
           </span>
           <span class="block px-1.5 py-1.5">
             <span class="block text-[11px] font-black text-white leading-tight group-hover:text-electric transition">حزم الازدهار</span>
-            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">QR والجواهر</span>
+            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">ID والجواهر</span>
           </span>
         </button>
         <button type="button" onclick="switchTab('popularity')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
@@ -706,14 +706,14 @@
         </div>
       </div>
 
-      <!-- TAB 3: Growth Packs (QR) & Repeatable Gems -->
+      <!-- TAB 3: Growth Packs (ID) & Repeatable Gems -->
       <div id="tabPanel-growth" class="hidden space-y-5">
         <div class="px-1">
           <h2 class="text-xl sm:text-2xl font-black text-white">
-            شحن حزم الازدهار (QR) والجواهر 🌟
+            شحن حزم الازدهار (ID) والجواهر 🌟
           </h2>
           <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-            حزم الازدهار تُشحن بنظام الـ QR السريع، والجواهر متاح تكرارها بأي كمية
+            حزم الازدهار تُشحن بالـ ID مباشرة، والجواهر متاح تكرارها بأي كمية
           </p>
         </div>
 
@@ -1766,33 +1766,33 @@
     const GROWTH_PACKAGES = [
       {
         id: 'qr-1',
-        category: 'حزم الازدهار QR',
-        title: 'حزمة الازدهار 1 (QR)',
+        category: 'حزم الازدهار ID',
+        title: 'حزمة الازدهار 1 (ID)',
         rewardText: '\u2066170 UC\u2069 + 900 عملة 💵',
         price: 80,
         repeatable: false,
         requiresId: false,
-        badge: 'QR شحن',
+        badge: 'ID شحن',
       },
       {
         id: 'qr-2',
-        category: 'حزم الازدهار QR',
-        title: 'حزمة الازدهار 2 (QR)',
-        rewardText: '\u2066180 UC\u2069 + 9 جواهر 🌟',
+        category: 'حزم الازدهار ID',
+        title: 'حزمة الازدهار 2 (ID)',
+        rewardText: '\u2066180 UC\u2069 + 9 ماتريال 📜',
         price: 180,
         repeatable: false,
         requiresId: false,
-        badge: 'QR شحن',
+        badge: 'ID شحن',
       },
       {
         id: 'qr-3',
-        category: 'حزم الازدهار QR',
-        title: 'حزمة الازدهار 3 (QR)',
+        category: 'حزم الازدهار ID',
+        title: 'حزمة الازدهار 3 (ID)',
         rewardText: '\u2066300 UC\u2069 + 79 جوهرة 🌟',
         price: 280,
         repeatable: false,
         requiresId: false,
-        badge: 'QR شحن',
+        badge: 'ID شحن',
       },
       {
         id: 'gem-1',
@@ -2578,13 +2578,13 @@
         idKind: pack.requiresId ? 'digits' : 'none',
         idLabel: pack.requiresId
           ? 'أدخل رقم الـ ID في اللعبة *'
-          : 'ملاحظات أو بيانات الحساب (شحن QR)',
+          : 'ملاحظات أو بيانات الحساب (شحن ID)',
         idPlaceholder: pack.requiresId
           ? 'مثال: 5123456789'
           : 'اكتب اسمك أو أي ملاحظة للتواصل السريع (اختياري)',
         idHint: pack.requiresId
           ? 'تأكد من كتابة رقم الـ ID الخاص بحسابك بدقة.'
-          : 'حزمة الازدهار تُشحن بنظام QR عند التواصل معنا.',
+          : 'حزمة الازدهار تُشحن بالـ ID عند التواصل معنا.',
       };
       checkoutState.quantity = 1;
       openModalUI();
@@ -2961,7 +2961,7 @@
 
         lines.push(`• الإجمالي: ${displayTotal}`);
         const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
-        lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن QR'}`);
+        lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
         lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
