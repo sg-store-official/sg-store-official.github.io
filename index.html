@@ -1198,6 +1198,7 @@
           <p id="modalPlayerIdHint" class="text-[11px] font-bold text-slate-400 mt-1.5">
             تأكد من كتابة الـ ID الخاص بحسابك بدقة.
           </p>
+          <p id="modalPlayerIdError" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1313,15 +1314,19 @@
       </div>
 
       <div class="space-y-2.5 pt-1">
-        <div class="grid grid-cols-1 gap-3">
-          <button
-            type="button"
-            onclick="submitModalOrder()"
-            class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
-          >
-            <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
-            <span dir="ltr" class="text-[11px] font-extrabold text-emerald-100 mt-0.5 num-tabular">01507807760</span>
-          </button>
+        <div class="rounded-2xl border-2 border-electric/40 bg-electric/5 p-3 space-y-2.5">
+          <div class="text-center text-base font-black text-white">اطلب الآن</div>
+          <p class="text-center text-[11px] font-bold text-slate-300 leading-relaxed">اكتب الـ ID، ارفع صورة التحويل، واضغط الزرار الأخضر.</p>
+          <div class="grid grid-cols-1 gap-3">
+            <button
+              type="button"
+              onclick="submitModalOrder()"
+              class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
+            >
+              <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
+              <span dir="ltr" class="text-[11px] font-extrabold text-emerald-100 mt-0.5 num-tabular">01507807760</span>
+            </button>
+          </div>
         </div>
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
@@ -2533,6 +2538,14 @@
       openModalUI();
     }
 
+    function sgModalIdError(msg) {
+      const el = document.getElementById('modalPlayerIdError');
+      if (!el) return;
+      if (!msg) { el.textContent = ''; el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
     function openModalUI() {
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
@@ -2753,7 +2766,8 @@
       if (isSell) {
         if (checkoutState.paymentMethod === 'uc') {
           const idCheck = sgCheckPlayerId(playerIdVal, 'digits');
-          if (!idCheck.ok) { showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+          if (!idCheck.ok) { sgModalIdError(idCheck.message); showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+          sgModalIdError('');
           playerIdVal = idCheck.value;
           if (idInput) idInput.value = playerIdVal;
         } else {
@@ -2764,7 +2778,8 @@
         }
       } else {
         const idCheck = sgCheckPlayerId(playerIdVal, item.idKind || (item.requiresId ? 'digits' : 'none'));
-        if (!idCheck.ok) { showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+        if (!idCheck.ok) { sgModalIdError(idCheck.message); showToast(idCheck.message); if (idInput) idInput.focus(); return; }
+        sgModalIdError('');
         playerIdVal = idCheck.value;
         if (idInput) idInput.value = playerIdVal;
       }
