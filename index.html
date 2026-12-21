@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-21.29" />
+  <meta name="sg-build" content="2026-12-21.30" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -89,8 +89,8 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="/manifest.webmanifest?v=29" />
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=29" />
+  <link rel="manifest" href="/manifest.webmanifest?v=30" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=30" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -971,16 +971,18 @@
       </form>
 
       <div id="sgOrderDone" class="hidden rounded-2xl border border-emerald-500/50 bg-emerald-500/10 p-4 sm:p-5 space-y-3">
-        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتجهز على واتساب ✅</p>
+        <p id="sgDoneTitle" class="text-base font-black text-emerald-300">طلبك اتبعت على تيليجرام ✅</p>
         <p id="sgDoneHint" class="text-sm font-bold text-slate-200 leading-relaxed">
-          ابعت صورة التحويل على واتساب في نفس المحادثة عشان نبدأ الشحن. لو واتساب مفتحش لوحده، اضغط الزر الأخضر تحت.
+          الطلب وصلنا على تيليجرام ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل. لو محتاج تبعت أي حاجة تانية، ابعتها على نفس الحساب @SG_STORE_1.
         </p>
         <div id="sgOrderSummary" class="select-text rounded-xl bg-obsidian/80 border border-slate-800 p-3 text-xs sm:text-sm font-bold text-slate-300 whitespace-pre-line leading-relaxed"></div>
         <p id="sgShotStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <p id="sgSheetStatus" class="hidden text-sm font-black leading-relaxed"></p>
         <div class="flex flex-wrap gap-2">
-          <a id="sgOrderWaLink" href="https://wa.me/201507807760" target="_blank" rel="noopener"
-            class="rounded-xl bg-emerald-500 text-obsidian font-black px-5 py-2.5">افتح واتساب وابعت الطلب</a>
+          <a id="sgOrderTgLink" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener"
+            class="rounded-xl bg-[#229ED9] text-white font-black px-5 py-2.5">افتح تيليجرام</a>
+          <button type="button" onclick="sgCopyOrderText()"
+            class="rounded-xl border border-slate-600 text-slate-200 font-black px-4 py-2.5">نسخ الطلب</button>
           <button type="button" id="sgShareReceipt"
             class="hidden rounded-xl border border-emerald-500/60 bg-emerald-500/10 text-emerald-300 font-black text-sm px-4 py-2.5">
             ابعت صورة الإيصال
@@ -1408,11 +1410,11 @@
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
           <p class="text-sm sm:text-base font-black text-emerald-300">تم تجهيز طلبك ✅</p>
-          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">ابعت صورة التحويل على واتساب <span dir="ltr" class="text-emerald-300 font-black">01507807760</span> في نفس المحادثة عشان نبدأ الشحن.</p>
-          <p class="text-[11px] font-bold text-slate-300 leading-relaxed">لو واتساب مفتحش لوحده، دوس الزرار الأخضر تحت.</p>
+          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب اتبعت على تيليجرام <span dir="ltr" class="text-[#4FC3F7] font-black">@SG_STORE_1</span> ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
           <div class="flex flex-wrap gap-2">
-            <a data-sg-wa href="https://wa.me/201507807760" target="_blank" rel="noopener" class="rounded-xl bg-emerald-500 text-obsidian font-black text-xs px-4 py-2.5">افتح واتساب وابعت الصورة</a>
+            <a data-sg-tg href="https://t.me/SG_STORE_1" target="_blank" rel="noopener" class="rounded-xl bg-[#229ED9] text-white font-black text-xs px-4 py-2.5">افتح تيليجرام</a>
+            <button type="button" onclick="sgCopyOrderText()" class="rounded-xl border border-slate-600 text-slate-200 font-black text-xs px-4 py-2.5">نسخ الطلب</button>
           </div>
         </div>
 
@@ -1484,7 +1486,7 @@
         el.textContent = '✅ صورة التحويل وصلت مع الطلب. مش محتاج تبعتها تاني.';
       } else {
         el.classList.add('text-amber-300');
-        el.textContent = '⚠️ مقدرناش نرفع صورة التحويل. ابعتها على واتساب في نفس المحادثة.';
+        el.textContent = '⚠️ مقدرناش نرفع صورة التحويل. ابعتها على تيليجرام @SG_STORE_1 في نفس المحادثة.';
       }
     }
 
@@ -2841,6 +2843,28 @@
     function sgModalShotChosen(input) { sgDropUpdate('sgDropBox', 'sgUpTitle', 'sgUpSub', input); }
     function sgFormShotChosen(input) { sgDropUpdate('sgDropBoxForm', 'sgUpTitleForm', 'sgUpSubForm', input); }
 
+    window.__sgOrderText = '';
+    function sgCopyOrderText() {
+      const text = window.__sgOrderText || '';
+      if (!text) { showToast('مفيش طلب جاهز للنسخ.'); return; }
+      const done = () => showToast('تم نسخ الطلب ✅');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+      function fallback() {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.top = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        } catch (e) { showToast('تعذر النسخ التلقائي، انسخ الطلب بإيدك.'); }
+      }
+    }
+
     function submitModalOrder(channel) {
       const item = checkoutState.item;
       if (!item) return;
@@ -2991,16 +3015,11 @@
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
-
-      if (channel === 'whatsapp') {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      }
+      // الطلب مش بيروح واتساب خلاص: بيتبعت على تيليجرام بس.
+      window.__sgOrderText = formattedMessage || '';
 
       const doneBox = document.getElementById('modalDoneBox');
       if (doneBox) {
-        const waDone = doneBox.querySelector('[data-sg-wa]');
-        if (waDone) waDone.href = waUrl;
         doneBox.classList.remove('hidden');
         try { doneBox.scrollIntoView({ block: 'center' }); } catch (e) {}
       }
@@ -3039,8 +3058,13 @@
         contact: '',
       });
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      // الطلب مش بيروح واتساب: بينتسخ وبيفتح تيليجرام.
+      window.__sgOrderText = message;
+      try {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(message).catch(() => {});
+      } catch (e) {}
+      window.open('https://t.me/SG_STORE_1', '_blank', 'noopener,noreferrer');
+      showToast('الطلب اتنسخ — ابعته على تيليجرام @SG_STORE_1.');
     }
 
     document.getElementById('orderModalBackdrop').addEventListener('click', (event) => {
@@ -3146,7 +3170,6 @@
           el.textContent = o.label;
           packSelect.appendChild(el);
         });
-        syncWa();
       });
 
       // بتتنادى لو حالة حدث هدايا الشراء اتغيرت والصفحة مفتوحة (مثلاً العدّاد خلص)
@@ -3169,13 +3192,10 @@
           packSelect.appendChild(el);
         });
         packSelect.selectedIndex = selectedIndex;
-        syncWa();
       };
 
-      const waLink = document.getElementById('sgWaLink');
       const doneBox = document.getElementById('sgOrderDone');
       const summaryBox = document.getElementById('sgOrderSummary');
-      const orderWaLink = document.getElementById('sgOrderWaLink');
       const shareBtn = document.getElementById('sgShareReceipt');
       const SHOP_WA = '201507807760';
 
@@ -3197,13 +3217,6 @@
         return lines;
       }
 
-      function syncWa() {
-        if (!waLink) return;
-        waLink.href = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(orderLines().join('\n'));
-      }
-      document.getElementById('sgPlayerId').addEventListener('input', syncWa);
-      document.getElementById('sgWhatsapp').addEventListener('input', syncWa);
-      document.getElementById('sgNotes').addEventListener('input', syncWa);
 
       packSelect.addEventListener('change', () => {
         const sel = packSelect.selectedOptions[0];
@@ -3214,7 +3227,6 @@
         } else {
           resetTotal();
         }
-        syncWa();
       });
 
       const ORDER_SESSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
@@ -3283,7 +3295,7 @@
       const shotStatus = document.getElementById('sgShotStatus');
       const playerIdError = document.getElementById('sgPlayerIdError');
       const receiptError = document.getElementById('sgReceiptError');
-      const WA_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
+      const TG_DONE_HINT = doneHint ? doneHint.textContent.trim() : '';
 
       function showFieldError(el, msg) {
         if (!el) return;
@@ -3360,12 +3372,11 @@
           file: shotFile,
           onResult: function (state) { sgSetShotStatus(shotStatus, state); },
         });
-        const waUrl = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent(text);
-
+        // مفيش أي لينك واتساب للطلب: التيليجرام هو قناة الطلبات الوحيدة.
+        window.__sgOrderText = text;
         summaryBox.textContent = text;
-        orderWaLink.href = waUrl;
-        if (doneTitle) doneTitle.textContent = 'طلبك اتجهز على واتساب ✅';
-        if (doneHint) doneHint.textContent = WA_DONE_HINT;
+        if (doneTitle) doneTitle.textContent = 'طلبك اتبعت على تيليجرام ✅';
+        if (doneHint) doneHint.textContent = TG_DONE_HINT;
         doneBox.classList.remove('hidden');
         doneBox.scrollIntoView({ block: 'center' });
 
@@ -3386,7 +3397,7 @@
 
         // تسجيل الطلب في شيت المتجر (لو الإندبوينت متظبط)
         if (ORDER_ENDPOINT) {
-          const chatLabel = 'واتساب';
+          const chatLabel = 'تيليجرام';
           const payload = {
             ref: orderRefFor(text),
             name: nameInput ? nameInput.value.trim() : '',
@@ -3396,7 +3407,7 @@
             playerId: document.getElementById('sgPlayerId').value.trim(),
             contact: document.getElementById('sgWhatsapp').value.trim(),
             notes: document.getElementById('sgNotes').value.trim(),
-            channel: 'whatsapp',
+            channel: 'telegram',
             receipt: null,
           };
           setSheetStatus('pending', 'جاري تسجيل الطلب في قائمة المتجر...');
@@ -3428,7 +3439,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=29').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=30').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
