@@ -101,8 +101,8 @@
 
       if (tg) {
         var tgClean = tg.replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '').replace(/\/+$/, '');
-        if (!/^[A-Za-z0-9_]{5,32}$/.test(tgClean)) {
-          fieldErr('tg', 'يوزر التيليجرام مش مظبوط — اكتبه زي كده: @ahmed_123');
+        if (!/^[A-Za-z0-9_]{4,32}$/.test(tgClean)) {
+          fieldErr('tg', 'يوزر التيليجرام مش مظبوط — اكتبه زي كده: @user');
           bad = bad || tgEl;
         } else {
           tg = '@' + tgClean;
