@@ -73,6 +73,28 @@
       '</article>';
   }
 
+  function tgConfig() {
+    try {
+      if (typeof SG_TELEGRAM !== 'undefined' && SG_TELEGRAM && SG_TELEGRAM.enabled && SG_TELEGRAM.token && SG_TELEGRAM.chatId) return SG_TELEGRAM;
+    } catch (e) {}
+    return null;
+  }
+
+  function escHtml(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* بيبعت التقييم للبوت على طول، نفس طريقة الطلبات. لو فشل، بنرجع للينك تيليجرام. */
+  function sendReviewToBot(html) {
+    var cfg = tgConfig();
+    if (!cfg) return Promise.reject(new Error('no-config'));
+    var body = new URLSearchParams();
+    body.append('chat_id', cfg.chatId);
+    body.append('text', html);
+    body.append('parse_mode', 'HTML');
+    body.append('disable_web_page_preview', 'true');
+    return fetch('https://api.telegram.org/bot' + cfg.token + '/sendMessage', { method: 'POST', body: body })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error('tg-fail'); return j; }); });
+  }
+
   function renderPublished() {
     var sec = document.getElementById('sgReviews');
     if (!sec) return;
@@ -135,19 +157,61 @@
       paintStars(); showErr('');
     });
 
+    var statusEl = document.getElementById('sgRateStatus');
+
+    function setStatus(kind, msg) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.classList.remove('hidden', 'text-emerald-400', 'text-amber-300');
+      if (!msg) { statusEl.classList.add('hidden'); return; }
+      statusEl.classList.add(kind === 'ok' ? 'text-emerald-400' : 'text-amber-300');
+    }
+
+    function resetFields() {
+      stars = 0; paintStars();
+      if (txt) txt.value = '';
+      if (nameEl) nameEl.value = '';
+      if (gameEl) gameEl.value = '';
+    }
+
     if (btn) btn.addEventListener('click', function () {
       var text = (txt && txt.value || '').trim();
       if (!stars) { showErr('اختار عدد النجوم الأول.'); return; }
       if (text.length < 4) { showErr('اكتب سطر قصير عن تجربتك.'); return; }
       showErr('');
-      var lines = ['⭐ تقييم جديد — SG STORE', 'التقييم: ' + isoNum(stars + ' / 5')];
+
       var game = gameEl && gameEl.value ? gameEl.value : '';
-      if (game) lines.push('اللعبة: ' + game);
       var nm = (nameEl && nameEl.value || '').trim();
-      if (nm) lines.push('الاسم: ' + nm);
-      lines.push('الكلام: ' + text);
-      var url = TG_URL + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank', 'noopener,noreferrer');
+
+      var plain = ['⭐ تقييم جديد — SG STORE', 'التقييم: ' + isoNum(stars + ' / 5')];
+      if (game) plain.push('اللعبة: ' + game);
+      if (nm) plain.push('الاسم: ' + nm);
+      plain.push('الكلام: ' + text);
+      var plainText = plain.join('\n');
+
+      var html = ['⭐ <b>تقييم جديد — SG STORE</b>', 'التقييم: ' + isoNum(stars + ' / 5')];
+      if (game) html.push('اللعبة: ' + escHtml(game));
+      if (nm) html.push('الاسم: ' + escHtml(nm));
+      html.push('الكلام: ' + escHtml(text));
+      var htmlText = html.join('\n');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      setStatus('', '');
+
+      sendReviewToBot(htmlText)
+        .then(function () {
+          setStatus('ok', 'شكراً، وصلنا تقييمك ✅');
+          resetFields();
+        })
+        .catch(function () {
+          setStatus('warn', 'مقدرناش نبعت التقييم لوحده — فتحنالك تيليجرام، دوس إرسال.');
+          window.open(TG_URL + '?text=' + encodeURIComponent(plainText), '_blank', 'noopener,noreferrer');
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        });
     });
 
     paintStars();
