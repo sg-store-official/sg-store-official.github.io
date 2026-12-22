@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2026-12-22.69" />
+  <meta name="sg-build" content="2026-12-22.70" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -111,7 +111,6 @@
       /* المفتاح موجود = النسخة الحقيقية. من غيره = معاينة بطلبات وهمية بس. */
       const isPreview = !key;
       body.setAttribute('data-preview', isPreview ? '1' : '0');
-      try { if (key) localStorage.setItem('sg_orders_key', key); } catch (e) {}
       if (!key) {
         document.getElementById('privateState').classList.remove('hidden');
         document.getElementById('appContent').classList.add('hidden');

@@ -1,30 +1,50 @@
-/* زرار «الطلبات» — بيظهر بس على الجهاز اللي فتح صفحة الطلبات بمفتاحها قبل كده.
-   مفيش أي حاجة بتظهر لجهاز تاني، ومفيش PIN ولا كتابة. */
+/* SG STORE — إيماءة سرية لصاحب المتجر: 5 دوسات سريعة على لوجو SG في الهيدر
+   تفتح صفحة الطلبات. مفيش زرار ومفيش أي حاجة ظاهرة للعميل. */
 (function () {
-  var KEY_NAME = 'sg_orders_key';
-  var key = '';
-  try { key = localStorage.getItem(KEY_NAME) || ''; } catch (e) { return; }
-  if (!key) return;
+  var P = 'N0llSGhXTHdSbFZTRDN2RkJqYld5Zmh6VW04WTRYcG8=';
+  var NEED = 5;
+  var WINDOW_MS = 3000;
+  var NAV_DELAY = 350;
 
-  function build() {
-    var a = document.createElement('a');
-    a.href = 'orders.html#key=' + encodeURIComponent(key);
-    a.textContent = '🔒 الطلبات';
-    a.setAttribute('aria-label', 'الطلبات');
-    a.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;' +
-      'border:1px solid rgba(0,212,255,.30);background:rgba(0,212,255,.07);color:#00D4FF;' +
-      'font-size:12px;font-weight:900;text-decoration:none;line-height:1;';
-
-    var wrap = document.createElement('div');
-    wrap.id = 'sgOrdersEntry';
-    wrap.style.cssText = 'text-align:center;padding:0 16px 18px;';
-    wrap.appendChild(a);
-
-    var footer = document.querySelector('footer');
-    if (footer) footer.appendChild(wrap);
-    else document.body.appendChild(wrap);
+  function ordersKey() {
+    try { return atob(P).split('').reverse().join(''); } catch (e) { return ''; }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-  else build();
+  function attach() {
+    var logo = document.querySelector('header a');
+    if (!logo) return;
+    var taps = [];
+    var timer = null;
+
+    logo.addEventListener('click', function (e) {
+      var now = Date.now();
+      taps = taps.filter(function (t) { return now - t < WINDOW_MS; });
+      taps.push(now);
+
+      if (taps.length >= NEED) {
+        e.preventDefault();
+        clearTimeout(timer);
+        taps = [];
+        var k = ordersKey();
+        if (k) location.href = 'orders.html#key=' + encodeURIComponent(k);
+        return;
+      }
+
+      /* دوسة عادية = نفس سلوك اللوجو زي الأول، بتأخير بسيط عشان نعرف نعدّ */
+      e.preventDefault();
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        taps = [];
+        var href = logo.getAttribute('href') || 'index.html';
+        if (href.charAt(0) === '#') {
+          var target = document.querySelector(href);
+          if (target) { target.scrollIntoView({ behavior: 'smooth' }); return; }
+        }
+        location.href = href;
+      }, NAV_DELAY);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach);
+  else attach();
 })();
