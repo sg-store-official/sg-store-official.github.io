@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2026-12-22.54" />
+  <meta name="sg-build" content="2026-12-22.55" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -78,7 +78,11 @@
       <div id="proofBlock" class="space-y-2 rounded-2xl border border-slate-700 bg-black/30 p-3">
         <p class="text-xs font-black text-slate-200">ارفع سكرين شوت الشحن من جوه اللعبة (من اللوبي) 📸</p>
         <p class="text-[11px] font-bold text-slate-400 leading-relaxed">الصورة دي بتتحفظ مع طلبك وبتظهر في قناة الضمان بتاعتنا.</p>
-        <input id="proofInput" type="file" accept="image/*" class="w-full rounded-xl bg-obsidian border border-slate-700 text-xs font-black text-slate-200 px-3 py-2.5 file:mr-3 file:rounded-lg file:border-0 file:bg-electric file:text-obsidian file:font-black file:px-3 file:py-1.5" />
+        <input id="proofInput" type="file" accept="image/*" class="hidden" />
+        <label for="proofInput" class="flex items-center justify-center gap-2 w-full rounded-xl bg-obsidian border border-slate-700 px-3 py-3 text-xs font-black text-slate-200 cursor-pointer hover:border-electric transition">
+          <span>📁 اختار صورة من الموبايل</span>
+        </label>
+        <p id="proofName" class="hidden text-[11px] font-black text-electric"></p>
         <p id="proofErr" class="hidden text-[11px] font-black text-rose-400"></p>
         <button type="button" id="proofBtn" class="w-full rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm px-6 py-3 transition cursor-pointer">ارفع الصورة</button>
         <p id="proofStatus" class="hidden text-xs font-black"></p>
@@ -182,7 +186,8 @@
 
       function paint(data) {
         if (data.game || data.pkg || data.price) {
-          const bits = [data.game, data.pkg, data.price].filter(Boolean);
+          const iso = function (t) { return '\u2066' + t + '\u2069'; };
+          const bits = [data.game, data.pkg, data.price].filter(Boolean).map(iso);
           meta.textContent = bits.join(' — ');
           meta.classList.remove('hidden');
         }
@@ -214,6 +219,12 @@
 
       // رفع صورة الشحن
       const proofInput = document.getElementById('proofInput');
+      const proofName = document.getElementById('proofName');
+      proofInput.addEventListener('change', function () {
+        const f = proofInput.files && proofInput.files[0];
+        if (f && proofName) { proofName.textContent = 'الصورة: ' + (f.name || 'صورة'); proofName.classList.remove('hidden'); }
+        else if (proofName) { proofName.classList.add('hidden'); }
+      });
       const proofBtn = document.getElementById('proofBtn');
       const proofErr = document.getElementById('proofErr');
       const proofStatus = document.getElementById('proofStatus');
@@ -258,6 +269,10 @@
             proofBtn.disabled = false;
             proofMsg('⚠️ مقدرناش نرفع الصورة — جرّب تاني أو ابعتها على تيليجرام.', 'fail');
           });
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !stopped) load();
       });
 
       show(sLoading);
