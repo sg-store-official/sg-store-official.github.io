@@ -91,7 +91,7 @@
       if (!type) { fieldErr('type', 'اختار نوع المشكلة الأول.'); bad = bad || typeEl; }
 
       if (!order) { fieldErr('order', 'اكتب رقم الطلب.'); bad = bad || orderEl; }
-      else if (digits(order).replace(/[^0-9]/g, '').length < 4) { fieldErr('order', 'رقم الطلب لازم يكون أرقام على الأقل 4 خانات.'); bad = bad || orderEl; }
+      else if (!/^[A-Za-z0-9]{4,10}$/.test(order)) { fieldErr('order', 'رقم الطلب لازم 4 لـ 10 حروف أو أرقام، زي 5123456789 أو B37UW4.'); bad = bad || orderEl; }
 
       if (!pid) { fieldErr('id', 'اكتب الـ ID بتاعك في اللعبة.'); bad = bad || idEl; }
       else if (!/^[0-9]{6,15}$/.test(digits(pid).replace(/[^0-9]/g, ''))) { fieldErr('id', 'الـ ID لازم أرقام إنجليزي من 6 لـ 15 رقم.'); bad = bad || idEl; }
