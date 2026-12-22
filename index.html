@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-22.58" />
+  <meta name="sg-build" content="2026-12-22.59" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=58" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=59" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2387,7 +2387,7 @@
       </div>
       <div class="space-y-3">
         <label class="block">
-          <span class="block text-xs font-black text-slate-300 mb-1.5">نوع المشكلة</span>
+          <span class="block text-xs font-black text-slate-300 mb-1.5">نوع المشكلة <span class="text-rose-400">*</span></span>
           <select id="sgSupType" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none">
             <option value="">اختار نوع المشكلة</option>
             <option value="الطلب متأخر">الطلب متأخر</option>
@@ -2395,23 +2395,37 @@
             <option value="مشكلة في الدفع">مشكلة في الدفع</option>
             <option value="حاجة تانية">حاجة تانية</option>
           </select>
+          <p id="sgSupTypeErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
         </label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="block">
-            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم الطلب أو الـ ID (اختياري)</span>
-            <input id="sgSupRef" type="text" maxlength="40" placeholder="مثال: 51000689441" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none" />
+            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم الطلب <span class="text-rose-400">*</span></span>
+            <input id="sgSupOrder" type="text" inputmode="numeric" maxlength="20" placeholder="مثال: 5123456789" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none num-tabular" />
+            <p id="sgSupOrderErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
           </label>
           <label class="block">
-            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم واتساب (اختياري)</span>
-            <input id="sgSupWa" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="مثال: 01012345678" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none" />
+            <span class="block text-xs font-black text-slate-300 mb-1.5">ID اللاعب في اللعبة <span class="text-rose-400">*</span></span>
+            <input id="sgSupId" type="text" inputmode="numeric" maxlength="20" placeholder="مثال: 5123456789" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none num-tabular" />
+            <p id="sgSupIdErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
+          </label>
+          <label class="block">
+            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم واتساب <span class="text-rose-400">*</span></span>
+            <input id="sgSupWa" type="tel" inputmode="numeric" maxlength="20" placeholder="مثال: 01012345678" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none num-tabular" />
+            <p id="sgSupWaErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
+          </label>
+          <label class="block">
+            <span class="block text-xs font-black text-slate-300 mb-1.5">يوزر تيليجرام (اختياري)</span>
+            <input id="sgSupTg" type="text" maxlength="33" dir="ltr" placeholder="مثال: @sohail" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none" />
+            <p id="sgSupTgErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
           </label>
         </div>
         <label class="block">
-          <span class="block text-xs font-black text-slate-300 mb-1.5">مشكلتك</span>
+          <span class="block text-xs font-black text-slate-300 mb-1.5">مشكلتك <span class="text-rose-400">*</span></span>
           <textarea id="sgSupText" rows="3" maxlength="300" placeholder="اكتب اللي حصل بالتفصيل..." class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none"></textarea>
+          <p id="sgSupTextErr" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
         </label>
         <p id="sgSupErr" class="hidden text-[11px] font-black text-rose-400"></p>
-        <button id="sgSupSubmit" type="button" class="w-full sm:w-auto rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm px-6 py-3 transition">ابعت للدعم</button>
+        <button id="sgSupSubmit" type="button" class="w-full sm:w-auto rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm px-6 py-3 transition cursor-pointer">ابعت للدعم</button>
         <p id="sgSupStatus" class="hidden text-xs font-black"></p>
       </div>
     </section>
@@ -4472,12 +4486,12 @@
   </script>
 
   
-  <script src="assets/reviews.js?v=58" defer></script>
-  <script src="assets/support.js?v=58" defer></script>
+  <script src="assets/reviews.js?v=59" defer></script>
+  <script src="assets/support.js?v=59" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=58').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=59').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
