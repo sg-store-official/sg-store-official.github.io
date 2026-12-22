@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>آراء العملاء — معاينة | SG STORE</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#090A0F" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: { cairo: ['Cairo', 'Tajawal', 'sans-serif'], tajawal: ['Tajawal', 'Cairo', 'sans-serif'] },
+        colors: {
+          obsidian: '#090A0F',
+          slateDark: '#0D1117',
+          cardDark: '#131823',
+          electric: '#00D4FF',
+          babyBlue: '#38BDF8',
+          ucGold: '#F59E0B',
+          ucGoldLight: '#FBBF24',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Cairo', 'Tajawal', sans-serif; background-color: #090A0F; color: #F8FAFC; overflow-x: hidden; }
+  .num-tabular { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body class="bg-obsidian">
+
+  <!-- شريط علوي بسيط بس عشان الصفحة تبان في سياق المتجر -->
+  <header class="border-b border-slate-800 bg-obsidian sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <img src="icons/icon-192.png" width="38" height="38" alt="SG STORE" style="border-radius:12px" />
+        <span class="font-black text-white text-lg">SG STORE</span>
+      </div>
+      <span class="text-[10px] font-black text-slate-400 border border-slate-700 rounded-lg px-2 py-1">معاينة تصميم</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-6">
+
+    <section class="space-y-4">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-black text-white">آراء العملاء</h2>
+        <p class="text-sm font-bold text-slate-400">كلام ناس اشترت فعلاً من المتجر — والصور من الشات نفسه.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+        <article class="rounded-2xl border border-slate-800 bg-cardDark p-4 flex flex-col gap-3">
+          <p class="text-sm font-black text-slate-100 leading-relaxed">«وصلت في ⁦3⁩ دقايق، شكرًا»</p>
+          <div class="text-xs font-black text-electric">ببجي موبايل — ⁦120⁩ شدة</div>
+          <div class="mt-auto h-24 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-xs font-black text-slate-500">صورة الشات</div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-cardDark p-4 flex flex-col gap-3">
+          <p class="text-sm font-black text-slate-100 leading-relaxed">«أول مرة أشحن أونلاين وطلعت سهلة»</p>
+          <div class="text-xs font-black text-electric">فري فاير — ⁦520⁩ جوهرة</div>
+          <div class="mt-auto h-24 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-xs font-black text-slate-500">صورة الشات</div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-cardDark p-4 flex flex-col gap-3">
+          <p class="text-sm font-black text-slate-100 leading-relaxed">«سعر أحسن من اللي بلاقيه»</p>
+          <div class="text-xs font-black text-electric">فيفا ⁦FC Points⁩ — ⁦2,200⁩ نقطة</div>
+          <div class="mt-auto h-24 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-xs font-black text-slate-500">صورة الشات</div>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-cardDark p-4 flex flex-col gap-3">
+          <p class="text-sm font-black text-slate-100 leading-relaxed">«الشحن وصل والزيادة كمان»</p>
+          <div class="text-xs font-black text-electric">بيس ⁦eFootball⁩ — ⁦5,250⁩ كوين</div>
+          <div class="mt-auto h-24 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-xs font-black text-slate-500">صورة الشات</div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 mt-6">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-xs font-bold text-slate-500 space-y-1">
+      <p>صفحة معاينة مؤقتة — القسم ده لسه مش على الصفحة الرئيسية.</p>
+      <p style="font-size:13px;font-weight:400;margin-top:10px;text-align:center" dir="ltr">Designed &amp; developed by Sohail</p>
+    </div>
+  </footer>
+
+</body>
+</html>
