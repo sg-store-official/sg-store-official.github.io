@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-22.51" />
+  <meta name="sg-build" content="2026-12-22.52" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=51" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=52" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2379,6 +2379,43 @@
       </div>
     </section>
 
+    <!-- ===== الدعم ===== -->
+    <section id="sgSupport" aria-label="الدعم" class="rounded-3xl bg-slateDark border border-slate-800 p-5 sm:p-7 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-2xl font-black text-white">الدعم</h2>
+        <p class="text-xs sm:text-sm font-bold text-slate-400">في حاجة في طلبك؟ اكتبلنا هنا وهنرد عليك على طول.</p>
+      </div>
+      <div class="space-y-3">
+        <label class="block">
+          <span class="block text-xs font-black text-slate-300 mb-1.5">نوع المشكلة</span>
+          <select id="sgSupType" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none">
+            <option value="">اختار نوع المشكلة</option>
+            <option value="الطلب متأخر">الطلب متأخر</option>
+            <option value="طلب غلط">طلب غلط</option>
+            <option value="مشكلة في الدفع">مشكلة في الدفع</option>
+            <option value="حاجة تانية">حاجة تانية</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم الطلب أو الـ ID (اختياري)</span>
+            <input id="sgSupRef" type="text" maxlength="40" placeholder="مثال: 51000689441" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none" />
+          </label>
+          <label class="block">
+            <span class="block text-xs font-black text-slate-300 mb-1.5">رقم واتساب (اختياري)</span>
+            <input id="sgSupWa" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="20" placeholder="مثال: 01012345678" class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="block text-xs font-black text-slate-300 mb-1.5">مشكلتك</span>
+          <textarea id="sgSupText" rows="3" maxlength="300" placeholder="اكتب اللي حصل بالتفصيل..." class="w-full rounded-xl bg-obsidian border border-slate-700 text-white font-bold px-4 py-3 text-sm focus:border-electric focus:outline-none"></textarea>
+        </label>
+        <p id="sgSupErr" class="hidden text-[11px] font-black text-rose-400"></p>
+        <button id="sgSupSubmit" type="button" class="w-full sm:w-auto rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm px-6 py-3 transition">ابعت للدعم</button>
+        <p id="sgSupStatus" class="hidden text-xs font-black"></p>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -2708,6 +2745,10 @@
       token: '9044174612:AAHxA6ascKLhZjlBr0gcOp2ZG5Nva8XyrxA',
       chatId: '2023869368',
     };
+
+    // بلوك الدعم بيبعت على بوت الأوردر دلوقتي. لو عايز بوت دعم منفصل،
+    // غيّر التوكن والـ chatId هنا وبس.
+    const SG_SUPPORT_TG = { enabled: true, token: SG_TELEGRAM.token, chatId: SG_TELEGRAM.chatId };
 
     const SG_TELEGRAM = {
       enabled: true,
@@ -4359,11 +4400,12 @@
   </script>
 
   
-  <script src="assets/reviews.js?v=51" defer></script>
+  <script src="assets/reviews.js?v=52" defer></script>
+  <script src="assets/support.js?v=52" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=51').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=52').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
