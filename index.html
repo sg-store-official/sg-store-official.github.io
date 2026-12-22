@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-22.55" />
+  <meta name="sg-build" content="2026-12-22.56" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=55" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=56" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2700,7 +2700,7 @@
         </div>
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
-          <p class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
+          <p id="modalDoneTitle" class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
           <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
           <div id="modalOrderLinkBox" class="hidden space-y-2 rounded-xl border border-emerald-400/30 bg-black/30 p-3">
@@ -2708,6 +2708,14 @@
             <div class="flex items-center gap-2">
               <input id="modalOrderLink" readonly dir="ltr" class="flex-1 min-w-0 rounded-lg bg-slate-900/80 border border-slate-700 px-3 py-2 text-[11px] font-black text-slate-200 num-tabular" />
               <button type="button" onclick="copyOrderLink()" class="shrink-0 rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-[11px] font-black text-emerald-200 cursor-pointer">📋 نسخ</button>
+            </div>
+          </div>
+          <div id="modalFallbackBox" class="hidden space-y-2 rounded-xl border border-amber-400/40 bg-amber-500/10 p-3">
+            <p class="text-[11px] font-black text-amber-200 leading-relaxed">مقدرناش نبعت الطلب لوحده دلوقتي. انسخ الطلب وابعتهولنا على تيليجرام، وهنبدأ الشحن على طول.</p>
+            <textarea id="modalFallbackText" readonly rows="6" dir="rtl" class="w-full rounded-lg bg-slate-900/80 border border-slate-700 px-3 py-2 text-[11px] font-bold text-slate-200"></textarea>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyOrderFallback()" class="flex-1 rounded-lg bg-amber-500/20 border border-amber-400/40 px-3 py-2 text-[11px] font-black text-amber-200 cursor-pointer">📋 انسخ الطلب</button>
+              <a href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-lg bg-electric text-obsidian px-3 py-2 text-[11px] font-black">افتح تيليجرام</a>
             </div>
           </div>
         </div>
@@ -2791,6 +2799,45 @@
       }
     }
 
+    // لو الإرسال فشل: بنعرض الطلب نص عادي عشان ينسخه ويبعته بنفسه
+    function sgOrderPlainText(html) {
+      return String(html || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .trim();
+    }
+    function sgShowOrderFallback(html) {
+      const box = document.getElementById('modalFallbackBox');
+      const ta = document.getElementById('modalFallbackText');
+      if (box && ta) { ta.value = sgOrderPlainText(html); box.classList.remove('hidden'); }
+      const title = document.getElementById('modalDoneTitle');
+      if (title) {
+        title.textContent = 'الطلب لسه ماوصلناش ⚠️';
+        title.classList.remove('text-emerald-300');
+        title.classList.add('text-amber-300');
+      }
+    }
+    function sgClearOrderFallback() {
+      const box = document.getElementById('modalFallbackBox');
+      if (box) box.classList.add('hidden');
+      const title = document.getElementById('modalDoneTitle');
+      if (title) {
+        title.textContent = 'طلبك اتبعت';
+        title.classList.remove('text-amber-300');
+        title.classList.add('text-emerald-300');
+      }
+    }
+    function copyOrderFallback() {
+      const ta = document.getElementById('modalFallbackText');
+      if (!ta || !ta.value) return;
+      const done = function () { try { showToast('اتنسخ ✅'); } catch (e) {} };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(done).catch(function () { try { ta.select(); document.execCommand('copy'); done(); } catch (e) {} }); return; }
+      } catch (e) {}
+      try { ta.select(); document.execCommand('copy'); done(); } catch (e) {}
+    }
+
     // بوكس لينك الطلب في شاشة التأكيد
     function sgShowOrderLink(id, link) {
       const box = document.getElementById('modalOrderLinkBox');
@@ -2861,12 +2908,19 @@
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
+        sgClearOrderFallback();
         sgBotPostForm(fd)
           .then(function (j) {
             if (j && j.ok) { sgShowOrderLink(j.id, j.link); report('ok'); return; }
+            sgShowOrderLink(null, null);
+            sgShowOrderFallback(text);
             report('fail');
           })
-          .catch(function () { report('fail'); });
+          .catch(function () {
+            sgShowOrderLink(null, null);
+            sgShowOrderFallback(text);
+            report('fail');
+          });
       } catch (e) {
         try { if (data && typeof data.onResult === 'function') data.onResult('fail'); } catch (e2) {}
       }
@@ -3960,6 +4014,7 @@
       if (doneReset) doneReset.classList.add('hidden');
       const linkReset = document.getElementById('modalOrderLinkBox');
       if (linkReset) linkReset.classList.add('hidden');
+      sgClearOrderFallback();
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
       if (idInput) idInput.value = '';
@@ -4416,12 +4471,12 @@
   </script>
 
   
-  <script src="assets/reviews.js?v=55" defer></script>
-  <script src="assets/support.js?v=55" defer></script>
+  <script src="assets/reviews.js?v=56" defer></script>
+  <script src="assets/support.js?v=56" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=55').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=56').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
