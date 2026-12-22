@@ -73,9 +73,10 @@
       '</article>';
   }
 
+  /* بوت التقييمات المنفصل. لو مش متعرّف، بنرجع للينك تيليجرام. */
   function tgConfig() {
     try {
-      if (typeof SG_TELEGRAM !== 'undefined' && SG_TELEGRAM && SG_TELEGRAM.enabled && SG_TELEGRAM.token && SG_TELEGRAM.chatId) return SG_TELEGRAM;
+      if (typeof SG_REVIEWS_TG !== 'undefined' && SG_REVIEWS_TG && SG_REVIEWS_TG.enabled && SG_REVIEWS_TG.token && SG_REVIEWS_TG.chatId) return SG_REVIEWS_TG;
     } catch (e) {}
     return null;
   }
