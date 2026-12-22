@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-22.45" />
+  <meta name="sg-build" content="2026-12-22.46" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=45" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=46" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2443,6 +2443,7 @@
         <h2 class="text-lg sm:text-2xl font-black text-white">آراء العملاء</h2>
         <p class="text-xs sm:text-sm font-bold text-slate-400">ناس شحنت مننا ورجعت تاني.</p>
       </div>
+      <div id="sgReviewsSummary"></div>
       <div id="sgReviewsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
@@ -4800,11 +4801,11 @@
 
     })();
   </script>
-  <script src="assets/reviews.js?v=45" defer></script>
+  <script src="assets/reviews.js?v=46" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=45').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=46').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان

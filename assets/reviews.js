@@ -14,12 +14,55 @@
   }
   function isoNum(t) { return '\u2066' + t + '\u2069'; }
 
+  function starRow(n, sizeClass) {
+    n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    return '<span class="' + (sizeClass || 'text-base') + ' leading-none tracking-tight" dir="ltr">' +
+      '<span class="text-ucGoldLight">' + new Array(n + 1).join('★') + '</span>' +
+      '<span class="text-slate-600">' + new Array(6 - n).join('★') + '</span></span>';
+  }
+
+  /* متوسط + توزيع النجوم، كله محسوب من الآراء نفسها */
+  function summaryHtml(list) {
+    var rated = list.filter(function (r) { return Number(r.stars) >= 1 && Number(r.stars) <= 5; });
+    if (!rated.length) return '';
+    var total = rated.length;
+    var sum = rated.reduce(function (a, r) { return a + Number(r.stars); }, 0);
+    var avg = sum / total;
+    var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    rated.forEach(function (r) { counts[Number(r.stars)]++; });
+    var pct = Math.round((avg / 5) * 100);
+
+    var bars = [5, 4, 3, 2, 1].map(function (n) {
+      var c = counts[n];
+      var p = total ? Math.round((c / total) * 100) : 0;
+      return '<div class="flex items-center gap-2">' +
+        '<span class="text-[11px] font-black text-slate-400 w-3 text-center" dir="ltr">' + n + '</span>' +
+        '<div class="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-ucGoldLight" style="width:' + p + '%"></div></div>' +
+        '<span class="text-[11px] font-black text-slate-400 w-10 text-left num-tabular" dir="ltr">' + isoNum(c + ' · ' + p + '%') + '</span>' +
+        '</div>';
+    }).join('');
+
+    return '<div class="rounded-2xl bg-obsidian/60 border border-slate-800 p-4 sm:p-5">' +
+      '<div class="flex items-center gap-4 sm:gap-8">' +
+        '<div class="text-center shrink-0 space-y-1">' +
+          '<div class="text-4xl sm:text-5xl font-black text-white num-tabular leading-none" dir="ltr">' + isoNum(avg.toFixed(1)) + '</div>' +
+          '<div class="relative inline-block" dir="ltr" aria-label="متوسط التقييم ' + avg.toFixed(1) + ' من 5">' +
+            '<span class="text-base leading-none tracking-tight text-slate-700">★★★★★</span>' +
+            '<span class="absolute inset-0 overflow-hidden" style="width:' + pct + '%"><span class="text-base leading-none tracking-tight text-ucGoldLight">★★★★★</span></span>' +
+          '</div>' +
+          '<div class="text-[11px] font-black text-slate-400">' + isoNum(String(total)) + ' تقييم</div>' +
+        '</div>' +
+        '<div class="flex-1 space-y-1 min-w-0">' + bars + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function cardHtml(r, preview) {
     var game = [r.game, r.package].filter(Boolean).join(' — ');
     var shot = r.shot
       ? '<img src="' + esc(r.shot) + '" alt="صورة من شات العميل" loading="lazy" class="w-full h-40 object-cover rounded-xl border border-slate-800">'
       : (preview ? '<div class="h-24 rounded-xl border-2 border-dashed border-slate-700 flex items-center justify-center text-xs font-black text-slate-500">صورة الشات</div>' : '');
-    var stars = r.stars ? '<div class="text-xs font-black text-ucGoldLight" dir="ltr">' + isoNum(String(r.stars) + ' / 5') + '</div>' : '';
+    var stars = (r.stars >= 1 && r.stars <= 5) ? '<div class="flex items-center gap-1" dir="ltr">' + starRow(r.stars, 'text-sm') + '</div>' : '';
     var name = r.name ? '<div class="text-[11px] font-black text-slate-400">— ' + esc(r.name) + '</div>' : '';
     var badge = preview ? '<span class="self-start text-[10px] font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-lg px-2 py-0.5">معاينة</span>' : '';
     return '<article class="rounded-2xl border border-slate-800 bg-cardDark p-4 flex flex-col gap-3">' +
@@ -40,6 +83,8 @@
       list = (list || []).filter(function (r) { return r && r.line && String(r.line).trim(); });
       if (!preview && list.length < MIN_PUBLISHED) { sec.hidden = true; return; }
       if (!grid) return;
+      var sum = document.getElementById('sgReviewsSummary');
+      if (sum) sum.innerHTML = summaryHtml(list);
       grid.innerHTML = list.map(function (r) { return cardHtml(r, preview); }).join('');
       sec.hidden = false;
     }
