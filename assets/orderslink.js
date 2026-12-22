@@ -14,23 +14,32 @@
   }
 
   function buildButton() {
-    var a = document.createElement('button');
-    a.type = 'button';
-    a.textContent = '🔒 الطلبات';
-    a.setAttribute('aria-label', 'الطلبات');
-    a.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:10px;' +
-      'border:1px solid rgba(0,212,255,.30);background:rgba(0,212,255,.07);color:#00D4FF;' +
-      'font-size:12px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;';
+    /* قفل صغير جداً جنب اسمه في الفوتر — مش باين كزرار */
+    var credit = null;
+    var ps = document.querySelectorAll('footer p, p');
+    for (var i = 0; i < ps.length; i++) {
+      if (ps[i].textContent.indexOf('Designed') >= 0) { credit = ps[i]; break; }
+    }
 
-    var wrap = document.createElement('div');
-    wrap.style.cssText = 'text-align:center;padding:0 16px 18px;';
-    wrap.appendChild(a);
+    var lock = document.createElement('button');
+    lock.type = 'button';
+    lock.id = 'sgOrdersBtn';
+    lock.textContent = '🔒';
+    lock.setAttribute('aria-label', 'الطلبات');
+    lock.title = '';
+    lock.style.cssText = 'background:none;border:0;padding:0;margin-inline-start:6px;font-size:11px;' +
+      'line-height:1;opacity:.35;cursor:pointer;vertical-align:middle;color:inherit;font-family:inherit;';
 
-    var footer = document.querySelector('footer');
-    if (footer) footer.appendChild(wrap);
-    else document.body.appendChild(wrap);
+    if (credit) credit.appendChild(lock);
+    else {
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'text-align:center;padding:0 16px 18px;';
+      wrap.appendChild(lock);
+      (document.querySelector('footer') || document.body).appendChild(wrap);
+    }
 
-    a.addEventListener('click', function () {
+    lock.addEventListener('click', function (e) {
+      e.preventDefault();
       var k = savedKey();
       if (k) { go(k); return; }
       openPin();
