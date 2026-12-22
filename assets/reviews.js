@@ -73,27 +73,26 @@
       '</article>';
   }
 
-  /* بوت التقييمات المنفصل. لو مش متعرّف، بنرجع للينك تيليجرام. */
-  function tgConfig() {
+  /* الإرسال بيعدي على وركر Cloudflare — مفيش توكنات في الصفحة. */
+  function apiReady() {
     try {
-      if (typeof SG_REVIEWS_TG !== 'undefined' && SG_REVIEWS_TG && SG_REVIEWS_TG.enabled && SG_REVIEWS_TG.token && SG_REVIEWS_TG.chatId) return SG_REVIEWS_TG;
+      if (typeof SG_REVIEWS_TG !== 'undefined' && SG_REVIEWS_TG && SG_REVIEWS_TG.enabled && typeof SG_BOT_API !== 'undefined' && SG_BOT_API) return true;
     } catch (e) {}
-    return null;
+    return false;
   }
 
   function escHtml(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  /* بيبعت التقييم للبوت على طول، نفس طريقة الطلبات. لو فشل، بنرجع للينك تيليجرام. */
+  /* بيبعت التقييم للبوت على طول عن طريق الوركر. لو فشل، بنرجع للينك تيليجرام. */
   function sendReviewToBot(html) {
-    var cfg = tgConfig();
-    if (!cfg) return Promise.reject(new Error('no-config'));
-    var body = new URLSearchParams();
-    body.append('chat_id', cfg.chatId);
-    body.append('text', html);
-    body.append('parse_mode', 'HTML');
-    body.append('disable_web_page_preview', 'true');
-    return fetch('https://api.telegram.org/bot' + cfg.token + '/sendMessage', { method: 'POST', body: body })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error('tg-fail'); return j; }); });
+    if (!apiReady()) return Promise.reject(new Error('no-config'));
+    var payload = { kind: 'review', text: html, parse_mode: 'HTML' };
+    try { if (window.SG_ORDER_ID) payload.id = String(window.SG_ORDER_ID); } catch (e) {}
+    return fetch(SG_BOT_API + '/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error('api-fail'); return j; }); });
   }
 
   function renderPublished() {

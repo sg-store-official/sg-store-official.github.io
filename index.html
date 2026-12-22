@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-22.53" />
+  <meta name="sg-build" content="2026-12-22.54" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1384,7 +1384,7 @@
   <!-- Google Search Console: استبدل قيمة content بكود التحقق من Search Console -->
   <meta name="google-site-verification" content="6mi44bA7Tbbk5L4hSz1R_6AJ6lxK3tKJzfT-ouevrY8" />
 
-  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=53" />
+  <link rel="manifest" href="https://sg-store-official.github.io/manifest.webmanifest?v=54" />
   <!-- أيقونات الموقع: ملف كامل عشان جوجل والموبايل ياخدوا أيقونة SG STORE مش أيقونة GitHub -->
   <link rel="icon" href="https://sg-store-official.github.io/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://sg-store-official.github.io/icons/favicon-32x32.png" />
@@ -2703,6 +2703,13 @@
           <p class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
           <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
+          <div id="modalOrderLinkBox" class="hidden space-y-2 rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+            <p class="text-[11px] sm:text-xs font-black text-emerald-200 leading-relaxed">احفظ اللينك دا — بتفتح منه حالة طلبك وتشوف لما يتم شحنه:</p>
+            <div class="flex items-center gap-2">
+              <input id="modalOrderLink" readonly dir="ltr" class="flex-1 min-w-0 rounded-lg bg-slate-900/80 border border-slate-700 px-3 py-2 text-[11px] font-black text-slate-200 num-tabular" />
+              <button type="button" onclick="copyOrderLink()" class="shrink-0 rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-[11px] font-black text-emerald-200 cursor-pointer">📋 نسخ</button>
+            </div>
+          </div>
         </div>
         <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
           <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
@@ -2739,23 +2746,18 @@
 
     // ===== إشعار الطلبات على تيليجرام =====
     // التوكن والـ chat id في مكان واحد بس، عشان يتغيروا بسهولة.
-    // بوت التقييمات (منفصل عن بوت الأوردر)
-    const SG_REVIEWS_TG = {
-      enabled: true,
-      token: '9044174612:AAHxA6ascKLhZjlBr0gcOp2ZG5Nva8XyrxA',
-      chatId: '2023869368',
-    };
+    // كل الإرسال بيعدي على وركر Cloudflare — مفيش توكنات في الصفحة خلاص.
+    const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
 
-    const SG_TELEGRAM = {
-      enabled: true,
-      token: '9115185997:AAEr4j93EGtxN2IBUqiPpQVvHY0Mc4Y5JuE',
-      chatId: '2023869368',
-    };
+    // بوت التقييمات (منفصل عن بوت الأوردر)
+    const SG_REVIEWS_TG = { enabled: true, kind: 'review' };
 
     // بلوك الدعم بيبعت على بوت الأوردر دلوقتي. لو عايز بوت دعم منفصل،
-    // غيّر التوكن والـ chatId هنا وبس.
-    const SG_SUPPORT_TG = { enabled: true, token: SG_TELEGRAM.token, chatId: SG_TELEGRAM.chatId };
+    // غيّر السيكرتس في الوركر (SUPPORT_TG_TOKEN / SUPPORT_TG_CHAT) وبس.
+    const SG_SUPPORT_TG = { enabled: true, kind: 'support' };
 
+    // الطلبات
+    const SG_TELEGRAM = { enabled: true, kind: 'order' };
 
     function sgTelegramTime() {
       try {
@@ -2789,28 +2791,49 @@
       }
     }
 
-    function sgTelegramText(base, cfg, text) {
+    // بوكس لينك الطلب في شاشة التأكيد
+    function sgShowOrderLink(id, link) {
+      const box = document.getElementById('modalOrderLinkBox');
+      const input = document.getElementById('modalOrderLink');
+      if (!box || !input) return;
+      if (!id || !link) { box.classList.add('hidden'); return; }
+      input.value = link;
+      box.classList.remove('hidden');
+    }
+    function copyOrderLink() {
+      const input = document.getElementById('modalOrderLink');
+      if (!input || !input.value) return;
+      const done = function () { try { showToast('اتنسخ ✅'); } catch (e) {} };
       try {
-        const body = new URLSearchParams();
-        body.set('chat_id', cfg.chatId);
-        body.set('text', text);
-        body.set('parse_mode', 'HTML');
-        body.set('disable_web_page_preview', 'true');
-        fetch(base + '/sendMessage', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: body.toString(),
-          keepalive: true,
-        }).catch(function () {});
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(input.value).then(done).catch(function () {
+            try { input.select(); document.execCommand('copy'); done(); } catch (e) {}
+          });
+          return;
+        }
       } catch (e) {}
+      try { input.select(); document.execCommand('copy'); done(); } catch (e) {}
     }
 
-    // بيبعت الطلب على تيليجرام في الخلفية. لو فشل، الطلب بيكمل عادي زي ما هو.
+    function sgBotPostForm(fd) {
+      return fetch(SG_BOT_API + '/', { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); });
+    }
+    function sgBotPostJson(payload) {
+      return fetch(SG_BOT_API + '/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then(function (r) { return r.json(); });
+    }
+
+    // بيبعت الطلب على تيليجرام في الخلفية عن طريق الوركر. لو فشل، الطلب بيكمل عادي زي ما هو.
     function sgNotifyTelegram(data) {
       try {
         const cfg = SG_TELEGRAM;
-        if (!cfg || cfg.enabled !== true || !cfg.token || !cfg.chatId) return;
         const d = data || {};
+        const report = function (state) { try { if (typeof d.onResult === 'function') d.onResult(state); } catch (e) {} };
+        if (!cfg || cfg.enabled !== true) { report('fail'); return; }
         const nameEl = document.getElementById('sgName');
         const customerName = String(d.customerName || (nameEl && nameEl.value ? nameEl.value : '')).trim();
         const rows = [
@@ -2826,34 +2849,24 @@
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
-        const base = 'https://api.telegram.org/bot' + cfg.token;
-        const report = function (state) {
-          try { if (typeof d.onResult === 'function') d.onResult(state); } catch (e) {}
-        };
         const file = d.file || null;
 
-        if (file) {
-          report('sending');
-          const fd = new FormData();
-          fd.set('chat_id', cfg.chatId);
-          fd.set('caption', text);
-          fd.set('parse_mode', 'HTML');
-          fd.set('photo', file, file.name || 'receipt.jpg');
-          fetch(base + '/sendPhoto', { method: 'POST', body: fd })
-            .then(function (r) { return r.json(); })
-            .then(function (j) {
-              if (j && j.ok) { report('ok'); return; }
-              sgTelegramText(base, cfg, text);
-              report('fail');
-            })
-            .catch(function () {
-              sgTelegramText(base, cfg, text);
-              report('fail');
-            });
-          return;
-        }
+        const fd = new FormData();
+        fd.set('kind', 'order');
+        fd.set('text', text);
+        fd.set('parse_mode', 'HTML');
+        fd.set('game', d.game || '');
+        fd.set('pkg', d.pkg || '');
+        fd.set('price', d.price || '');
+        if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
-        sgTelegramText(base, cfg, text);
+        report('sending');
+        sgBotPostForm(fd)
+          .then(function (j) {
+            if (j && j.ok) { sgShowOrderLink(j.id, j.link); report('ok'); return; }
+            report('fail');
+          })
+          .catch(function () { report('fail'); });
       } catch (e) {
         try { if (data && typeof data.onResult === 'function') data.onResult('fail'); } catch (e2) {}
       }
@@ -3945,6 +3958,8 @@
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
       if (doneReset) doneReset.classList.add('hidden');
+      const linkReset = document.getElementById('modalOrderLinkBox');
+      if (linkReset) linkReset.classList.add('hidden');
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
       if (idInput) idInput.value = '';
@@ -4401,12 +4416,12 @@
   </script>
 
   
-  <script src="assets/reviews.js?v=53" defer></script>
-  <script src="assets/support.js?v=53" defer></script>
+  <script src="assets/reviews.js?v=54" defer></script>
+  <script src="assets/support.js?v=54" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=53').then((reg) => {
+        navigator.serviceWorker.register('/sw.js?v=54').then((reg) => {
           try { reg.update(); } catch (e) {}
         }).catch(() => {});
         // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان

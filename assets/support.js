@@ -4,25 +4,23 @@
 (function () {
   var TG_URL = 'https://t.me/SG_STORE_1';
 
-  function tgConfig() {
+  function apiReady() {
     try {
-      if (typeof SG_SUPPORT_TG !== 'undefined' && SG_SUPPORT_TG && SG_SUPPORT_TG.enabled && SG_SUPPORT_TG.token && SG_SUPPORT_TG.chatId) return SG_SUPPORT_TG;
+      if (typeof SG_SUPPORT_TG !== 'undefined' && SG_SUPPORT_TG && SG_SUPPORT_TG.enabled && typeof SG_BOT_API !== 'undefined' && SG_BOT_API) return true;
     } catch (e) {}
-    return null;
+    return false;
   }
+
   function escHtml(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function isoNum(t) { return '\u2066' + t + '\u2069'; }
 
   function sendToBot(html) {
-    var cfg = tgConfig();
-    if (!cfg) return Promise.reject(new Error('no-config'));
-    var body = new URLSearchParams();
-    body.append('chat_id', cfg.chatId);
-    body.append('text', html);
-    body.append('parse_mode', 'HTML');
-    body.append('disable_web_page_preview', 'true');
-    return fetch('https://api.telegram.org/bot' + cfg.token + '/sendMessage', { method: 'POST', body: body })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error('tg-fail'); return j; }); });
+    if (!apiReady()) return Promise.reject(new Error('no-config'));
+    return fetch(SG_BOT_API + '/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'support', text: html, parse_mode: 'HTML' }),
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error('api-fail'); return j; }); });
   }
 
   function init() {
