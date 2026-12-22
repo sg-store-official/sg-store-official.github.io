@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الطلبات — SG STORE</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#090A0F" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="sg-build" content="2026-12-22.65" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'Tajawal', 'sans-serif'] },
+          colors: {
+            obsidian: '#090A0F',
+            slateDark: '#0D1117',
+            cardDark: '#131823',
+            electric: '#00D4FF',
+            babyBlue: '#38BDF8',
+            ucGold: '#F59E0B',
+            ucGoldLight: '#FBBF24',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: Cairo, Tajawal, sans-serif; }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-obsidian text-white min-h-screen antialiased" data-preview="1">
+
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slateDark/95 backdrop-blur">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-electric text-obsidian font-black flex items-center justify-center text-sm">SG</span>
+        <div>
+          <p class="text-sm font-black leading-tight">الطلبات</p>
+          <p class="text-[10px] font-bold text-slate-400 leading-tight">SG STORE</p>
+        </div>
+      </div>
+      <button type="button" id="refreshBtn" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-black px-3 py-2 cursor-pointer">🔄 تحديث</button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-4 space-y-4">
+
+    <div id="previewBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 p-3">
+      <p class="text-[11px] font-black text-amber-200 leading-relaxed">👁️ دي معاينة — الطلبات اللي تحت وهمية للشكل بس. الطلبات الحقيقية مش بتظهر هنا.</p>
+    </div>
+
+    <!-- waiting counter -->
+    <div class="rounded-3xl bg-slateDark border border-slate-800 p-4 flex items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] font-black text-slate-400">مستني الشحن</p>
+        <p id="waitingCount" class="text-3xl font-black text-amber-300 num-tabular leading-tight">0</p>
+      </div>
+      <div class="text-left">
+        <p class="text-[11px] font-black text-slate-400">إجمالي الطلبات</p>
+        <p id="totalCount" class="text-lg font-black text-slate-200 num-tabular">0</p>
+      </div>
+    </div>
+
+    <!-- tabs -->
+    <div class="flex items-center gap-2">
+      <button type="button" data-tab="all" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">الكل <span class="opacity-70"></span></button>
+      <button type="button" data-tab="pending" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">مستني <span class="opacity-70"></span></button>
+      <button type="button" data-tab="done" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">تم الشحن <span class="opacity-70"></span></button>
+    </div>
+
+    <div id="ordersList" class="space-y-2.5"></div>
+
+    <div id="emptyState" class="hidden rounded-2xl border border-slate-800 bg-slateDark p-6 text-center">
+      <p class="text-sm font-black text-slate-300">مفيش طلبات في القسم ده.</p>
+    </div>
+
+    <div id="errorState" class="hidden rounded-2xl border border-rose-400/40 bg-rose-500/10 p-4 space-y-2">
+      <p class="text-sm font-black text-rose-300">مش قادرين نجيب الطلبات دلوقتي</p>
+      <p class="text-[11px] font-bold text-slate-300 leading-relaxed">السيرفر مش رادّ. جرّب تحديث الصفحة بعد شوية.</p>
+    </div>
+
+    <p class="text-[13px] font-normal text-slate-400 mt-4 text-center" dir="ltr">Designed &amp; developed by Sohail</p>
+  </main>
+
+  <script>
+    const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
+
+    /* نفس شكل السجل اللي بيتخزن في KV: id / status / ts / game / pkg / price / name / contact */
+    const PREVIEW_ORDERS = (function () {
+      const now = Date.now();
+      const min = 60000;
+      return [
+        { id: 'K7M2QP', status: 'pending', ts: now - 4 * min,  game: 'فري فاير',        pkg: '500 جوهرة',      price: '120 جنيه', name: 'مصطفى حسن',   contact: '01298765432' },
+        { id: 'T4Y8ND', status: 'pending', ts: now - 21 * min, game: 'eFootball',       pkg: '1000 UC',        price: '150 جنيه', name: 'كريم فؤاد',   contact: '01555123456' },
+        { id: 'R9759W', status: 'pending', ts: now - 47 * min, game: 'ببجي موبايل',     pkg: '325 + 325 UC',   price: '250 جنيه', name: 'يوسف إبراهيم', contact: '01098765432' },
+        { id: 'M2P9QX', status: 'pending', ts: now - 96 * min, game: 'شحن شعبية ببجي',  pkg: '5 مليون',        price: '200 جنيه', name: 'سيد علي',     contact: '01198765432' },
+        { id: 'B37UW4', status: 'done',    ts: now - 3 * 60 * min, game: 'ببجي موبايل', pkg: '60 + 60 UC',     price: '65 L.E',   name: 'محمد علي',    contact: '01033511989', done_ts: now - 2.6 * 60 * min },
+        { id: '833JBF', status: 'done',    ts: now - 5 * 60 * min, game: 'فيفا / FC',   pkg: '60 FC Points',   price: '25 L.E',   name: 'أحمد سمير',   contact: '01123456789', done_ts: now - 4.7 * 60 * min },
+        { id: 'H6J3KS', status: 'done',    ts: now - 9 * 60 * min, game: 'بيس',         pkg: '700 نقطة',       price: '180 جنيه', name: 'عمرو خالد',   contact: '01234567890', done_ts: now - 8.6 * 60 * min },
+        { id: 'N8V5LC', status: 'done',    ts: now - 26 * 60 * min, game: 'فري فاير',   pkg: '1000 جوهرة',     price: '210 جنيه', name: 'هدير محمد',   contact: '01501234567', done_ts: now - 25.4 * 60 * min }
+      ];
+    })();
+
+    (function () {
+      const body = document.body;
+      const isPreview = body.getAttribute('data-preview') === '1';
+      const listEl = document.getElementById('ordersList');
+      const emptyEl = document.getElementById('emptyState');
+      const errorEl = document.getElementById('errorState');
+      const bannerEl = document.getElementById('previewBanner');
+      const waitingEl = document.getElementById('waitingCount');
+      const totalEl = document.getElementById('totalCount');
+      const tabs = Array.prototype.slice.call(document.querySelectorAll('.sg-tab'));
+      const refreshBtn = document.getElementById('refreshBtn');
+      const key = new URLSearchParams(location.search).get('key') || '';
+
+      let orders = [];
+      let tab = 'all';
+
+      if (isPreview) bannerEl.classList.remove('hidden');
+
+      function esc(t) {
+        return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function timeAgo(ts) {
+        if (!ts) return '';
+        const diff = Date.now() - ts;
+        const m = Math.floor(diff / 60000);
+        if (m < 1) return 'دلوقتي';
+        if (m < 60) return 'من ' + m + ' دقيقة';
+        const h = Math.floor(m / 60);
+        if (h < 24) return 'من ' + h + ' ساعة';
+        const d = Math.floor(h / 24);
+        return 'من ' + d + ' يوم';
+      }
+      function clock(ts) {
+        if (!ts) return '';
+        try { return new Date(ts).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+      }
+
+      function rowHtml(o) {
+        const done = o.status === 'done';
+        const badge = done
+          ? '<span class="rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-black px-2 py-0.5">تم الشحن</span>'
+          : '<span class="rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-black px-2 py-0.5">مستني</span>';
+        const previewChip = isPreview
+          ? '<span class="rounded-lg bg-slate-700/60 text-slate-300 text-[9px] font-black px-1.5 py-0.5">معاينة</span>'
+          : '';
+        return '' +
+          '<a href="order.html?id=' + encodeURIComponent(o.id) + '" class="block rounded-2xl border border-slate-800 bg-cardDark p-3.5 hover:border-electric/50 transition">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="text-base font-black text-electric num-tabular" dir="ltr">' + esc(o.id) + '</span>' +
+                badge + previewChip +
+              '</div>' +
+              '<span class="text-[10px] font-bold text-slate-400 shrink-0">' + esc(timeAgo(o.ts)) + '</span>' +
+            '</div>' +
+            '<div class="mt-2 flex items-end justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<p class="text-sm font-black text-white truncate">' + esc(o.game || '—') + ' — ' + esc(o.pkg || '') + '</p>' +
+                '<p class="text-[11px] font-bold text-slate-400 truncate">' + esc(o.name || 'بدون اسم') + ' • <span dir="ltr" class="num-tabular">' + esc(o.contact || 'بدون رقم') + '</span></p>' +
+                '<p class="text-[10px] font-bold text-slate-500 mt-0.5">' + esc(clock(o.ts)) + '</p>' +
+              '</div>' +
+              '<div class="text-left shrink-0">' +
+                '<p class="text-sm font-black text-ucGoldLight num-tabular">' + esc(o.price || '') + '</p>' +
+                '<p class="text-[10px] font-black text-slate-500">التفاصيل ←</p>' +
+              '</div>' +
+            '</div>' +
+          '</a>';
+      }
+
+      function paintTabs() {
+        const counts = { all: orders.length, pending: 0, done: 0 };
+        orders.forEach(function (o) { if (o.status === 'done') counts.done++; else counts.pending++; });
+        tabs.forEach(function (b) {
+          const t = b.getAttribute('data-tab');
+          const active = t === tab;
+          b.className = 'sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer ' +
+            (active ? 'bg-electric text-obsidian' : 'bg-slateDark border border-slate-700 text-slate-300');
+          b.innerHTML = (t === 'all' ? 'الكل' : t === 'pending' ? 'مستني' : 'تم الشحن') +
+            ' <span class="opacity-70">(' + counts[t] + ')</span>';
+        });
+        waitingEl.textContent = counts.pending;
+        totalEl.textContent = counts.all;
+      }
+
+      function render() {
+        paintTabs();
+        const list = orders.filter(function (o) {
+          if (tab === 'all') return true;
+          return tab === 'done' ? o.status === 'done' : o.status !== 'done';
+        });
+        listEl.innerHTML = list.map(rowHtml).join('');
+        emptyEl.classList.toggle('hidden', list.length > 0);
+        errorEl.classList.add('hidden');
+      }
+
+      function load() {
+        if (isPreview) { orders = PREVIEW_ORDERS.slice(); render(); return; }
+        if (!key) { errorEl.classList.remove('hidden'); listEl.innerHTML = ''; return; }
+        fetch(SG_BOT_API + '/orders?key=' + encodeURIComponent(key), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || !j.ok) throw new Error('fail');
+            orders = (j.orders || []).slice();
+            render();
+          })
+          .catch(function () {
+            listEl.innerHTML = '';
+            emptyEl.classList.add('hidden');
+            errorEl.classList.remove('hidden');
+          });
+      }
+
+      tabs.forEach(function (b) {
+        b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); render(); });
+      });
+      refreshBtn.addEventListener('click', load);
+
+      load();
+      if (!isPreview) setInterval(function () { if (!document.hidden) load(); }, 20000);
+    })();
+  </script>
+</body>
+</html>
