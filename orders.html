@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2026-12-22.67" />
+  <meta name="sg-build" content="2026-12-22.68" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -53,6 +53,14 @@
 
   <main class="max-w-2xl mx-auto px-4 py-4 space-y-4">
 
+    <div id="privateState" class="hidden rounded-3xl border border-slate-800 bg-slateDark p-8 text-center space-y-2">
+      <p class="text-3xl">🔒</p>
+      <p class="text-base font-black text-white">الصفحة دي خاصة</p>
+      <p class="text-[11px] font-bold text-slate-400">مش متاحة للزوار.</p>
+    </div>
+
+    <div id="appContent" class="hidden space-y-4">
+
     <div id="previewBanner" class="hidden rounded-2xl border border-amber-400/40 bg-amber-500/10 p-3">
       <p class="text-[11px] font-black text-amber-200 leading-relaxed">👁️ دي معاينة — الطلبات اللي تحت وهمية للشكل بس. الطلبات الحقيقية مش بتظهر هنا.<br>ولو دوست على طلب وهمي، صفحته هتقول «مش لاقيين الطلب» لأنه مش حقيقي.</p>
     </div>
@@ -87,27 +95,13 @@
       <p class="text-[11px] font-bold text-slate-300 leading-relaxed">السيرفر مش رادّ. جرّب تحديث الصفحة بعد شوية.</p>
     </div>
 
+    </div>
+
     <p class="text-[13px] font-normal text-slate-400 mt-4 text-center" dir="ltr">Designed &amp; developed by Sohail</p>
   </main>
 
   <script>
     const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
-
-    /* نفس شكل السجل اللي بيتخزن في KV: id / status / ts / game / pkg / price / name / contact */
-    const PREVIEW_ORDERS = (function () {
-      const now = Date.now();
-      const min = 60000;
-      return [
-        { id: 'K7M2QP', status: 'pending', ts: now - 4 * min,  game: 'فري فاير',        pkg: '500 جوهرة',      price: '120 جنيه', name: 'مصطفى حسن',   contact: '01298765432' },
-        { id: 'T4Y8ND', status: 'pending', ts: now - 21 * min, game: 'eFootball',       pkg: '1000 UC',        price: '150 جنيه', name: 'كريم فؤاد',   contact: '01555123456' },
-        { id: 'R9759W', status: 'pending', ts: now - 47 * min, game: 'ببجي موبايل',     pkg: '325 + 325 UC',   price: '250 جنيه', name: 'يوسف إبراهيم', contact: '01098765432' },
-        { id: 'M2P9QX', status: 'pending', ts: now - 96 * min, game: 'شحن شعبية ببجي',  pkg: '5 مليون',        price: '200 جنيه', name: 'سيد علي',     contact: '01198765432' },
-        { id: 'B37UW4', status: 'done',    ts: now - 3 * 60 * min, game: 'ببجي موبايل', pkg: '60 + 60 UC',     price: '65 L.E',   name: 'محمد علي',    contact: '01033511989', done_ts: now - 2.6 * 60 * min },
-        { id: '833JBF', status: 'done',    ts: now - 5 * 60 * min, game: 'فيفا / FC',   pkg: '60 FC Points',   price: '25 L.E',   name: 'أحمد سمير',   contact: '01123456789', done_ts: now - 4.7 * 60 * min },
-        { id: 'H6J3KS', status: 'done',    ts: now - 9 * 60 * min, game: 'بيس',         pkg: '700 نقطة',       price: '180 جنيه', name: 'عمرو خالد',   contact: '01234567890', done_ts: now - 8.6 * 60 * min },
-        { id: 'N8V5LC', status: 'done',    ts: now - 26 * 60 * min, game: 'فري فاير',   pkg: '1000 جوهرة',     price: '210 جنيه', name: 'هدير محمد',   contact: '01501234567', done_ts: now - 25.4 * 60 * min }
-      ];
-    })();
 
     (function () {
       const body = document.body;
@@ -117,6 +111,12 @@
       /* المفتاح موجود = النسخة الحقيقية. من غيره = معاينة بطلبات وهمية بس. */
       const isPreview = !key;
       body.setAttribute('data-preview', isPreview ? '1' : '0');
+      if (!key) {
+        document.getElementById('privateState').classList.remove('hidden');
+        document.getElementById('appContent').classList.add('hidden');
+        return;
+      }
+      document.getElementById('appContent').classList.remove('hidden');
       const listEl = document.getElementById('ordersList');
       const emptyEl = document.getElementById('emptyState');
       const errorEl = document.getElementById('errorState');
@@ -129,7 +129,6 @@
       let orders = [];
       let tab = 'all';
 
-      if (isPreview) bannerEl.classList.remove('hidden');
 
       function esc(t) {
         return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -155,9 +154,7 @@
         const badge = done
           ? '<span class="rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-black px-2 py-0.5">تم الشحن</span>'
           : '<span class="rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-black px-2 py-0.5">مستني</span>';
-        const previewChip = isPreview
-          ? '<span class="rounded-lg bg-slate-700/60 text-slate-300 text-[9px] font-black px-1.5 py-0.5">معاينة</span>'
-          : '';
+        const previewChip = '';
         return '' +
           '<a href="order.html?id=' + encodeURIComponent(o.id) + '" class="block rounded-2xl border border-slate-800 bg-cardDark p-3.5 hover:border-electric/50 transition">' +
             '<div class="flex items-start justify-between gap-2">' +
@@ -208,8 +205,7 @@
       }
 
       function load() {
-        if (isPreview) { orders = PREVIEW_ORDERS.slice(); render(); return; }
-        fetch(SG_BOT_API + '/orders?key=' + encodeURIComponent(key), { cache: 'no-store' })
+          fetch(SG_BOT_API + '/orders?key=' + encodeURIComponent(key), { cache: 'no-store' })
           .then(function (r) { return r.json(); })
           .then(function (j) {
             if (!j || !j.ok) throw new Error('fail');
