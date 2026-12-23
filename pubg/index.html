@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0b0e14">
+<title>أهدافي — PUBG</title>
+<style>
+  :root{
+    --bg:#0b0e14;
+    --panel:#121722;
+    --panel2:#161d2b;
+    --line:rgba(255,255,255,.07);
+    --ink:#e9eef7;
+    --soft:#93a0b5;
+    --gold:#f5b942;
+    --gold-dim:rgba(245,185,66,.14);
+    --green:#3ddc97;
+    --red:#ff6b6b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, #1a2233 0%, rgba(11,14,20,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic","Cairo",system-ui,sans-serif;
+    min-height:100dvh;
+    padding:18px 14px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  header{max-width:520px;margin:0 auto 16px;position:relative}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--gold);opacity:.85;font-weight:700}
+  h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.01em}
+  .sub{margin:0;color:var(--soft);font-size:13px}
+  .gear{
+    position:absolute;top:0;left:0;width:36px;height:36px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);color:var(--soft);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+  }
+  .gear:active{transform:scale(.96)}
+  main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card h2{margin:0;font-size:19px}
+  .tag{display:inline-block;margin-top:4px;font-size:11px;color:var(--gold);background:var(--gold-dim);border-radius:999px;padding:3px 9px;letter-spacing:.04em}
+  .days{font-size:12px;color:var(--soft);white-space:nowrap;padding-top:3px}
+  .days b{color:var(--ink);font-size:14px}
+
+  .big{display:flex;align-items:baseline;gap:6px;direction:ltr;justify-content:flex-end}
+  .big b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .big span{font-size:14px;color:var(--soft)}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:10px 0 4px}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f5b942,#ffd479);transition:width .5s ease}
+  .bar.done i{background:linear-gradient(90deg,#2fbf85,#3ddc97)}
+  .pct{font-size:11px;color:var(--soft);text-align:left;direction:ltr}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+  .stats div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+  .stats span{display:block;font-size:10.5px;color:var(--soft);margin-bottom:3px}
+  .stats b{font-size:16px;font-variant-numeric:tabular-nums}
+
+  .logrow{display:flex;gap:8px;margin-top:12px}
+  .logrow input{
+    flex:1;min-width:0;background:#0d121c;border:1px solid var(--line);color:var(--ink);
+    border-radius:14px;padding:12px 12px;font-size:16px;font-family:inherit;text-align:center;
+    direction:ltr;
+  }
+  .logrow input::placeholder{color:#5d6a7e;font-size:13px}
+  .logrow input:focus{outline:none;border-color:rgba(245,185,66,.45)}
+  .logrow button{
+    background:var(--gold);color:#1a1206;border:0;border-radius:14px;padding:0 16px;
+    font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;
+  }
+  .logrow button:active{transform:scale(.97)}
+
+  .hist{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .hist h3{margin:0 0 8px;font-size:11.5px;color:var(--soft);font-weight:600;letter-spacing:.02em}
+  .hrow{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:5px 0;color:#c6d0df}
+  .hrow .d{color:var(--soft);font-size:11.5px}
+  .hrow .g{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr}
+  .g.up{color:var(--green)}
+  .g.flat{color:var(--soft)}
+  .empty{font-size:12px;color:#5d6a7e;text-align:center;padding:8px 0}
+
+  .note{font-size:11px;color:var(--soft);margin-top:10px;opacity:.9}
+  .done-badge{display:inline-block;font-size:11px;color:var(--green);background:rgba(61,220,151,.12);border-radius:999px;padding:3px 9px;margin-top:6px}
+
+  /* settings sheet */
+  .sheet{position:fixed;inset:0;background:rgba(5,7,11,.72);display:none;align-items:flex-end;z-index:20;backdrop-filter:blur(3px)}
+  .sheet.open{display:flex}
+  .sheet-in{
+    width:100%;max-width:520px;margin:0 auto;background:var(--panel2);
+    border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);max-height:92dvh;overflow:auto;
+  }
+  .sheet h2{margin:0 0 4px;font-size:17px}
+  .sheet p.hint{margin:0 0 14px;font-size:12px;color:var(--soft)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:var(--soft);margin-bottom:6px}
+  .field input{
+    width:100%;background:#0d121c;border:1px solid var(--line);color:var(--ink);
+    border-radius:12px;padding:11px 12px;font-size:15px;font-family:inherit;
+  }
+  .field input:focus{outline:none;border-color:rgba(245,185,66,.45)}
+  .field.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sheet .btns{display:flex;gap:8px;margin-top:6px}
+  .sheet .btns button{flex:1;border:0;border-radius:14px;padding:13px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer}
+  .save{background:var(--gold);color:#1a1206}
+  .close{background:rgba(255,255,255,.07);color:var(--ink)}
+  .danger{background:transparent;color:var(--red);border:1px solid rgba(255,107,107,.3);width:100%;border-radius:14px;padding:12px;font-size:13px;font-family:inherit;margin-top:10px;cursor:pointer}
+  .toast{
+    position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);
+    background:#1d2636;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:10px 18px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:30;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{max-width:520px;margin:22px auto 0;text-align:center;font-size:11px;color:#4d596b;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<header>
+  <button class="gear" id="gear" aria-label="الإعدادات">⚙</button>
+  <div class="kicker">PUBG MOBILE</div>
+  <h1>أهدافي</h1>
+  <p class="sub">سجّل نقاطك كل يوم، وشوف فاضل إيه وبتوصل إزاي.</p>
+</header>
+
+<main id="cards"></main>
+
+<footer>Made by Sohail</footer>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-in">
+    <h2>الإعدادات</h2>
+    <p class="hint">تقدر تغيّر الهدف أو آخر ميعاد في أي وقت.</p>
+    <div id="settings"></div>
+    <div class="btns">
+      <button class="save" id="saveSettings">حفظ</button>
+      <button class="close" id="closeSettings">إلغاء</button>
+    </div>
+    <button class="danger" id="resetAll">مسح كل البيانات</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY = 'sg_pubg_goals_v1';
+  var DEFAULT = {
+    goals: {
+      classic: { name:'كلاسيك', tag:'Ace Dominator', target:6200, deadline:'2026-12-31',
+                 season:'نهاية الموسم 16/1 الساعة 2 الفجر', logs:[] },
+      tmt:     { name:'التمت', tag:'الهدف 3000', target:3000, deadline:'2027-01-14',
+                 season:'نهاية الموسم 14/1', logs:[] }
+    }
+  };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return clone(DEFAULT);
+      var d = JSON.parse(raw);
+      if(!d || !d.goals) return clone(DEFAULT);
+      ['classic','tmt'].forEach(function(k){
+        if(!d.goals[k]) d.goals[k] = clone(DEFAULT.goals[k]);
+        if(!Array.isArray(d.goals[k].logs)) d.goals[k].logs = [];
+      });
+      return d;
+    }catch(e){ return clone(DEFAULT); }
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  var state = load();
+
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function isoDate(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function today(){ return isoDate(new Date()); }
+  function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+
+  function daysLeft(deadline){
+    if(!deadline) return 0;
+    var end = new Date(deadline + 'T23:59:59');
+    var ms = end.getTime() - Date.now();
+    if(isNaN(ms)) return 0;
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+  function current(g){
+    if(!g.logs.length) return 0;
+    var last = g.logs[g.logs.length-1];
+    return Number(last.p)||0;
+  }
+  // كل يوم: أعلى نقطة اتسجلت فيه، والفرق عن اليوم اللي قبله
+  function dailyHistory(g){
+    var byDay = {};
+    g.logs.forEach(function(e){
+      var d = e.d, p = Number(e.p)||0;
+      if(!(d in byDay) || p > byDay[d]) byDay[d] = p;
+    });
+    var days = Object.keys(byDay).sort();
+    var out = [];
+    for(var i=0;i<days.length;i++){
+      var d = days[i];
+      var prev = i>0 ? byDay[days[i-1]] : null;
+      out.push({ d:d, p:byDay[d], gain: prev===null ? null : byDay[d]-prev });
+    }
+    return out.reverse();
+  }
+  function prettyDate(iso){
+    var parts = iso.split('-');
+    var d = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    var names = ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return names[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()];
+  }
+
+  function cardHTML(key, g){
+    var cur = current(g);
+    var target = Number(g.target)||0;
+    var left = Math.max(0, target - cur);
+    var days = daysLeft(g.deadline);
+    var perDay = (left>0 && days>0) ? Math.ceil(left/days) : 0;
+    var pct = target>0 ? Math.min(100, Math.round(cur/target*100)) : 0;
+    var done = cur >= target && target>0;
+
+    var stats = done
+      ? '<div class="stats"><div><span>وصلت الهدف</span><b>🎉</b></div><div><span>باقي أيام</span><b>'+days+'</b></div><div><span>زيادة</span><b>'+fmt(cur-target)+'</b></div></div>'
+      : '<div class="stats">'+
+          '<div><span>باقي نقاط</span><b>'+fmt(left)+'</b></div>'+
+          '<div><span>باقي أيام</span><b>'+days+'</b></div>'+
+          '<div><span>محتاج في اليوم</span><b>'+(perDay?fmt(perDay):'—')+'</b></div>'+
+        '</div>';
+
+    var hist = dailyHistory(g).slice(0,6).map(function(row){
+      var gainTxt = row.gain===null ? 'أول تسجيل' : (row.gain>0 ? '+'+fmt(row.gain) : (row.gain===0 ? '0' : fmt(row.gain)));
+      var cls = row.gain>0 ? 'up' : 'flat';
+      return '<div class="hrow"><span class="d">'+prettyDate(row.d)+'</span><span class="g '+cls+'">'+gainTxt+'</span></div>';
+    }).join('');
+
+    var histBlock = '<div class="hist"><h3>آخر الأيام</h3>'+
+      (hist || '<div class="empty">لسه مفيش تسجيل. اكتب نقاطك تحت وابدأ.</div>')+'</div>';
+
+    return '<article class="card" data-key="'+key+'">'+
+      '<div class="card-top">'+
+        '<div><h2>'+g.name+'</h2><span class="tag">'+g.tag+'</span>'+(done?'<span class="done-badge">خلصت 🎉</span>':'')+'</div>'+
+        '<span class="days">فاضل <b>'+days+'</b> يوم</span>'+
+      '</div>'+
+      '<div class="big"><b>'+fmt(cur)+'</b><span>/ '+fmt(target)+'</span></div>'+
+      '<div class="bar'+(done?' done':'')+'"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="pct">'+pct+'%</div>'+
+      stats+
+      '<div class="logrow">'+
+        '<input type="number" inputmode="numeric" min="0" step="1" data-input placeholder="نقاطك الحالية">'+
+        '<button data-save>سجّل</button>'+
+      '</div>'+
+      histBlock+
+      '<div class="note">'+g.season+' · آخر ميعاد: '+g.deadline.split('-').reverse().join('/')+'</div>'+
+    '</article>';
+  }
+
+  function render(){
+    var el = document.getElementById('cards');
+    el.innerHTML = cardHTML('classic', state.goals.classic) + cardHTML('tmt', state.goals.tmt);
+    el.querySelectorAll('.card').forEach(function(card){
+      var key = card.getAttribute('data-key');
+      var input = card.querySelector('[data-input]');
+      var btn = card.querySelector('[data-save]');
+      btn.addEventListener('click', function(){
+        var v = String(input.value||'').replace(/[^0-9]/g,'');
+        if(v===''){ toast('اكتب نقاطك الأول'); input.focus(); return; }
+        var g = state.goals[key];
+        var t = today();
+        // لو سجل نفس اليوم: نحدّث الرقم بدل ما نكرر
+        var last = g.logs[g.logs.length-1];
+        if(last && last.d === t) last.p = Number(v);
+        else g.logs.push({ d:t, p:Number(v) });
+        save(); render();
+        toast('اتسجل ✓');
+      });
+      input.addEventListener('keydown', function(e){ if(e.key==='Enter'){ btn.click(); } });
+    });
+  }
+
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+
+  // ---- settings ----
+  function renderSettings(){
+    var box = document.getElementById('settings');
+    var html = '';
+    ['classic','tmt'].forEach(function(k){
+      var g = state.goals[k];
+      html += '<div class="field"><label>اسم الهدف ('+g.name+') — الهدف</label>'+
+              '<input type="number" inputmode="numeric" data-k="'+k+'" data-f="target" value="'+g.target+'"></div>'+
+              '<div class="field"><label>آخر ميعاد — '+g.name+'</label>'+
+              '<input type="date" data-k="'+k+'" data-f="deadline" value="'+g.deadline+'"></div>';
+    });
+    box.innerHTML = html;
+  }
+  var sheet = document.getElementById('sheet');
+  document.getElementById('gear').addEventListener('click', function(){
+    renderSettings(); sheet.classList.add('open');
+  });
+  document.getElementById('closeSettings').addEventListener('click', function(){ sheet.classList.remove('open'); });
+  sheet.addEventListener('click', function(e){ if(e.target===sheet) sheet.classList.remove('open'); });
+  document.getElementById('saveSettings').addEventListener('click', function(){
+    document.querySelectorAll('#settings input').forEach(function(inp){
+      var k = inp.getAttribute('data-k'), f = inp.getAttribute('data-f');
+      var val = inp.value;
+      if(f==='target'){ val = Number(String(val).replace(/[^0-9]/g,'')); if(val>0) state.goals[k].target = val; }
+      if(f==='deadline' && val){ state.goals[k].deadline = val; }
+    });
+    save(); sheet.classList.remove('open'); render(); toast('اتحفظ ✓');
+  });
+  document.getElementById('resetAll').addEventListener('click', function(){
+    if(!confirm('هتمسح كل التسجيلات والأهداف؟')) return;
+    state = clone(DEFAULT); save(); sheet.classList.remove('open'); render(); toast('اتمسح');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
