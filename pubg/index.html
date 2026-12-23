@@ -158,10 +158,8 @@
   var KEY = 'sg_pubg_goals_v1';
   var DEFAULT = {
     goals: {
-      classic: { name:'كلاسيك', tag:'Ace Dominator', target:6200, deadline:'2026-12-31',
-                 season:'نهاية الموسم 16/1 الساعة 2 الفجر', logs:[] },
-      tmt:     { name:'التمت', tag:'الهدف 3000', target:3000, deadline:'2027-01-14',
-                 season:'نهاية الموسم 14/1', logs:[] }
+      classic: { name:'كلاسيك', tag:'Ace Dominator', target:6200, deadline:'2027-01-16', time:'02:00', logs:[] },
+      tmt:     { name:'التمت', tag:'Ultimate Royal', target:3000, deadline:'2027-01-14', time:'23:59', logs:[] }
     }
   };
 
@@ -188,12 +186,22 @@
   function today(){ return isoDate(new Date()); }
   function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 
-  function daysLeft(deadline){
-    if(!deadline) return 0;
-    var end = new Date(deadline + 'T23:59:59');
+  function daysLeft(g){
+    if(!g || !g.deadline) return 0;
+    var t = g.time && /^\d{2}:\d{2}$/.test(g.time) ? g.time : '23:59';
+    var end = new Date(g.deadline + 'T' + t + ':00');
     var ms = end.getTime() - Date.now();
     if(isNaN(ms)) return 0;
     return Math.max(0, Math.ceil(ms / 86400000));
+  }
+  function deadlineText(g){
+    var d = (g.deadline||'').split('-');
+    var out = d.length===3 ? (d[2]+'/'+d[1]) : g.deadline;
+    if(g.time && g.time !== '23:59'){
+      var hh = +g.time.slice(0,2);
+      out += ' الساعة ' + (hh===2 ? '2 الفجر' : (hh>12 ? (hh-12)+' بالليل' : hh+' الصبح'));
+    }
+    return out;
   }
   function current(g){
     if(!g.logs.length) return 0;
@@ -228,7 +236,7 @@
     var cur = current(g);
     var target = Number(g.target)||0;
     var left = Math.max(0, target - cur);
-    var days = daysLeft(g.deadline);
+    var days = daysLeft(g);
     var perDay = (left>0 && days>0) ? Math.ceil(left/days) : 0;
     var pct = target>0 ? Math.min(100, Math.round(cur/target*100)) : 0;
     var done = cur >= target && target>0;
@@ -264,7 +272,7 @@
         '<button data-save>سجّل</button>'+
       '</div>'+
       histBlock+
-      '<div class="note">'+g.season+' · آخر ميعاد: '+g.deadline.split('-').reverse().join('/')+'</div>'+
+      '<div class="note">بينتهي '+deadlineText(g)+'</div>'+
     '</article>';
   }
 
@@ -305,10 +313,12 @@
     var html = '';
     ['classic','tmt'].forEach(function(k){
       var g = state.goals[k];
-      html += '<div class="field"><label>اسم الهدف ('+g.name+') — الهدف</label>'+
+      html += '<div class="field"><label>الهدف بتاع '+g.name+' (نقطة)</label>'+
               '<input type="number" inputmode="numeric" data-k="'+k+'" data-f="target" value="'+g.target+'"></div>'+
-              '<div class="field"><label>آخر ميعاد — '+g.name+'</label>'+
-              '<input type="date" data-k="'+k+'" data-f="deadline" value="'+g.deadline+'"></div>';
+              '<div class="field row"><div><label>آخر ميعاد — '+g.name+'</label>'+
+              '<input type="date" data-k="'+k+'" data-f="deadline" value="'+g.deadline+'"></div>'+
+              '<div><label>الساعة</label>'+
+              '<input type="time" data-k="'+k+'" data-f="time" value="'+(g.time||'23:59')+'"></div></div>';
     });
     box.innerHTML = html;
   }
@@ -324,6 +334,7 @@
       var val = inp.value;
       if(f==='target'){ val = Number(String(val).replace(/[^0-9]/g,'')); if(val>0) state.goals[k].target = val; }
       if(f==='deadline' && val){ state.goals[k].deadline = val; }
+      if(f==='time' && val){ state.goals[k].time = val; }
     });
     save(); sheet.classList.remove('open'); render(); toast('اتحفظ ✓');
   });
