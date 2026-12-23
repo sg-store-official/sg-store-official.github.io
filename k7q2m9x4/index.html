@@ -115,37 +115,37 @@
     <div class="cue" aria-hidden="true"><span></span></div>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s2" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>مش هطلب منك حاجة. بس حبيت تعرفي إن فيه حد لسه بيفتكرك بخير.</p>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s3" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>بقول لنفسي خلاص، وبعدين أرجع أعرف إن الحكاية مكانتش خلصت عندي أصلًا.</p>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s4" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>إنتي من الناس اللي بتفضل في القلب من غير ما تاخد إذن.</p>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s5" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>فيه ناس بتمر وبتعدي، وناس بتسيب أثرها وتفضل ماشية على مهلها جوانا. إنتي من التانية.</p>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s6" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>مش جاي أحاسبك على حاجة، ولا أفتح كلام قديم. اللي فات فات، ومش عايز أعيده.</p>
   </section>
 
-  <section class="line reveal" data-next>
+  <section id="s7" class="line reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>كل اللي عايز أقوله إن اسمك لسه بييجي في بالي في أحلى أوقات يومي، وإن وجودك لوحده كان بيخلي أبسط حاجة أحلى.</p>
   </section>
 
-  <section class="line last reveal" data-next>
+  <section id="s8" class="line last reveal" data-next>
     <span class="dot" aria-hidden="true"></span>
     <p>ولو حبيتي نتكلم يوم، أنا موجود. ولو لأ، ربنا يسعدك ويفرح قلبك، وأنا مش هزعجك بحاجة.</p>
   </section>
@@ -186,26 +186,17 @@
     reveal();
   }
 
-  // music: starts on the first tap, fades in low
+  // music: starts on the first tap, at the level baked into the file
   var audio = document.getElementById('bgm');
   var mute = document.getElementById('mute');
-  var target = 0.45, started = false;
+  var started = false;
 
-  function fadeIn(){
-    var v = 0;
-    audio.volume = 0;
-    var t = window.setInterval(function(){
-      v = Math.min(target, v + target / 30);
-      try { audio.volume = v; } catch(e){}
-      if (v >= target) window.clearInterval(t);
-    }, 90);
-  }
   function start(){
     if (started) return;
     started = true;
+    mute.classList.add('on');
     var p = audio.play();
-    if (p && p.then) p.then(function(){ fadeIn(); mute.classList.add('on'); }).catch(function(){ started = false; });
-    else { fadeIn(); mute.classList.add('on'); }
+    if (p && p.then) p.catch(function(){ started = false; mute.classList.remove('on'); });
   }
   function toggleMute(){
     var on = audio.muted;
