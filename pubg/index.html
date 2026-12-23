@@ -141,6 +141,17 @@
   .slot{font-size:12.5px;font-weight:800;color:#1a1206;background:linear-gradient(90deg,#f5b942,#ffd479);border-radius:999px;padding:5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .les{font-size:10.5px;color:#68758a;margin-top:7px;line-height:1.7}
   .les b{color:#8b98ad;font-weight:700}
+  .srow{display:block}
+  .sday{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#dfe7f3;margin:0 0 8px;flex:0 0 auto;padding-top:0}
+  .sbody{flex:none;min-width:0}
+  .sgrp{margin-bottom:8px}
+  .sgrp:last-of-type{margin-bottom:3px}
+  .glabel{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#8b98ad;margin-bottom:4px}
+  .glabel::before{content:'';width:7px;height:7px;border-radius:2px;background:linear-gradient(90deg,#f5b942,#ffd479)}
+  .glabel.c::before{background:linear-gradient(90deg,#2f6fb5,#6fc0ff)}
+  .slot{font-size:12px;padding:4px 9px}
+  .slot.c{background:linear-gradient(90deg,#2f6fb5,#4f9de0);color:#eaf4ff}
+  .none{font-size:11px;color:#68758a}
 
   footer{max-width:520px;margin:22px auto 0;text-align:center;font-size:11px;color:#4d596b;letter-spacing:.03em}
 </style>
@@ -255,7 +266,9 @@
   }
 
   /*SCHED-START*/
-  // مواعيد التمت: 0=الأحد .. 6=السبت، بالدقايق من نص الليل (ممكن تعدي 1440 لو بعد نص الليل)
+  // فاصل قبل وبعد كل درس (بالدقايق)
+  var BUF = 30;
+  // 0=الأحد .. 6=السبت، بالدقايق من نص الليل (ممكن تعدي 1440 لو بعد نص الليل)
   var SCHED = {
     names: ['الأحد','الاتنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
     order: [6,0,1,2,3,4,5],
@@ -274,26 +287,41 @@
   function t12(m){ m=((m%1440)+1440)%1440; var h=Math.floor(m/60), mm=m%60; return (h%12||12)+':'+p2(mm)+' '+(h<12?'ص':'م'); }
   function tsh(m){ m=((m%1440)+1440)%1440; var h=Math.floor(m/60), mm=m%60; return (h%12||12)+(mm?':'+p2(mm):'')+' '+(h<12?'ص':'م'); }
   function trange(a,b){ var x=tsh(a), y=tsh(b); if(x.slice(-1)===y.slice(-1)) x=x.slice(0,-2); return x+'–'+y; }
-  // أوقات التمت الفاضية في يوم: فتحة المود ناقص الدروس
-  function freeOf(d){
-    var out=[], cur=SCHED.open[d].slice();
-    SCHED.lessons[d].slice().sort(function(a,b){ return a[0]-b[0]; }).forEach(function(l){
-      if(l[0]>=cur[1] || l[1]<=cur[0]) return;
-      if(l[0]>cur[0]) out.push([cur[0], Math.min(l[0],cur[1])]);
-      cur[0]=Math.max(cur[0], l[1]);
+  function merge(list){
+    var s=list.slice().sort(function(a,b){ return a[0]-b[0]; }), out=[];
+    s.forEach(function(w){
+      if(out.length && w[0]<=out[out.length-1][1]){ out[out.length-1][1]=Math.max(out[out.length-1][1], w[1]); }
+      else out.push([w[0],w[1]]);
+    });
+    return out;
+  }
+  // الدروس + الفاصل قبلها وبعدها
+  function blocked(d){
+    return merge(SCHED.lessons[d].map(function(l){ return [l[0]-BUF, l[1]+BUF]; }));
+  }
+  function freeIn(win, blk){
+    var out=[], cur=win.slice();
+    blk.forEach(function(b){
+      if(b[0]>=cur[1] || b[1]<=cur[0]) return;
+      if(b[0]>cur[0]) out.push([cur[0], Math.min(b[0],cur[1])]);
+      cur[0]=Math.max(cur[0], b[1]);
     });
     if(cur[1]>cur[0]) out.push(cur);
-    return out.filter(function(w){ return w[1]>w[0]; });
+    return out.filter(function(w){ return w[1]-w[0]>=30; });
   }
+  // وقت التمت الفاضي: ساعات المود ناقص الدروس والفاصل
+  function tdmOf(d){ return freeIn(SCHED.open[d], blocked(d)); }
+  // وقت الكلاسيك الفاضي: اليوم كله ناقص الدروس والفاصل
+  function classicOf(d){ return freeIn([0,1440], blocked(d)); }
   function shift(arr, off){ return arr.map(function(w){ return [w[0]+off, w[1]+off]; }); }
   function findNow(td, tm){
     var prev=(td+6)%7;
-    var fr=shift(freeOf(prev),-1440).concat(freeOf(td));
+    var fr=shift(tdmOf(prev),-1440).concat(tdmOf(td));
     for(var i=0;i<fr.length;i++){ if(tm>=fr[i][0] && tm<fr[i][1]) return {st:'free', end:fr[i][1]}; }
     var op=[[SCHED.open[prev][0]-1440, SCHED.open[prev][1]-1440], SCHED.open[td]], inOpen=false;
     for(var j=0;j<op.length;j++){ if(tm>=op[j][0] && tm<op[j][1]) inOpen=true; }
     if(inOpen){
-      var ls=shift(SCHED.lessons[prev],-1440).concat(SCHED.lessons[td]);
+      var ls=shift(blocked(prev),-1440).concat(blocked(td));
       for(var k=0;k<ls.length;k++){ if(tm>=ls[k][0] && tm<ls[k][1]) return {st:'busy', end:ls[k][1]}; }
       return {st:'free', end:null};
     }
@@ -306,36 +334,43 @@
   function nowLine(td, tm){
     var n=findNow(td,tm);
     if(n.st==='free') return '<div class="nowline free">فاضي دلوقتي'+(n.end?' — لحد '+t12(n.end):'')+'</div>';
-    if(n.st==='busy') return '<div class="nowline busy">التمت فاتح، بس عندك درس لحد '+t12(n.end)+'</div>';
+    if(n.st==='busy') return '<div class="nowline busy">التمت فاتح، بس مشغول لحد '+t12(n.end)+' (درس + فاصل)</div>';
     if(n.st!=='closed' || n.at===undefined) return '';
     var when = n.off===0 ? 'النهاردة' : (n.off===1 ? 'بكرة' : 'يوم '+SCHED.names[n.dd]);
     return '<div class="nowline closed">التمت قافل دلوقتي — يفتح '+when+' '+t12(n.at)+'</div>';
   }
-  function openText(d){
-    var o=SCHED.open[d];
-    return t12(o[0])+' – '+t12(o[1]);
+  function openText(d){ var o=SCHED.open[d]; return t12(o[0])+' – '+t12(o[1]); }
+  function chips(list, cls){
+    if(!list.length) return '<span class="none">مفيش وقت فاضي</span>';
+    return list.map(function(w){
+      var txt = (w[0]===0 && w[1]===1440) ? 'طول اليوم' : (t12(w[0])+' – '+t12(w[1]));
+      return '<span class="slot'+(cls?' '+cls:'')+'">'+txt+'</span>';
+    }).join('');
   }
   function renderSched(){
     var box=document.getElementById('sched'); if(!box) return;
     var now=new Date(), td=now.getDay(), tm=now.getHours()*60+now.getMinutes();
-    var html='<h2>امتى تلعب التمت</h2>'+
-      '<p class="open-line">كل يوم فيه تلات حاجات: الدروس، امتى التمت فاتح، والوقت الفاضي اللي تلعب فيه.<br>المستطيلات الذهبية هي وقتك الفاضي.</p>'+
+    var html='<h2>امتى تلعب</h2>'+
+      '<p class="open-line">التمت ساعاته محددة، والكلاسيك فاتح طول اليوم.<br>المستطيلات الذهبية = وقتك الفاضي للتمت، والزرقا = وقتك الفاضي لكلاسيك.<br>وفيه نص ساعة فاصل قبل وبعد كل درس.</p>'+
       nowLine(td,tm);
     SCHED.order.forEach(function(d){
-      var slots=freeOf(d).map(function(w){ return '<span class="slot">'+t12(w[0])+' – '+t12(w[1])+'</span>'; }).join('');
+      var tdm=chips(tdmOf(d),'');
+      var cls=chips(classicOf(d),'c');
       var ls=SCHED.lessons[d];
       var les = ls.length
         ? '<b>دروس:</b> '+ls.map(function(l){ return trange(l[0],l[1]); }).join(' · ')
         : '<b>مفيش دروس</b>';
       html+='<div class="srow'+(d===td?' today':'')+'">'+
         '<div class="sday">'+SCHED.names[d]+(d===td?'<span class="now">النهاردة</span>':'')+'</div>'+
-        '<div class="sbody"><div class="slots">'+slots+'</div>'+
+        '<div class="sbody">'+
+          '<div class="sgrp"><div class="glabel">التمت</div><div class="slots">'+tdm+'</div></div>'+
+          '<div class="sgrp"><div class="glabel c">كلاسيك</div><div class="slots">'+cls+'</div></div>'+
           '<div class="les"><b>التمت فاتح:</b> '+openText(d)+'</div>'+
           '<div class="les">'+les+'</div>'+
         '</div>'+
       '</div>';
     });
-    html+='<div class="note">الأوقات دي محسوبة على مواعيد دروسك الحالية.</div>';
+    html+='<div class="note">الأوقات محسوبة على مواعيد دروسك الحالية، ونص ساعة قبل وبعد كل درس محجوزة.</div>';
     box.innerHTML=html;
   }
   /*SCHED-END*/
