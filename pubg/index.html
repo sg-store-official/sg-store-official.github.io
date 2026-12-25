@@ -312,7 +312,7 @@
   // وقت التمت الفاضي: ساعات المود ناقص الدروس والفاصل
   function tdmOf(d){ return freeIn(SCHED.open[d], blocked(d)); }
   // وقت الكلاسيك الفاضي: اليوم كله ناقص الدروس والفاصل
-  function classicOf(d){ return freeIn([0,1440], blocked(d)); }
+  function classicOf(d){ return freeIn([720,1440], blocked(d)).concat(freeIn([0,180], blocked(d))); }
   function shift(arr, off){ return arr.map(function(w){ return [w[0]+off, w[1]+off]; }); }
   function findNow(td, tm){
     var prev=(td+6)%7;
@@ -351,7 +351,7 @@
     var box=document.getElementById('sched'); if(!box) return;
     var now=new Date(), td=now.getDay(), tm=now.getHours()*60+now.getMinutes();
     var html='<h2>امتى تلعب</h2>'+
-      '<p class="open-line">التمت ساعاته محددة، والكلاسيك فاتح طول اليوم.<br>المستطيلات الذهبية = وقتك الفاضي للتمت، والزرقا = وقتك الفاضي لكلاسيك.<br>وفيه نص ساعة فاصل قبل وبعد كل درس.</p>'+
+      '<p class="open-line">التمت ساعاته محددة، والكلاسيك من 12 الضهر لـ 3 بالليل ناقص الدروس.<br>المستطيلات الذهبية = وقتك الفاضي للتمت، والزرقا = وقتك الفاضي لكلاسيك.<br>وفيه نص ساعة فاصل قبل وبعد كل درس.</p>'+
       nowLine(td,tm);
     SCHED.order.forEach(function(d){
       var tdm=chips(tdmOf(d),'');
