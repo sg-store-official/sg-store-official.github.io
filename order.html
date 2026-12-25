@@ -195,6 +195,11 @@
       }
 
       const againBtn = document.getElementById('againBtn');
+      const AGAIN_GAMES = ['ببجي', 'فري فاير', 'فيفا', 'بيس'];
+      function canOrderAgain(data) {
+        const g = String(data.game || '');
+        return AGAIN_GAMES.some(function (k) { return g.indexOf(k) >= 0; });
+      }
       function againHref(data) {
         const q = [
           'again=1',
@@ -206,7 +211,7 @@
       }
 
       function paint(data) {
-        if (againBtn && data.status === 'done' && (data.game || data.pkg)) {
+        if (againBtn && data.status === 'done' && canOrderAgain(data) && (data.game || data.pkg)) {
           againBtn.href = againHref(data);
           againBtn.hidden = false;
         }
