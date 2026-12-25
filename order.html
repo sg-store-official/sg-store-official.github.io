@@ -88,6 +88,11 @@
         <p id="proofStatus" class="hidden text-xs font-black"></p>
       </div>
 
+      <a id="againBtn" hidden href="index.html"
+         class="flex items-center justify-center gap-2 w-full rounded-xl bg-electric hover:bg-babyBlue text-obsidian px-4 py-3 text-sm font-black transition">
+        🔁 اطلب تاني نفس الباقة
+      </a>
+
       <a href="https://t.me/SGSTORESupport_bot" target="_blank" rel="noopener noreferrer"
          class="flex items-center justify-center gap-2 w-full rounded-xl border border-electric/40 bg-electric/10 px-4 py-3 text-xs font-black text-electric hover:bg-electric/15 transition">
         💬 لو في أي مشكلة في طلبك، كلمني من هنا
@@ -189,7 +194,22 @@
         if (proofBlock) proofBlock.hidden = true;
       }
 
+      const againBtn = document.getElementById('againBtn');
+      function againHref(data) {
+        const q = [
+          'again=1',
+          'g=' + encodeURIComponent(data.game || ''),
+          'p=' + encodeURIComponent(data.pkg || ''),
+          'pr=' + encodeURIComponent(data.price || ''),
+        ];
+        return 'index.html?' + q.join('&');
+      }
+
       function paint(data) {
+        if (againBtn && data.status === 'done' && (data.game || data.pkg)) {
+          againBtn.href = againHref(data);
+          againBtn.hidden = false;
+        }
         if (data.game || data.pkg || data.price) {
           const iso = function (t) { return '\u2066' + t + '\u2069'; };
           const bits = [data.game, data.pkg, data.price].filter(Boolean).map(iso);
