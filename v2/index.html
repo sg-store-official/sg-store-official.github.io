@@ -4236,16 +4236,32 @@
 
   // ببجي برايم وبرايم بلس — أسعاره (اشتراك بيتفعل على الـ ID)
   var PUBG_PRIME = [
-    { id: 'prime-1m',  label: 'شهر واحد',  price: 55,  plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '' },
-    { id: 'prime-3m',  label: '3 شهور',    price: 165, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'الأكثر طلباً' },
-    { id: 'prime-6m',  label: '6 شهور',    price: 335, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '' },
-    { id: 'prime-12m', label: '12 شهر',    price: 670, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'أوفر سعر', vip: true }
+    { id: 'prime-1m',  label: 'شهر واحد',  price: 55,  plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '',
+      bonus: '60 UC + عناصر بـ150 UC',
+      desc: 'أول ما الاشتراك يتفعّل بتاخد 60 UC على طول، ومعاها عناصر قيمتها 150 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'prime-3m',  label: '3 شهور',    price: 165, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'الأكثر طلباً',
+      bonus: '180 UC + عناصر بـ450 UC',
+      desc: '180 UC على طول عند التفعيل، ومعاها عناصر قيمتها 450 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'prime-6m',  label: '6 شهور',    price: 335, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '',
+      bonus: '360 UC + عناصر بـ900 UC',
+      desc: '360 UC على طول عند التفعيل، ومعاها عناصر قيمتها 900 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'prime-12m', label: '12 شهر',    price: 670, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'أوفر سعر', vip: true,
+      bonus: '720 UC + عناصر بـ1800 UC',
+      desc: '720 UC على طول عند التفعيل، ومعاها عناصر قيمتها 1800 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' }
   ];
   var PUBG_PRIME_PLUS = [
-    { id: 'primeplus-1m',  label: 'شهر واحد', price: 560,  plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '' },
-    { id: 'primeplus-3m',  label: '3 شهور',   price: 1680, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'الأكثر طلباً' },
-    { id: 'primeplus-6m',  label: '6 شهور',   price: 3360, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '' },
-    { id: 'primeplus-12m', label: '12 شهر',   price: 6720, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'أوفر سعر', vip: true }
+    { id: 'primeplus-1m',  label: 'شهر واحد', price: 560,  plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '',
+      bonus: '660 UC + 300 RP + عناصر بـ1440 UC',
+      desc: 'أول ما الاشتراك يتفعّل بتاخد 660 UC و300 RP على طول، ومعاهم عناصر قيمتها 1440 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'primeplus-3m',  label: '3 شهور',   price: 1680, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'الأكثر طلباً',
+      bonus: '1980 UC + 900 RP + عناصر بـ4320 UC',
+      desc: '1980 UC و900 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 4320 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'primeplus-6m',  label: '6 شهور',   price: 3360, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '',
+      bonus: '3960 UC + 1800 RP + عناصر بـ8640 UC',
+      desc: '3960 UC و1800 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 8640 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
+    { id: 'primeplus-12m', label: '12 شهر',   price: 6720, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'أوفر سعر', vip: true,
+      bonus: '7920 UC + 3600 RP + عناصر بـ17280 UC',
+      desc: '7920 UC و3600 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 17280 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' }
   ];
 
   function openPrimeOrderModal(pkgId) {
@@ -4287,10 +4303,12 @@
       : sgEsc(o.amount) + (o.bonus ? ' <em>+ ' + sgEsc(o.bonus) + '</em>' : '') + (o.unit ? ' <small>' + sgEsc(o.unit) + '</small>' : '');
     var total = o.totalHtml || '';
     var sub = o.sub ? '<span class="sg-pkg-sub">' + sgEsc(o.sub) + '</span>' : '';
+    var desc = o.desc ? '<details class="sg-pkg-desc"><summary>الوصف</summary><p>' + sgEsc(o.desc) + '</p></details>' : '';
     return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
       + tag
       + '<div class="sg-pkg-amt" dir="ltr">' + amount + sub + '</div>'
       + total
+      + desc
       + '<div class="sg-pkg-foot">'
       + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small></div>'
       + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
@@ -4345,7 +4363,7 @@
           return sgPkgCard({
             id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
             amountHtml: '<span style="font-size:14px;font-weight:900">' + sgEsc(p.label) + '</span>',
-            sub: subLabel, price: p.price, open: 'openPrimeOrderModal'
+            sub: p.bonus || subLabel, desc: p.desc, price: p.price, open: 'openPrimeOrderModal'
           });
         }).join('');
       };
