@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-26.13" />
+  <meta name="sg-build" content="2026-12-26.10" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1620,23 +1620,52 @@
     .sg-gs-note{font-size:10.5px;font-weight:700;color:var(--sg-mut);padding:0 2px;line-height:1.45;text-align:right;}
     .sg-pkg-group{font-size:13px;font-weight:900;color:#fff;margin:16px 2px 7px;padding-right:9px;border-right:3px solid var(--sg-blue);scroll-margin-top:64px;line-height:1.3;}
 
+    /* ---------- game tabs + duration filter ---------- */
+    .sg-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--sg-line);margin-top:2px;}
+    .sg-tabs::-webkit-scrollbar{display:none;}
+    .sg-tabs[hidden]{display:none;}
+    .sg-tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:9px 11px 8px;font-size:12.5px;font-weight:900;color:#8FA6C4;cursor:pointer;white-space:nowrap;letter-spacing:.2px;font-family:inherit;}
+    .sg-tab.on{color:#fff;border-bottom-color:var(--sg-blue);}
+    .sg-durs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0;}
+    .sg-durs::-webkit-scrollbar{display:none;}
+    .sg-durs[hidden]{display:none;}
+    .sg-dur{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:20px;border:1px solid var(--sg-line);background:#101D2F;color:#B9C9DE;cursor:pointer;white-space:nowrap;font-family:inherit;}
+    .sg-dur.on{background:rgba(47,123,255,.18);border-color:var(--sg-blue);color:#fff;}
+    .sg-empty{font-size:11.5px;font-weight:700;color:var(--sg-mut);padding:14px 2px;text-align:center;}
+
     /* ---------- package cards ---------- */
     .sg-pkg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
-    .sg-pkg{position:relative;background:linear-gradient(180deg,#16253C,#111C2E);border:1px solid var(--sg-line);border-radius:14px;padding:11px 10px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden;}
+    .sg-sub-grid{display:flex;flex-direction:column;gap:9px;}
+    .sg-pkg{position:relative;background:linear-gradient(180deg,#16253C,#111C2E);border:1px solid var(--sg-line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
     .sg-pkg.vip{border-color:rgba(255,194,75,.35);background:linear-gradient(180deg,#2A2313,#141B2A);}
-    .sg-pkg-tag{position:absolute;top:8px;inset-inline-start:8px;font-size:8.5px;font-weight:900;padding:3px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .sg-pkg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+    .sg-pkg-corners{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto;}
+    .sg-pkg-tag{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     .sg-pkg.vip .sg-pkg-tag{background:rgba(255,194,75,.16);color:var(--sg-gold);border-color:rgba(255,194,75,.34);}
-    .sg-pkg-amt{margin-top:16px;text-align:center;font-size:19px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:-.3px;}
-    .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);}
+    .sg-pkg-value{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(43,196,120,.14);color:#7BE0A8;border:1px solid rgba(43,196,120,.3);white-space:nowrap;}
+    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;}
+    .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);font-size:14px;}
     .sg-pkg-amt small{font-size:10px;font-weight:900;color:#9CC6FF;letter-spacing:0;}
-    .sg-pkg-amt .sg-pkg-sub{display:block;font-size:9.5px;font-weight:700;color:#A9BCD6;margin-top:3px;letter-spacing:0;}
-    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:center;}
+    .sg-amt-txt{font-size:13px;font-weight:900;display:inline-block;line-height:1.25;}
+    .sg-pkg-sub{font-size:9.5px;font-weight:700;color:#A9BCD6;text-align:right;line-height:1.35;}
+    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;}
     .sg-pkg-total b{color:#fff;font-weight:900;}
-    .sg-pkg-foot{margin-top:auto;display:flex;flex-direction:column;gap:7px;padding-top:8px;border-top:1px solid var(--sg-line);}
-    .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1;text-align:center;}
+    .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1.1;text-align:right;margin-top:auto;}
     .sg-pkg-price small{font-size:9.5px;font-weight:900;color:#B9C9DE;}
-    .sg-buy{width:100%;font-size:12.5px;font-weight:800;padding:9px 6px;letter-spacing:0;border-radius:9px;border:0;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);color:#fff;cursor:pointer;white-space:nowrap;}
+    .sg-buy{width:100%;font-size:12.5px;font-weight:800;padding:9px 6px;letter-spacing:0;border-radius:9px;border:0;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);color:#fff;cursor:pointer;white-space:nowrap;font-family:inherit;}
     .sg-pkg.vip .sg-buy{background:linear-gradient(135deg,#FFD166,#F5A524);color:#221703;}
+    .sg-desc-btn{background:none;border:0;border-top:1px solid var(--sg-line);margin-top:2px;padding:7px 0 1px;color:#8CC0FF;font-size:10.5px;font-weight:800;cursor:pointer;text-align:right;font-family:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;}
+    .sg-caret{font-size:9px;color:#6E86A6;}
+    .sg-desc{font-size:10.5px;line-height:1.65;color:#B4C6DC;background:rgba(47,123,255,.07);border:1px solid rgba(47,123,255,.18);border-radius:9px;padding:8px 9px;text-align:right;}
+    /* subscription cards: full width, like the official ones */
+    .sg-subcard{gap:5px;padding:11px 11px 10px;}
+    .sg-sub-dur{font-size:16px;font-weight:900;color:#fff;line-height:1.15;text-align:right;}
+    .sg-sub-plan{display:block;font-size:9.5px;font-weight:800;color:#8CC0FF;margin-top:2px;}
+    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;}
+    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;}
+    .sg-sub-foot{display:flex;align-items:center;gap:9px;margin-top:6px;padding-top:8px;border-top:1px solid var(--sg-line);}
+    .sg-sub-foot .sg-pkg-price{margin-top:0;font-size:17px;flex:0 0 auto;}
+    .sg-sub-foot .sg-buy{width:auto;flex:1 1 auto;}
 
     /* keep the old sections in the same rhythm */
     #sgHowTo,#sgWarranty{border-radius:14px !important;}
@@ -1770,7 +1799,8 @@
       </div>
       <div class="sg-idbar"><span class="sg-idbar-ic">ID</span><span>الشحن بالـ ID — بتكتبه في فورم الطلب بعد ما تختار الباقة</span></div>
       <div class="sg-gs-note" id="gsNote"></div>
-      <div class="sg-chips" id="gameJump" hidden></div>
+      <div class="sg-tabs" id="gameTabs" hidden role="tablist" aria-label="أقسام اللعبة"></div>
+      <div class="sg-durs" id="gameDur" hidden aria-label="المدة"></div>
       <div id="pkgWrap"></div>
     </section>
     <section id="sgHowTo" aria-label="إزاي تشحن في ٣ خطوات" class="rounded-3xl bg-slateDark border border-electric/25 p-5 sm:p-7 space-y-4 shadow-xl">
@@ -4221,48 +4251,71 @@
   
   <script src="assets/reviews.js?v=73" defer></script>
   <script src="assets/support.js?v=73" defer></script>
-
-  <script>
-  // ===== preview home: games grid, package screens =====
+<script>
+  // ===== preview home: games grid, game tabs, package screens =====
   var SG_GAME_META = {
-    pubg:       { name: 'ببجي موبايل', art: '/assets/art/pubg.webp',  tag: 'UC',     note: 'الشحن بالـ ID — الزيادة بتستلمها من حدث هدايا الشراء داخل اللعبة.' },
+    pubg:       { name: 'ببجي موبايل', art: '/assets/art/pubg.webp',  tag: 'UC',     note: '' },
     freefire:   { name: 'فري فاير',    art: '/assets/art/freefire.webp', tag: 'جواهر', note: 'الشحن بالـ ID — الجواهر بتوصل على حسابك بعد تأكيد التحويل.' },
     fifa:       { name: 'فيفا FC',     art: '/assets/art/fifa.webp',   tag: 'FC Points', note: 'الشحن بالـ ID — اكتب رقم الـ ID بتاع حسابك في اللعبة.' },
     pes:        { name: 'بيس كوينز',   art: '/assets/art/pes.webp',    tag: 'كوينز',  note: 'الشحن بالـ ID — اكتب رقم الـ ID بتاع حسابك في اللعبة.' },
     growth:     { name: 'حزم الازدهار', art: '/assets/art/growth.webp', tag: 'ID',    note: 'حزم الازدهار بتتشحن بالـ ID على طول.' },
     popularity: { name: 'بيع شعبية وجحفلة', art: '/assets/art/popularity.webp', tag: 'بنشتري منك', note: 'بتبيع شعبية أو جحفلة لـ SG STORE — ليفل الحساب فوق 45.' }
   };
-  var sgCurrentGame = null;
 
-  // ببجي برايم وبرايم بلس — أسعاره (اشتراك بيتفعل على الـ ID)
+  // الأقسام اللي جوه كل لعبة
+  var SG_TABS = {
+    pubg: [
+      { k: 'uc',        label: 'UC' },
+      { k: 'prime',     label: 'PRIME' },
+      { k: 'primeplus', label: 'PRIME PLUS' },
+      { k: 'growth',    label: 'الازدهار' },
+      { k: 'popularity', label: 'شعبية' }
+    ]
+  };
+
+  var SG_DURS = [
+    { k: 'all', label: 'الكل' },
+    { k: '1',   label: 'شهر' },
+    { k: '3',   label: 'ربع سنوي' },
+    { k: '6',   label: 'نصف سنوي' },
+    { k: '12',  label: 'سنة' }
+  ];
+
+  // ببجي برايم — أسعاره + اللي الاشتراك بيديه (من وصف الاشتراك الرسمي)
   var PUBG_PRIME = [
-    { id: 'prime-1m',  label: 'شهر واحد',  price: 55,  plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '',
-      bonus: '60 UC + عناصر بـ150 UC',
-      desc: 'أول ما الاشتراك يتفعّل بتاخد 60 UC على طول، ومعاها عناصر قيمتها 150 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'prime-3m',  label: '3 شهور',    price: 165, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'الأكثر طلباً',
-      bonus: '180 UC + عناصر بـ450 UC',
-      desc: '180 UC على طول عند التفعيل، ومعاها عناصر قيمتها 450 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'prime-6m',  label: '6 شهور',    price: 335, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: '',
-      bonus: '360 UC + عناصر بـ900 UC',
-      desc: '360 UC على طول عند التفعيل، ومعاها عناصر قيمتها 900 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'prime-12m', label: '12 شهر',    price: 670, plan: 'اشتراك ببجي برايم', badge: 'اشتراك ببجي برايم', tag: 'أوفر سعر', vip: true,
-      bonus: '720 UC + عناصر بـ1800 UC',
-      desc: '720 UC على طول عند التفعيل، ومعاها عناصر قيمتها 1800 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 3 UC و5 RP بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' }
+    { id: 'prime-1m',  months: 1,  label: 'شهر واحد', price: 55,  tag: '',
+      bonus: '60 UC + عناصر بـ150 UC', value: 210, daily: 'كل يوم: 3 UC + 5 RP',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 60 UC على طول، ومعاهم عناصر قيمتها 150 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ3 UC و5 RP من تبويب العروض الخاصة ← الاشتراكات. وبيجيب معاه كمان عناصر BP.' },
+    { id: 'prime-3m',  months: 3,  label: '3 شهور',   price: 165, tag: 'الأكثر طلباً',
+      bonus: '180 UC + عناصر بـ450 UC', value: 630, daily: 'كل يوم: 3 UC + 5 RP',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 180 UC على طول، ومعاهم عناصر قيمتها 450 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ3 UC و5 RP من تبويب العروض الخاصة ← الاشتراكات. وبيجيب معاه كمان عناصر BP.' },
+    { id: 'prime-6m',  months: 6,  label: '6 شهور',   price: 335, tag: '',
+      bonus: '360 UC + عناصر بـ900 UC', value: 1260, daily: 'كل يوم: 3 UC + 5 RP',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 360 UC على طول، ومعاهم عناصر قيمتها 900 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ3 UC و5 RP من تبويب العروض الخاصة ← الاشتراكات. وبيجيب معاه كمان عناصر BP.' },
+    { id: 'prime-12m', months: 12, label: '12 شهر',   price: 670, tag: '', vip: true,
+      bonus: '720 UC + عناصر بـ1800 UC', value: 2520, daily: 'كل يوم: 3 UC + 5 RP',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 720 UC على طول، ومعاهم عناصر قيمتها 1800 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ3 UC و5 RP من تبويب العروض الخاصة ← الاشتراكات. وبيجيب معاه كمان عناصر BP.' }
   ];
+
+  // برايم بلس
   var PUBG_PRIME_PLUS = [
-    { id: 'primeplus-1m',  label: 'شهر واحد', price: 560,  plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '',
-      bonus: '660 UC + 300 RP + عناصر بـ1440 UC',
-      desc: 'أول ما الاشتراك يتفعّل بتاخد 660 UC و300 RP على طول، ومعاهم عناصر قيمتها 1440 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'primeplus-3m',  label: '3 شهور',   price: 1680, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'الأكثر طلباً',
-      bonus: '1980 UC + 900 RP + عناصر بـ4320 UC',
-      desc: '1980 UC و900 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 4320 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'primeplus-6m',  label: '6 شهور',   price: 3360, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: '',
-      bonus: '3960 UC + 1800 RP + عناصر بـ8640 UC',
-      desc: '3960 UC و1800 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 8640 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' },
-    { id: 'primeplus-12m', label: '12 شهر',   price: 6720, plan: 'اشتراك برايم بلس', badge: 'اشتراك برايم بلس', tag: 'أوفر سعر', vip: true,
-      bonus: '7920 UC + 3600 RP + عناصر بـ17280 UC',
-      desc: '7920 UC و3600 RP على طول عند التفعيل، ومعاهم عناصر قيمتها 17280 UC. الاستلام من صندوق البريد جوه اللعبة، ومكافآت يومية 8 UC و10 RP و50 G بتطالب بيها كل يوم من تبويب العروض الخاصة ← الاشتراكات.' }
+    { id: 'primeplus-1m',  months: 1,  label: 'شهر واحد', price: 560,  tag: '',
+      bonus: '660 UC + 300 RP + عناصر بـ1440 UC', value: 2100, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 660 UC و300 RP على طول، ومعاهم عناصر قيمتها 1440 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ8 UC و10 RP و50 G من تبويب العروض الخاصة ← الاشتراكات. ومزاياه كمان: عناصر BP، وخصم في المتجر، وصندوق، ولبس.' },
+    { id: 'primeplus-3m',  months: 3,  label: '3 شهور',   price: 1680, tag: 'الأكثر طلباً',
+      bonus: '1980 UC + 900 RP + عناصر بـ4320 UC', value: 6300, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 1980 UC و900 RP على طول، ومعاهم عناصر قيمتها 4320 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ8 UC و10 RP و50 G من تبويب العروض الخاصة ← الاشتراكات. ومزاياه كمان: عناصر BP، وخصم في المتجر، وصندوق، ولبس.' },
+    { id: 'primeplus-6m',  months: 6,  label: '6 شهور',   price: 3360, tag: '',
+      bonus: '3960 UC + 1800 RP + عناصر بـ8640 UC', value: 12600, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 3960 UC و1800 RP على طول، ومعاهم عناصر قيمتها 8640 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ8 UC و10 RP و50 G من تبويب العروض الخاصة ← الاشتراكات. ومزاياه كمان: عناصر BP، وخصم في المتجر، وصندوق، ولبس.' },
+    { id: 'primeplus-12m', months: 12, label: '12 شهر',   price: 6720, tag: '', vip: true,
+      bonus: '7920 UC + 3600 RP + عناصر بـ17280 UC', value: 25200, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
+      desc: 'أول ما الاشتراك يتفعّل على الـ ID بتاعك بتاخد 7920 UC و3600 RP على طول، ومعاهم عناصر قيمتها 17280 UC. الاستلام من صندوق البريد جوه اللعبة، وكل يوم بتطالب بـ8 UC و10 RP و50 G من تبويب العروض الخاصة ← الاشتراكات. ومزاياه كمان: عناصر BP، وخصم في المتجر، وصندوق، ولبس.' }
   ];
+
+  var sgCurrentGame = null;
+  var sgTab = 'uc';
+  var sgDur = 'all';
 
   function openPrimeOrderModal(pkgId) {
     var all = PUBG_PRIME.concat(PUBG_PRIME_PLUS);
@@ -4272,8 +4325,8 @@
     checkoutState.mode = 'buy';
     checkoutState.paymentMethod = 'vodafone';
     checkoutState.item = {
-      badge: p.badge,
-      title: p.label,
+      badge: p.months === 12 ? '12 شهر' : (p.label),
+      title: p.plan || (p.id.indexOf('primeplus') === 0 ? 'اشتراك برايم بلس' : 'اشتراك ببجي برايم'),
       subtitle: 'اشتراك بيتفعل على الـ ID — مش شدات',
       unitPrice: p.price,
       unitSuffix: 'L.E',
@@ -4296,29 +4349,66 @@
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function sgPkgCard(o) {
-    var tag = o.tag ? '<span class="sg-pkg-tag">' + sgEsc(o.tag) + '</span>' : '';
-    var amount = o.amountHtml != null
-      ? o.amountHtml
-      : sgEsc(o.amount) + (o.bonus ? ' <em>+ ' + sgEsc(o.bonus) + '</em>' : '') + (o.unit ? ' <small>' + sgEsc(o.unit) + '</small>' : '');
-    var total = o.totalHtml || '';
-    var sub = o.sub ? '<span class="sg-pkg-sub">' + sgEsc(o.sub) + '</span>' : '';
-    var desc = o.desc ? '<details class="sg-pkg-desc"><summary>الوصف</summary><p>' + sgEsc(o.desc) + '</p></details>' : '';
-    return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
-      + tag
-      + '<div class="sg-pkg-amt" dir="ltr">' + amount + sub + '</div>'
-      + total
-      + desc
-      + '<div class="sg-pkg-foot">'
-      + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small></div>'
-      + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
-      + '</div></article>';
+  function sgNum(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
   }
 
-  function sgGroup(title, note, inner, slug) {
-    return '<div class="sg-pkg-group"' + (slug ? ' id="grp-' + slug + '"' : '') + '>' + sgEsc(title) + '</div>'
-      + (note ? '<div class="sg-gs-note" style="margin:-4px 2px 0">' + sgEsc(note) + '</div>' : '')
-      + '<div class="sg-pkg-grid">' + inner + '</div>';
+  function sgDescBlock(desc) {
+    if (!desc) return '';
+    return '<button type="button" class="sg-desc-btn" onclick="sgToggleDesc(this)" aria-expanded="false">الوصف <span class="sg-caret">▾</span></button>'
+      + '<div class="sg-desc" hidden>' + desc + '</div>';
+  }
+
+  // بطاقة الباقة: المقدار + الهدية على اليمين، الإجمالي تحته، السعر، اطلب الآن، والوصف
+  function sgPkgCard(o) {
+    var tag = o.tag ? '<span class="sg-pkg-tag">' + sgEsc(o.tag) + '</span>' : '';
+    var value = o.value ? '<span class="sg-pkg-value">' + sgEsc(o.value) + '</span>' : '';
+    var sub = o.sub ? '<div class="sg-pkg-sub">' + sgEsc(o.sub) + '</div>' : '';
+    return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
+      + '<div class="sg-pkg-top">'
+      + '<div class="sg-pkg-amt" dir="ltr">' + o.amountHtml + '</div>'
+      + '<div class="sg-pkg-corners">' + tag + value + '</div>'
+      + '</div>'
+      + sub + (o.totalHtml || '')
+      + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small></div>'
+      + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
+      + sgDescBlock(o.desc)
+      + '</article>';
+  }
+
+  // بطاقة الاشتراك: بعرض الشاشة زي بطاقات الاشتراك الرسمية
+  function sgSubCard(p, planLabel) {
+    var tag = p.tag ? '<span class="sg-pkg-tag">' + sgEsc(sgCleanTag(p.tag)) + '</span>' : '';
+    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgNum(p.value) + ' UC</span>' : '';
+    return '<article class="sg-pkg sg-subcard' + (p.vip ? ' vip' : '') + '">'
+      + '<div class="sg-pkg-top">'
+      + '<div class="sg-sub-dur">' + sgEsc(p.label) + '<span class="sg-sub-plan">' + sgEsc(planLabel) + '</span></div>'
+      + '<div class="sg-pkg-corners">' + tag + value + '</div>'
+      + '</div>'
+      + '<div class="sg-sub-bonus">' + sgEsc(p.bonus) + '</div>'
+      + '<div class="sg-sub-daily">' + sgEsc(p.daily) + '</div>'
+      + '<div class="sg-sub-foot">'
+      + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(p.price) + ' <small>ج.م</small></div>'
+      + '<button type="button" class="sg-buy" onclick="openPrimeOrderModal(' + JSON.stringify(String(p.id)) + ')">اطلب الآن</button>'
+      + '</div>'
+      + sgDescBlock(sgEsc(p.desc))
+      + '</article>';
+  }
+
+  function sgToggleDesc(btn) {
+    var box = btn.nextElementSibling;
+    if (!box) return;
+    var open = !box.hasAttribute('hidden');
+    if (open) { box.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+    else { box.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+    var caret = btn.querySelector('.sg-caret');
+    if (caret) caret.textContent = open ? '▾' : '▴';
+  }
+
+  function sgGroup(title, note, inner) {
+    return '<div class="sg-pkg-group">' + sgEsc(title) + '</div>'
+      + (note ? '<div class="sg-gs-note">' + sgEsc(note) + '</div>' : '')
+      + inner;
   }
 
   function sgPopularityGroups() {
@@ -4326,10 +4416,11 @@
       return '<div class="sg-pkg-group">' + sgEsc(title) + '</div><div class="sg-pkg-grid">' + list.map(function (p) {
         var isUc = payout === 'uc';
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.badge), vip: false,
-          amountHtml: '<span style="font-size:12px;line-height:1.35;display:block">' + sgEsc(p.title) + '</span>',
+          id: p.id, tag: sgCleanTag(p.badge),
+          amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
           sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
           cta: p.cta,
+          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
           onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
         });
       }).join('') + '</div>';
@@ -4339,109 +4430,167 @@
       + group('استلام شدات UC', POP_UC_ITEMS, 'uc');
   }
 
-  function sgRenderGame(key) {
+  function sgUcCards() {
+    return '<div class="sg-pkg-grid">' + PUBG_UC_PACKAGES.map(function (p) {
+      var bonus = sgBonusFor(p);
+      var total = p.base + bonus;
+      var tag = sgCleanTag(p.tag);
+      var pct = bonus > 0 ? Math.round((bonus / p.base) * 100) : 0;
+      var desc = bonus > 0
+        ? 'شحن ' + sgNum(p.base) + ' UC + ' + sgNum(bonus) + ' UC هدية من حدث هدايا الشراء، الإجمالي ' + sgNum(total) + ' شدة. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ID بعد تأكيد التحويل.'
+        : 'شحن ' + sgNum(p.base) + ' UC على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.';
+      return sgPkgCard({
+        id: p.id, tag: tag, vip: !!p.vip,
+        amountHtml: sgNum(p.base) + (bonus > 0 ? ' <em>+' + sgNum(bonus) + '</em>' : '') + ' <small>UC</small>',
+        value: pct > 0 ? '+' + pct + '%' : '',
+        sub: bonus > 0 ? 'هدية حدث الشراء' : '',
+        totalHtml: bonus > 0
+          ? '<div class="sg-pkg-total">الإجمالي: <b>' + sgNum(total) + '</b> شدة</div>'
+          : '<div class="sg-pkg-total">شحن بالـ ID</div>',
+        price: p.price, open: 'openPubgOrderModal', desc: desc
+      });
+    }).join('') + '</div>';
+  }
+
+  function sgSubCards(list, planLabel) {
+    var out = list.filter(function (p) { return sgDur === 'all' || String(p.months) === sgDur; });
+    if (!out.length) return '<div class="sg-empty">مفيش مدة مطابقة.</div>';
+    return '<div class="sg-sub-grid">' + out.map(function (p) { return sgSubCard(p, planLabel); }).join('') + '</div>';
+  }
+
+  function sgRenderTab() {
     var wrap = document.getElementById('pkgWrap');
     if (!wrap) return;
-    var meta = SG_GAME_META[key];
-    var html = '';
-
+    var key = sgCurrentGame;
     if (key === 'pubg') {
-      var ucCards = PUBG_UC_PACKAGES.map(function (p) {
-        var bonus = sgBonusFor(p);
-        var total = p.base + bonus;
-        var tag = sgCleanTag(bonus > 0 ? p.tag : (p.baseTag !== undefined ? p.baseTag : p.tag));
-        return sgPkgCard({
-          id: p.id, tag: tag, vip: !!p.vip, amount: p.base, bonus: bonus, unit: 'UC',
-          sub: bonus > 0 ? '+' + bonus + ' هدية' : '',
-          totalHtml: bonus > 0 ? '<div class="sg-pkg-total">الإجمالي: <b>' + total + '</b> شدة</div>' : '<div class="sg-pkg-total">شحن بالـ ID</div>',
-          price: p.price, open: 'openPubgOrderModal'
-        });
-      }).join('');
-
-      var planCards = function (list, subLabel) {
-        return list.map(function (p) {
-          return sgPkgCard({
-            id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-            amountHtml: '<span style="font-size:14px;font-weight:900">' + sgEsc(p.label) + '</span>',
-            sub: p.bonus || subLabel, desc: p.desc, price: p.price, open: 'openPrimeOrderModal'
-          });
-        }).join('');
-      };
-
-      var growthCards = GROWTH_PACKAGES.map(function (p) {
-        return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.badge), vip: false,
-          amountHtml: '<span style="font-size:12px;line-height:1.35;display:block">' + sgEsc(p.title) + '</span>',
-          sub: p.rewardText, price: p.price, open: 'openGrowthOrderModal'
-        });
-      }).join('');
-
-      html = sgGroup('شدات UC', 'الشحن بالـ ID — الزيادة بتستلمها من حدث هدايا الشراء جوه اللعبة', ucCards, 'uc')
-        + sgGroup('ببجي برايم', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', planCards(PUBG_PRIME, 'اشتراك برايم'), 'prime')
-        + sgGroup('برايم بلس', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', planCards(PUBG_PRIME_PLUS, 'اشتراك برايم بلس'), 'primeplus')
-        + sgGroup('حزم الازدهار', 'بتتشحن بالـ ID على طول', growthCards, 'growth')
-        + sgGroup('بيع شعبية وجحفلة', 'بتبيع شعبية أو جحفلة لـ SG STORE — ليفل الحساب فوق 45', sgPopularityGroups(), 'popularity');
-    } else if (key === 'freefire') {
-      html = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
-        return sgPkgCard({ id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, amount: p.gems, unit: 'جوهرة', price: p.price, open: 'openFreeFireOrderModal' });
-      }).join('') + '</div>';
-    } else if (key === 'fifa') {
-      html = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
-        return sgPkgCard({ id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, amount: p.points, unit: 'Point', price: p.price, open: 'openFifaOrderModal' });
-      }).join('') + '</div>';
-    } else if (key === 'pes') {
-      html = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
-        return sgPkgCard({ id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, amount: p.coins, unit: 'كوين', price: p.price, open: 'openPesOrderModal' });
-      }).join('') + '</div>';
-    } else if (key === 'growth') {
-      html = '<div class="sg-pkg-grid">' + GROWTH_PACKAGES.map(function (p) {
-        return sgPkgCard({
-          id: p.id, tag: p.badge, vip: false,
-          amountHtml: '<span style="font-size:12px;line-height:1.35;display:block">' + sgEsc(p.title) + '</span>',
-          sub: p.rewardText, price: p.price, open: 'openGrowthOrderModal'
-        });
-      }).join('') + '</div>';
-    } else if (key === 'popularity') {
-      html = sgPopularityGroups();
+      if (sgTab === 'prime') {
+        wrap.innerHTML = sgGroup('ببجي برايم', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME, 'ببجي برايم'));
+      } else if (sgTab === 'primeplus') {
+        wrap.innerHTML = sgGroup('برايم بلس', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME_PLUS, 'برايم بلس'));
+      } else if (sgTab === 'growth') {
+        wrap.innerHTML = sgGroup('حزم الازدهار', 'حزمة بتتشحن بالـ ID', sgGrowthGrid());
+      } else if (sgTab === 'popularity') {
+        wrap.innerHTML = sgPopularityGroups();
+      } else {
+        wrap.innerHTML = sgGroup('شدات UC', 'الشحن بالـ ID — الزيادة بتستلمها من حدث هدايا الشراء جوه اللعبة', sgUcCards());
+      }
+      return;
     }
-    wrap.innerHTML = html;
+    if (key === 'freefire') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgNum(p.gems) + ' <small>جوهرة</small>',
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openFreeFireOrderModal',
+          desc: 'شحن ' + sgNum(p.gems) + ' جوهرة على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'fifa') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgNum(p.points) + ' <small>Point</small>',
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openFifaOrderModal',
+          desc: 'شحن ' + sgNum(p.points) + ' FC Point على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'pes') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgNum(p.coins) + ' <small>كوين</small>',
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openPesOrderModal',
+          desc: 'شحن ' + sgNum(p.coins) + ' كوين على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'growth') {
+      wrap.innerHTML = sgGrowthGrid();
+      return;
+    }
+    if (key === 'popularity') {
+      wrap.innerHTML = sgPopularityGroups();
+      return;
+    }
+  }
+
+  function sgGrowthGrid() {
+    return '<div class="sg-pkg-grid">' + GROWTH_PACKAGES.map(function (p) {
+      return sgPkgCard({
+        id: p.id, tag: sgCleanTag(p.badge),
+        amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
+        sub: p.rewardText,
+        totalHtml: '<div class="sg-pkg-total">حزمة تُشحن بالـ ID</div>',
+        price: p.price, open: 'openGrowthOrderModal',
+        desc: sgEsc(p.rewardText) + ' — الحزمة بتتشحن بالـ ID بعد تأكيد التحويل.'
+      });
+    }).join('') + '</div>';
+  }
+
+  function sgRenderTabs() {
+    var bar = document.getElementById('gameTabs');
+    if (!bar) return;
+    var tabs = SG_TABS[sgCurrentGame];
+    if (!tabs) { bar.innerHTML = ''; bar.hidden = true; sgRenderDur(); return; }
+    bar.hidden = false;
+    bar.innerHTML = tabs.map(function (t) {
+      return '<button type="button" class="sg-tab' + (t.k === sgTab ? ' on' : '') + '" onclick="sgSelectTab(\'' + t.k + '\')">' + sgEsc(t.label) + '</button>';
+    }).join('');
+    sgRenderDur();
+  }
+
+  function sgRenderDur() {
+    var box = document.getElementById('gameDur');
+    if (!box) return;
+    var isSub = (sgCurrentGame === 'pubg' && (sgTab === 'prime' || sgTab === 'primeplus'));
+    if (!isSub) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = SG_DURS.map(function (d) {
+      return '<button type="button" class="sg-dur' + (d.k === sgDur ? ' on' : '') + '" onclick="sgSelectDur(\'' + d.k + '\')">' + sgEsc(d.label) + '</button>';
+    }).join('');
+  }
+
+  function sgSelectTab(k) {
+    sgTab = k;
+    sgDur = 'all';
+    sgRenderTabs();
+    sgRenderTab();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function sgSelectDur(k) {
+    sgDur = k;
+    sgRenderDur();
+    sgRenderTab();
   }
 
   function openGame(key) {
     var meta = SG_GAME_META[key];
     if (!meta) return;
     sgCurrentGame = key;
+    sgTab = 'uc';
+    sgDur = 'all';
     document.getElementById('gsName').textContent = meta.name;
     document.getElementById('gsArt').src = meta.art;
     document.getElementById('gsArt').alt = meta.name;
     document.getElementById('gsTag').textContent = meta.tag;
-    document.getElementById('gsNote').textContent = meta.note;
-    sgRenderGame(key);
-    var jump = document.getElementById('gameJump');
-    if (jump) {
-      if (key === 'pubg') {
-        var items = [['uc', 'شدات UC'], ['prime', 'برايم'], ['primeplus', 'برايم بلس'], ['growth', 'حزم الازدهار'], ['popularity', 'شعبية']];
-        jump.innerHTML = items.map(function (it) {
-          return '<button type="button" class="sg-chip' + (it[0] === 'uc' ? ' on' : '') + '" onclick="sgJumpTo(\'' + it[0] + '\',this)">' + sgEsc(it[1]) + '</button>';
-        }).join('');
-        jump.hidden = false;
-      } else {
-        jump.innerHTML = '';
-        jump.hidden = true;
-      }
-    }
+    var noteEl = document.getElementById('gsNote');
+    noteEl.textContent = meta.note || '';
+    noteEl.hidden = !meta.note;
+    sgRenderTabs();
+    sgRenderTab();
     document.getElementById('homeScreen').classList.add('hidden');
     document.getElementById('gameScreen').classList.remove('hidden');
     try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
     try { history.replaceState(null, '', '?game=' + key); } catch (e) {}
-  }
-
-  function sgJumpTo(slug, btn) {
-    var el = document.getElementById('grp-' + slug);
-    if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
-    var chips = document.querySelectorAll('#gameJump .sg-chip');
-    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('on');
-    if (btn) btn.classList.add('on');
   }
 
   function closeGame() {
@@ -4489,11 +4638,19 @@
       if (el) el.textContent = 'تبدأ من ' + starts[k] + ' ج.م';
     });
     try {
-      var g = new URLSearchParams(location.search).get('game');
-      if (g && SG_GAME_META[g]) openGame(g);
+      var qs = new URLSearchParams(location.search);
+      var g = qs.get('game');
+      var t = qs.get('tab');
+      if (g && SG_GAME_META[g]) {
+        openGame(g);
+        if (t && SG_TABS[g]) {
+          for (var i = 0; i < SG_TABS[g].length; i++) if (SG_TABS[g][i].k === t) { sgSelectTab(t); break; }
+        }
+      }
     } catch (e) {}
   });
-  </script>
+
+</script>
 
 </body>
 </html>
