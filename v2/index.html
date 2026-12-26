@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-26.10" />
+  <meta name="sg-build" content="2026-12-26.14" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1643,12 +1643,12 @@
     .sg-pkg-tag{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     .sg-pkg.vip .sg-pkg-tag{background:rgba(255,194,75,.16);color:var(--sg-gold);border-color:rgba(255,194,75,.34);}
     .sg-pkg-value{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(43,196,120,.14);color:#7BE0A8;border:1px solid rgba(43,196,120,.3);white-space:nowrap;}
-    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;}
+    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;direction:rtl;unicode-bidi:isolate;}
     .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);font-size:14px;}
     .sg-pkg-amt small{font-size:10px;font-weight:900;color:#9CC6FF;letter-spacing:0;}
     .sg-amt-txt{font-size:13px;font-weight:900;display:inline-block;line-height:1.25;}
     .sg-pkg-sub{font-size:9.5px;font-weight:700;color:#A9BCD6;text-align:right;line-height:1.35;}
-    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;}
+    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;direction:rtl;unicode-bidi:isolate;}
     .sg-pkg-total b{color:#fff;font-weight:900;}
     .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1.1;text-align:right;margin-top:auto;}
     .sg-pkg-price small{font-size:9.5px;font-weight:900;color:#B9C9DE;}
@@ -1661,8 +1661,11 @@
     .sg-subcard{gap:5px;padding:11px 11px 10px;}
     .sg-sub-dur{font-size:16px;font-weight:900;color:#fff;line-height:1.15;text-align:right;}
     .sg-sub-plan{display:block;font-size:9.5px;font-weight:800;color:#8CC0FF;margin-top:2px;}
-    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;}
-    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;}
+    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;direction:rtl;unicode-bidi:isolate;}
+    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;direction:rtl;unicode-bidi:isolate;}
+    .sg-daily-lbl{color:#7FA6D6;}
+    .sg-waw{color:#8FA8C6;font-weight:800;}
+    .sg-pkg-amt bdi,.sg-pkg-total bdi,.sg-sub-bonus bdi,.sg-sub-daily bdi,.sg-desc bdi,.sg-pkg-value bdi,.sg-pkg-sub bdi{unicode-bidi:isolate;}
     .sg-sub-foot{display:flex;align-items:center;gap:9px;margin-top:6px;padding-top:8px;border-top:1px solid var(--sg-line);}
     .sg-sub-foot .sg-pkg-price{margin-top:0;font-size:17px;flex:0 0 auto;}
     .sg-sub-foot .sg-buy{width:auto;flex:1 1 auto;}
@@ -4273,33 +4276,33 @@
   // ببجي برايم — أسعاره + مزاياه
   var PUBG_PRIME = [
     { id: 'prime-1m', months: 1, label: 'شهر واحد', price: 55, tag: '',
-      bonus: '60 UC + عناصر بـ150 UC', value: 210, daily: 'كل يوم: 3 UC + 5 RP',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+      bonus: ['60 UC', 'عناصر بـ 150 UC'], value: 210, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر <bdi>BP</bdi>.' },
     { id: 'prime-3m', months: 3, label: '3 شهور', price: 165, tag: 'الأكثر طلباً',
-      bonus: '180 UC + عناصر بـ450 UC', value: 630, daily: 'كل يوم: 3 UC + 5 RP',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+      bonus: ['180 UC', 'عناصر بـ 450 UC'], value: 630, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر <bdi>BP</bdi>.' },
     { id: 'prime-6m', months: 6, label: '6 شهور', price: 335, tag: '',
-      bonus: '360 UC + عناصر بـ900 UC', value: 1260, daily: 'كل يوم: 3 UC + 5 RP',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+      bonus: ['360 UC', 'عناصر بـ 900 UC'], value: 1260, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر <bdi>BP</bdi>.' },
     { id: 'prime-12m', months: 12, label: '12 شهر', price: 670, tag: '', vip: true,
-      bonus: '720 UC + عناصر بـ1800 UC', value: 2520, daily: 'كل يوم: 3 UC + 5 RP',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' }
+      bonus: ['720 UC', 'عناصر بـ 1800 UC'], value: 2520, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر <bdi>BP</bdi>.' }
   ];
 
   // برايم بلس
   var PUBG_PRIME_PLUS = [
     { id: 'primeplus-1m', months: 1, label: 'شهر واحد', price: 560, tag: '',
-      bonus: '660 UC + 300 RP + عناصر بـ1440 UC', value: 2100, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+      bonus: ['660 UC', '300 RP', 'عناصر بـ 1440 UC'], value: 2100, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر <bdi>BP</bdi> وخصم في المتجر وصندوق ولبس.' },
     { id: 'primeplus-3m', months: 3, label: '3 شهور', price: 1680, tag: 'الأكثر طلباً',
-      bonus: '1980 UC + 900 RP + عناصر بـ4320 UC', value: 6300, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+      bonus: ['1980 UC', '900 RP', 'عناصر بـ 4320 UC'], value: 6300, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر <bdi>BP</bdi> وخصم في المتجر وصندوق ولبس.' },
     { id: 'primeplus-6m', months: 6, label: '6 شهور', price: 3360, tag: '',
-      bonus: '3960 UC + 1800 RP + عناصر بـ8640 UC', value: 12600, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+      bonus: ['3960 UC', '1800 RP', 'عناصر بـ 8640 UC'], value: 12600, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر <bdi>BP</bdi> وخصم في المتجر وصندوق ولبس.' },
     { id: 'primeplus-12m', months: 12, label: '12 شهر', price: 6720, tag: '', vip: true,
-      bonus: '7920 UC + 3600 RP + عناصر بـ17280 UC', value: 25200, daily: 'كل يوم: 8 UC + 10 RP + 50 G',
-      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' }
+      bonus: ['7920 UC', '3600 RP', 'عناصر بـ 17280 UC'], value: 25200, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر <bdi>BP</bdi> وخصم في المتجر وصندوق ولبس.' }
   ];
 
   var sgCurrentGame = null;
@@ -4342,6 +4345,14 @@
     try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
   }
 
+  // عزل اتجاه: الأرقام واللاتيني جوه bdi، عشان محرك الـ bidi ما يعكسهاش ولا يلخبط ترتيبها
+  function sgIso(html) { return '<bdi>' + html + '</bdi>'; }
+
+  // قيم متسلسلة بواو عربي، كل قيمة وحدة معزولة لوحدها
+  function sgVals(list) {
+    return (list || []).map(function (v) { return sgIso(v); }).join(' <span class="sg-waw">و</span> ');
+  }
+
   function sgDescBlock(desc) {
     if (!desc) return '';
     return '<button type="button" class="sg-desc-btn" onclick="sgToggleDesc(this)" aria-expanded="false">الوصف <span class="sg-caret">▾</span></button>'
@@ -4355,7 +4366,7 @@
     var sub = o.sub ? '<div class="sg-pkg-sub">' + sgEsc(o.sub) + '</div>' : '';
     return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
       + '<div class="sg-pkg-top">'
-      + '<div class="sg-pkg-amt" dir="ltr">' + o.amountHtml + '</div>'
+      + '<div class="sg-pkg-amt">' + o.amountHtml + '</div>'
       + '<div class="sg-pkg-corners">' + tag + value + '</div>'
       + '</div>'
       + sub + (o.totalHtml || '')
@@ -4368,19 +4379,19 @@
   // بطاقة الاشتراك: بعرض الشاشة زي بطاقات الاشتراك الرسمية
   function sgSubCard(p, planLabel) {
     var tag = p.tag ? '<span class="sg-pkg-tag">' + sgEsc(sgCleanTag(p.tag)) + '</span>' : '';
-    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgNum(p.value) + ' UC</span>' : '';
+    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgIso(sgNum(p.value) + ' UC') + '</span>' : '';
     return '<article class="sg-pkg sg-subcard' + (p.vip ? ' vip' : '') + '">'
       + '<div class="sg-pkg-top">'
       + '<div class="sg-sub-dur">' + sgEsc(p.label) + '<span class="sg-sub-plan">' + sgEsc(planLabel) + '</span></div>'
       + '<div class="sg-pkg-corners">' + tag + value + '</div>'
       + '</div>'
-      + '<div class="sg-sub-bonus">' + sgEsc(p.bonus) + '</div>'
-      + '<div class="sg-sub-daily">' + sgEsc(p.daily) + '</div>'
+      + '<div class="sg-sub-bonus">' + sgVals(p.bonus) + '</div>'
+      + '<div class="sg-sub-daily"><span class="sg-daily-lbl">كل يوم:</span> ' + sgVals(p.daily) + '</div>'
       + '<div class="sg-sub-foot">'
       + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(p.price) + ' <small>ج.م</small></div>'
       + '<button type="button" class="sg-buy" onclick="openPrimeOrderModal(' + JSON.stringify(String(p.id)) + ')">اطلب الآن</button>'
       + '</div>'
-      + sgDescBlock(sgEsc(p.desc))
+      + sgDescBlock(p.desc)
       + '</article>';
   }
 
@@ -4426,16 +4437,16 @@
       var tag = sgCleanTag(p.tag);
       var pct = bonus > 0 ? Math.round((bonus / p.base) * 100) : 0;
       var desc = bonus > 0
-        ? 'شحن ' + sgNum(p.base) + ' UC + ' + sgNum(bonus) + ' UC هدية من حدث هدايا الشراء، الإجمالي ' + sgNum(total) + ' شدة. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ID بعد تأكيد التحويل.'
-        : 'شحن ' + sgNum(p.base) + ' UC على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.';
+        ? 'شحن ' + sgIso(sgNum(p.base) + ' UC') + ' و ' + sgIso(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgIso(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgIso('ID') + ' بعد تأكيد التحويل.'
+        : 'شحن ' + sgIso(sgNum(p.base) + ' UC') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
         id: p.id, tag: tag, vip: !!p.vip,
-        amountHtml: sgNum(p.base) + (bonus > 0 ? ' <em>+' + sgNum(bonus) + '</em>' : '') + ' <small>UC</small>',
+        amountHtml: sgIso(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و <bdi>' + sgNum(bonus) + ' UC</bdi></em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
         sub: bonus > 0 ? 'هدية حدث الشراء' : '',
         totalHtml: bonus > 0
-          ? '<div class="sg-pkg-total">الإجمالي: <b>' + sgNum(total) + '</b> شدة</div>'
-          : '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          ? '<div class="sg-pkg-total">الإجمالي: ' + sgIso('<b>' + sgNum(total) + '</b> شدة') + '</div>'
+          : '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
         price: p.price, open: 'openPubgOrderModal', desc: desc
       });
     }).join('') + '</div>';
@@ -4453,9 +4464,9 @@
     var key = sgCurrentGame;
     if (key === 'pubg') {
       if (sgTab === 'prime') {
-        wrap.innerHTML = sgGroup('ببجي برايم', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME, 'ببجي برايم'));
+        wrap.innerHTML = sgGroup('ببجي برايم', 'اشتراك بيتفعل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME, 'ببجي برايم'));
       } else if (sgTab === 'primeplus') {
-        wrap.innerHTML = sgGroup('برايم بلس', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME_PLUS, 'برايم بلس'));
+        wrap.innerHTML = sgGroup('برايم بلس', 'اشتراك بيتفعل على الـ <bdi>ID</bdi> اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME_PLUS, 'برايم بلس'));
       } else if (sgTab === 'growth') {
         wrap.innerHTML = sgGroup('حزم الازدهار', 'حزمة بتتشحن بالـ ID', sgGrowthGrid());
       } else if (sgTab === 'popularity') {
@@ -4469,10 +4480,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgNum(p.gems) + ' <small>جوهرة</small>',
-          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          amountHtml: sgIso(sgNum(p.gems) + ' <small>جوهرة</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openFreeFireOrderModal',
-          desc: 'شحن ' + sgNum(p.gems) + ' جوهرة على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgIso(sgNum(p.gems) + ' جوهرة') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
@@ -4481,10 +4492,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgNum(p.points) + ' <small>Point</small>',
-          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          amountHtml: sgIso(sgNum(p.points) + ' <small>Point</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openFifaOrderModal',
-          desc: 'شحن ' + sgNum(p.points) + ' FC Point على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgIso(sgNum(p.points) + ' FC Point') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
@@ -4493,10 +4504,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgNum(p.coins) + ' <small>كوين</small>',
-          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          amountHtml: sgIso(sgNum(p.coins) + ' <small>كوين</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openPesOrderModal',
-          desc: 'شحن ' + sgNum(p.coins) + ' كوين على الـ ID بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgIso(sgNum(p.coins) + ' كوين') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
@@ -4517,7 +4528,7 @@
         id: p.id, tag: sgCleanTag(p.badge),
         amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
         sub: p.rewardText,
-        totalHtml: '<div class="sg-pkg-total">حزمة تُشحن بالـ ID</div>',
+        totalHtml: '<div class="sg-pkg-total">حزمة تُشحن بالـ <bdi>ID</bdi></div>',
         price: p.price, open: 'openGrowthOrderModal',
         desc: sgEsc(p.rewardText) + ' — الحزمة بتتشحن بالـ ID بعد تأكيد التحويل.'
       });
