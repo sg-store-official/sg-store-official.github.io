@@ -4371,7 +4371,7 @@
       + '<div class="sg-pkg-corners">' + tag + value + '</div>'
       + '</div>'
       + sub + (o.totalHtml || '')
-      + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small></div>'
+      + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
       + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
       + sgDescBlock(o.desc)
       + '</article>';
@@ -4389,7 +4389,7 @@
       + '<div class="sg-sub-bonus">' + sgVals(p.bonus) + '</div>'
       + '<div class="sg-sub-daily"><span class="sg-daily-lbl">كل يوم:</span> ' + sgVals(p.daily) + '</div>'
       + '<div class="sg-sub-foot">'
-      + '<div class="sg-pkg-price" dir="ltr">' + sgEsc(p.price) + ' <small>ج.م</small></div>'
+      + '<div class="sg-pkg-price">' + sgU(sgEsc(p.price) + ' <small>ج.م</small>') + '</div>'
       + '<button type="button" class="sg-buy" onclick="openPrimeOrderModal(' + JSON.stringify(String(p.id)) + ')">اطلب الآن</button>'
       + '</div>'
       + sgDescBlock(p.desc)
@@ -4442,7 +4442,7 @@
         : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
         id: p.id, tag: tag, vip: !!p.vip,
-        amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و <bdi>' + sgNum(bonus) + ' UC</bdi></em>' : ''),
+        amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و ' + sgU(sgNum(bonus) + ' UC') + '</em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
         sub: bonus > 0 ? 'هدية حدث الشراء' : '',
         totalHtml: bonus > 0
