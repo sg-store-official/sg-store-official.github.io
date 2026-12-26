@@ -68,6 +68,10 @@
       <p class="text-xs sm:text-sm font-black text-white leading-relaxed">مستنيين تأكيد استلام التحويل، وبعدها الشحن بيبدأ على طول. الصفحة بتتحدث لوحدها — سيبها مفتوحة.</p>
       <p id="pendingHint" class="text-[11px] font-bold text-slate-400">آخر تحديث: الآن</p>
       <button type="button" id="refreshBtn" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black px-4 py-2 cursor-pointer">🔄 تحديث الحالة</button>
+      <a id="tgNotifyBtn" hidden href="#" target="_blank" rel="noopener noreferrer"
+         class="flex items-center justify-center gap-2 w-full rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 py-3 text-xs font-black text-sky-200 hover:bg-sky-500/15 transition">
+        ✈️ بلّغني على تيليجرام أول ما نشحن
+      </a>
     </section>
 
     <!-- تم الشحن -->
@@ -210,7 +214,12 @@
         return 'index.html?' + q.join('&');
       }
 
+      const tgNotifyBtn = document.getElementById('tgNotifyBtn');
       function paint(data) {
+        if (tgNotifyBtn) {
+          tgNotifyBtn.href = 'https://t.me/SGSTOREorders1_bot?start=' + encodeURIComponent(id);
+          tgNotifyBtn.hidden = false;
+        }
         if (againBtn && data.status === 'done' && canOrderAgain(data) && (data.game || data.pkg)) {
           againBtn.href = againHref(data);
           againBtn.hidden = false;

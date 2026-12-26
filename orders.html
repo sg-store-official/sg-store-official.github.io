@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2026-12-25.1" />
+  <meta name="sg-build" content="2026-12-26.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -535,7 +535,10 @@
               row.status = j.status;
               if (j.status === 'done') {
                 row.done_ts = Date.now();
-                showFlash('تم شحن ' + id + ' ✅ — ابعت للعميل الرسالة الجاهزة تحت.', {
+                const head = j.tg_sent
+                  ? 'تم شحن ' + id + ' ✅ — والرسالة اتبعتت للعميل على تيليجرام لوحده.'
+                  : 'تم شحن ' + id + ' ✅ — ابعت للعميل الرسالة الجاهزة تحت.';
+                showFlash(head, {
                   id: id,
                   wa: j.wa || waLinkTo(row.contact, shippedText(id)),
                   tg: tgLinkTo(j.tg || row.tg),
