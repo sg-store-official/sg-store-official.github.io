@@ -217,7 +217,7 @@
       const tgNotifyBtn = document.getElementById('tgNotifyBtn');
       function paint(data) {
         if (tgNotifyBtn) {
-          tgNotifyBtn.href = 'https://t.me/SGSTOREorders1_bot?start=' + encodeURIComponent(id);
+          tgNotifyBtn.href = 'https://t.me/SGSTORESupport_bot?start=' + encodeURIComponent(id);
           tgNotifyBtn.hidden = false;
         }
         if (againBtn && data.status === 'done' && canOrderAgain(data) && (data.game || data.pkg)) {
