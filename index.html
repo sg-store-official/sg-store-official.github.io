@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-26.1" />
+  <meta name="sg-build" content="2026-12-26.2" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -70,7 +70,7 @@
   },
   "sameAs": [
     "https://t.me/SG_STORE_1",
-    "https://wa.me/201507807760"
+    "https://wa.me/SG_STORE_X"
   ],
   "contactPoint": [
     {
@@ -1603,7 +1603,7 @@
 
       <div class="flex flex-col gap-1 w-[132px] sm:w-[160px] shrink-0">
         <a
-          href="https://wa.me/201507807760"
+          href="https://wa.me/SG_STORE_X"
           target="_blank"
           rel="noopener noreferrer"
           class="h-[30px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[12px] flex items-center justify-center gap-1.5 transition"
@@ -2220,13 +2220,14 @@
         <div class="rounded-2xl bg-obsidian border border-emerald-500/30 p-4 flex flex-col justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-black text-emerald-400">واتساب الشحن (WhatsApp)</div>
-            <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular text-right">
-              01507807760
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-white text-right">
+              @SG_STORE_X
             </div>
+            <p class="text-[11px] font-bold text-slate-400 leading-relaxed">لو اللينك مافتحش، افتح واتساب وابحث عن <span dir="ltr" class="text-slate-200 font-black">@SG_STORE_X</span></p>
           </div>
           <div class="flex items-center gap-2">
             <a
-              href="https://wa.me/201507807760"
+              href="https://wa.me/SG_STORE_X"
               target="_blank"
               rel="noopener noreferrer"
               class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm text-center transition"
@@ -2486,12 +2487,12 @@
           </a>
 
           <a
-            href="https://wa.me/201507807760"
+            href="https://wa.me/SG_STORE_X"
             target="_blank"
             rel="noopener noreferrer"
             class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs sm:text-sm transition"
           >
-            💬 واتساب الشحن (01507807760)
+            💬 واتساب الشحن (@SG_STORE_X)
           </a>
 
           <a
@@ -2769,7 +2770,7 @@
         </div>
         <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
           <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
-            📋 نسخ رقم الواتساب: <span dir="ltr" class="num-tabular font-black">01507807760</span>
+            📋 نسخ يوزر الواتساب: <span dir="ltr" class="font-black">@SG_STORE_X</span>
           </button>
           <span>•</span>
           <button type="button" onclick="copyTelegramHandle()" class="hover:text-electric transition cursor-pointer">
@@ -2790,8 +2791,8 @@
 
   <script>
     const PAYMENT_NUMBER = '01033511989';
-    const WHATSAPP_LOCAL_NUMBER = '01507807760';
-    const WHATSAPP_NUMBER = '201507807760';
+    const WHATSAPP_USERNAME = '@SG_STORE_X';
+    const WHATSAPP_LINK = 'https://wa.me/SG_STORE_X';
     const TELEGRAM_HANDLE = '@SG_STORE_1';
     // رابط تطبيق Google Apps Script بعد النشر (بينتهي بـ /exec).
     // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
@@ -3337,8 +3338,8 @@
 
     function copyWhatsAppNumber() {
       copyTextToClipboard(
-        WHATSAPP_LOCAL_NUMBER,
-        `تم نسخ رقم واتساب التواصل (${WHATSAPP_LOCAL_NUMBER}) بنجاح!`
+        WHATSAPP_USERNAME,
+        `تم نسخ يوزر واتساب التواصل (${WHATSAPP_USERNAME}) بنجاح!`
       );
     }
 
@@ -4084,10 +4085,10 @@
       openModalUI();
     }
 
-    // الواتساب للاستفسار بس، مش للطلب
+    // الواتساب للاستفسار بس، مش للطلب.
+    // لينك اليوزر في واتساب (wa.me/username) مابيدعمش نص جاهز، فبيفتح الشات وبس.
     function sgWhatsAppInquiry() {
-      const msg = 'السلام عليكم، عايز أستفسر عن باقات الشحن والشحن بالـ ID.';
-      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      window.open(WHATSAPP_LINK, '_blank', 'noopener,noreferrer');
     }
 
     function sgModalIdError(msg) {
