@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-25.2" />
+  <meta name="sg-build" content="2026-12-26.1" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2623,6 +2623,20 @@
           </div>
         </div>
 
+        <div>
+          <label for="modalTelegramInput" class="block text-sm font-black text-slate-200 mb-2">يوزر تيليجرام (اختياري)</label>
+          <input
+            id="modalTelegramInput"
+            type="text"
+            dir="ltr"
+            autocomplete="off"
+            maxlength="33"
+            placeholder="@username"
+            class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right"
+          />
+          <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبته، هنقدر نكلمك على تيليجرام كمان. مش إلزامي.</p>
+        </div>
+
         <div id="modalReceiverFieldWrapper" class="hidden">
           <label id="modalReceiverLabel" for="modalReceiverInput" class="block text-sm font-black text-slate-200 mb-2">
             رقم الاستلام <span class="text-red-400">*</span>
@@ -2927,6 +2941,7 @@
           sgTelegramLine('ID اللاعب', d.playerId),
           sgTelegramLine('اسم العميل', customerName),
           sgTelegramLine('واتساب العميل', d.contact),
+          sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
@@ -2944,6 +2959,7 @@
         fd.set('playerId', d.playerId || '');
         fd.set('contact', d.contact || '');
         fd.set('name', customerName || '');
+        fd.set('tg', d.tg || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4348,7 +4364,19 @@
 
       const modalNameInput = document.getElementById('modalNameInput');
       const modalWaInput = document.getElementById('modalWhatsappInput');
+      const modalTgInput = document.getElementById('modalTelegramInput');
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
+      let customerTg = modalTgInput ? modalTgInput.value.trim() : '';
+      customerTg = customerTg
+        .replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '')
+        .replace(/^@/, '')
+        .trim();
+      if (customerTg && !/^[A-Za-z0-9_]{4,32}$/.test(customerTg)) {
+        showToast('يوزر تيليجرام مش مظبوط — اكتبه زي @username.');
+        if (modalTgInput) modalTgInput.focus();
+        return;
+      }
+      if (modalTgInput && customerTg) modalTgInput.value = '@' + customerTg;
       let customerWa = modalWaInput ? modalWaInput.value.trim() : '';
       if (customerWa) {
         const waCheck = sgCheckPhone(customerWa);
@@ -4456,6 +4484,7 @@
         playerId: isSell && checkoutState.paymentMethod !== 'uc' ? '' : playerIdVal,
         contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : customerWa,
         customerName: customerName,
+        tg: customerTg,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
