@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2026-12-26.1" />
+  <meta name="sg-build" content="2026-12-26.4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -163,6 +163,8 @@
       <button type="button" data-tab="pending" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">مستني <span class="opacity-70"></span></button>
       <button type="button" data-tab="done" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">تم الشحن <span class="opacity-70"></span></button>
     </div>
+
+    <input id="proofFile" type="file" accept="image/*" class="hidden" />
 
     <div id="ordersList" class="space-y-2.5"></div>
 
@@ -332,7 +334,10 @@
               '</div>' +
             '</div>' +
             '<div class="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-800 pt-2.5">' +
-              '<a href="order.html?id=' + encodeURIComponent(o.id) + '" class="text-[10px] font-black text-slate-400">التفاصيل ←</a>' +
+              '<div class="flex items-center gap-2">' +
+                '<a href="order.html?id=' + encodeURIComponent(o.id) + '" class="text-[10px] font-black text-slate-400">التفاصيل ←</a>' +
+                '<button type="button" data-act="proof" data-id="' + esc(o.id) + '" class="rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-black px-2.5 py-1.5 cursor-pointer">📸 ' + (o.shot ? 'غيّر الصورة' : 'صورة الضمان') + '</button>' +
+              '</div>' +
               '<div class="flex items-center gap-2">' + toggle + '</div>' +
             '</div>' +
           '</div>';
@@ -511,12 +516,60 @@
           });
       });
 
+      // ===== warranty screenshot upload =====
+      const proofFile = document.getElementById('proofFile');
+      let proofTarget = '';
+
+      proofFile.addEventListener('change', function () {
+        const f = proofFile.files && proofFile.files[0];
+        const id = proofTarget;
+        if (!f || !id) return;
+        if (f.size > 10 * 1024 * 1024) {
+          showFlash('الصورة أكبر من 10 ميجا — صوّرها بجودة أقل.', {});
+          proofFile.value = '';
+          return;
+        }
+        const fd = new FormData();
+        fd.set('key', key);
+        fd.set('id', id);
+        fd.set('photo', f, f.name || 'proof.jpg');
+        showFlash('⏳ بنرفع صورة الضمان لطلب ' + id + '...', {});
+        fetch(SG_BOT_API + '/order/proof', { method: 'POST', body: fd })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            proofFile.value = '';
+            if (j && j.ok) {
+              showFlash(
+                j.channel_ok
+                  ? 'الصورة اتحفظت مع الطلب ' + id + ' ✅ واتنشرت في قناة الضمان كمان.'
+                  : 'الصورة اتحفظت مع الطلب ' + id + ' ✅ — بس النشر في قناة الضمان مش شغال دلوقتي (البوت مش أدمن في @sgstoree3).',
+                { id: id }
+              );
+              load();
+              return;
+            }
+            if (j && j.error === 'forbidden') { showFlash('المفتاح اللي في اللينك مش صح.', {}); return; }
+            if (j && j.error === 'not-found') { showFlash('الطلب ' + id + ' مش موجود.', {}); return; }
+            showFlash('مقدرناش نرفع الصورة. جرّب تاني.', {});
+          })
+          .catch(function () {
+            proofFile.value = '';
+            showFlash('مفيش نت أو السيرفر مش رادّ. جرّب تاني.', {});
+          });
+      });
+
       // ===== status toggle =====
       listEl.addEventListener('click', function (ev) {
         const btn = ev.target && ev.target.closest ? ev.target.closest('button[data-act]') : null;
         if (!btn) return;
         const id = btn.getAttribute('data-id');
         const act = btn.getAttribute('data-act');
+        if (act === 'proof') {
+          proofTarget = id;
+          proofFile.value = '';
+          proofFile.click();
+          return;
+        }
         const row = orders.filter(function (o) { return o.id === id; })[0] || {};
         if (act === 'done') {
           const ok = window.confirm('متأكد إن طلب ' + id + ' اتحن خلاص؟ صفحة العميل هتقول «تم شحنك».');
