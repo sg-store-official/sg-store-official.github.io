@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SG STORE — شحن شدات وألعاب بالـ ID في مصر، من 25 جنيه</title>
+  <meta name="robots" content="noindex, follow" />
   <meta name="description" content="شحن شدات ببجي UC وجواهر فري فاير وفيفا وبيس فوراً بالـ ID في مصر، من 25 جنيه. ادفع بفودافون كاش، ارفع صورة التحويل مع الطلب، والشحن يبدأ أول ما نتأكد إن التحويل وصل." />
-  <link rel="canonical" href="https://sg-store-official.github.io/" />
-  <meta name="theme-color" content="#090A0F" />
+  <meta name="theme-color" content="#0A1220" />
   <!-- Never let an old copy of this page or its assets win over a fresh one. -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -1421,38 +1421,12 @@
   <meta name="twitter:image:alt" content="SG STORE - شحن شدات ببجي UC والألعاب فوراً بالـ ID" />
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Arabic Esports Typography: Cairo & Tajawal -->
+  <link rel="stylesheet" href="tw.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
-            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#090A0F',
-            slateDark: '#0D1117',
-            cardDark: '#131823',
-            electric: '#00D4FF',
-            babyBlue: '#38BDF8',
-            ucGold: '#F59E0B',
-            ucGoldLight: '#FBBF24',
-          },
-        },
-      },
-    };
-  </script>
+
 
   <style>
     body {
@@ -1558,6 +1532,157 @@
     .sg-game-badge.blue { color: #00D4FF; border-color: rgba(0, 212, 255, .5); background: rgba(0, 212, 255, .18); }
     .sg-game-badge.gold { color: #FBBF24; border-color: rgba(251, 191, 36, .5); background: rgba(251, 191, 36, .16); }
   </style>
+
+  <style>
+    :root{
+      --sg-bg:#0A1220; --sg-bg2:#0C1728; --sg-card:#131F33; --sg-card2:#182741;
+      --sg-line:rgba(255,255,255,.07); --sg-blue:#2F7BFF; --sg-blue2:#5AA2FF;
+      --sg-gold:#FFC24B; --sg-text:#EAF1FF; --sg-mut:#8FA3BE;
+    }
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Cairo','Segoe UI',Tahoma,sans-serif;
+      background:var(--sg-bg);
+      color:var(--sg-text);
+      overflow-x:hidden;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .num-tabular{font-variant-numeric:tabular-nums;}
+
+    /* ---------- top bar ---------- */
+    .sg-top{position:sticky;top:0;z-index:40;background:rgba(10,18,32,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--sg-line);}
+    .sg-top-in{max-width:720px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .sg-brand{display:flex;align-items:center;gap:9px;text-decoration:none;}
+    .sg-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:14px;letter-spacing:-.5px;color:#04101f;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);box-shadow:0 6px 16px -6px rgba(47,123,255,.8);}
+    .sg-brand-txt{display:flex;flex-direction:column;line-height:1.05;}
+    .sg-brand-txt b{font-size:15px;font-weight:900;color:#fff;letter-spacing:.2px;}
+    .sg-brand-txt i{font-style:normal;font-size:10px;font-weight:700;color:var(--sg-mut);margin-top:3px;}
+    .sg-top-actions{display:flex;align-items:center;gap:6px;}
+    .sg-pill{font-size:11.5px;font-weight:900;padding:7px 11px;border-radius:10px;text-decoration:none;border:1px solid transparent;white-space:nowrap;}
+    .sg-pill-wa{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.35);color:#6EE7B7;}
+    .sg-pill-tg{background:rgba(41,158,217,.14);border-color:rgba(41,158,217,.38);color:#7DD3FC;}
+
+    /* ---------- shell ---------- */
+    .sg-main{max-width:720px;margin:0 auto;padding:10px 12px 28px;display:flex;flex-direction:column;gap:14px;}
+
+    /* ---------- hero carousel ---------- */
+    .sg-hero{position:relative;}
+    .sg-hero-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;}
+    .sg-hero-track::-webkit-scrollbar{display:none;}
+    .sg-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;min-height:148px;border-radius:16px;overflow:hidden;border:1px solid var(--sg-line);display:flex;align-items:flex-end;}
+    .sg-slide img.sg-slide-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+    .sg-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,24,.15) 0%,rgba(6,12,24,.55) 45%,rgba(6,12,24,.94) 100%);}
+    .sg-slide-1{background:linear-gradient(120deg,#1b3b7a,#0d1c33 60%);}
+    .sg-slide-2{background:linear-gradient(120deg,#123a52,#0d1c33 60%);}
+    .sg-slide-3{background:linear-gradient(120deg,#3a2a12,#0d1c33 60%);}
+    .sg-slide-txt{position:relative;z-index:2;padding:14px 14px 13px;width:100%;}
+    .sg-slide-pill{display:inline-block;font-size:10.5px;font-weight:900;padding:4px 9px;border-radius:8px;background:rgba(255,194,75,.16);color:var(--sg-gold);border:1px solid rgba(255,194,75,.3);margin-bottom:7px;}
+    .sg-slide-txt h1,.sg-slide-txt h2{font-size:19px;font-weight:900;color:#fff;line-height:1.25;margin:0;}
+    .sg-slide-txt p{font-size:11.5px;font-weight:700;color:#C6D4E8;margin:5px 0 9px;}
+    .sg-slide-btn{font-size:11.5px;font-weight:900;padding:8px 14px;border-radius:10px;border:0;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);color:#fff;cursor:pointer;box-shadow:0 8px 18px -8px rgba(47,123,255,.9);}
+    .sg-dots{display:flex;gap:5px;justify-content:center;margin-top:8px;}
+    .sg-dots span{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);transition:.2s;}
+    .sg-dots span.on{width:16px;background:var(--sg-blue2);}
+
+    /* ---------- section head + chips ---------- */
+    .sg-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;}
+    .sg-sec-head h2{font-size:15px;font-weight:900;color:#fff;margin:0;}
+    .sg-sec-sub{font-size:10.5px;font-weight:700;color:var(--sg-mut);}
+    .sg-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:10px;scrollbar-width:none;}
+    .sg-chips::-webkit-scrollbar{display:none;}
+    .sg-chip{flex:0 0 auto;font-size:11px;font-weight:900;padding:7px 10px;border-radius:9px;background:#101D2F;border:1px solid var(--sg-line);color:#B7C7DD;cursor:pointer;white-space:nowrap;}
+    .sg-chip.on{background:var(--sg-blue);border-color:var(--sg-blue);color:#fff;}
+
+    /* ---------- game grid ---------- */
+    .sg-game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+    .sg-game{background:transparent;border:0;padding:0;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;}
+    .sg-game-art{position:relative;width:100%;aspect-ratio:1/1;border-radius:13px;overflow:hidden;border:1px solid var(--sg-line);background:#101D2F;display:block;}
+    .sg-game-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s;}
+    .sg-game:active .sg-game-art img{transform:scale(1.04);}
+    .sg-game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,20,0) 45%,rgba(4,10,20,.55) 100%);}
+    .sg-game-name{font-size:11.5px;font-weight:900;color:#EAF1FF;line-height:1.2;}
+    .sg-game-price{font-size:10px;font-weight:900;color:var(--sg-gold);}
+    .sg-game.hide{display:none;}
+
+    /* ---------- game screen ---------- */
+    .sg-game-screen{display:flex;flex-direction:column;gap:10px;}
+    .sg-game-screen.hidden{display:none !important;}
+    .sg-gs-top{display:flex;align-items:center;gap:8px;}
+    .sg-back{width:32px;height:32px;border-radius:10px;border:1px solid var(--sg-line);background:#101D2F;color:#fff;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:2px;}
+    .sg-gs-title{display:flex;align-items:center;gap:7px;}
+    .sg-gs-title b{font-size:15px;font-weight:900;color:#fff;}
+    .sg-verified{font-size:9.5px;font-weight:900;padding:3px 6px;border-radius:6px;background:rgba(47,123,255,.16);color:#8CC0FF;border:1px solid rgba(47,123,255,.35);}
+    .sg-gs-hero{position:relative;height:104px;border-radius:14px;overflow:hidden;border:1px solid var(--sg-line);}
+    .sg-gs-hero img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;}
+    .sg-gs-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,24,.1),rgba(6,12,24,.9));}
+    .sg-gs-hero span{position:absolute;z-index:2;inset-inline-start:12px;bottom:10px;font-size:11px;font-weight:900;color:#DCE9FF;background:rgba(6,12,24,.55);border:1px solid var(--sg-line);padding:4px 8px;border-radius:7px;}
+    .sg-idbar{display:flex;align-items:center;gap:8px;background:rgba(47,123,255,.1);border:1px solid rgba(47,123,255,.28);border-radius:11px;padding:8px 10px;font-size:11px;font-weight:700;color:#BBD3F2;line-height:1.35;}
+    .sg-idbar-ic{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#fff;background:var(--sg-blue);border-radius:6px;padding:3px 6px;}
+    .sg-old-link{display:block;text-align:center;padding:16px 0 8px;}
+    .sg-old-link a{font-size:10.5px;font-weight:700;color:#63799A;text-decoration:none;border-bottom:1px dotted #3A4B63;padding-bottom:1px;}
+    .sg-gs-note{font-size:10.5px;font-weight:700;color:var(--sg-mut);padding:0 2px;line-height:1.45;text-align:right;}
+    .sg-pkg-group{font-size:13px;font-weight:900;color:#fff;margin:16px 2px 7px;padding-right:9px;border-right:3px solid var(--sg-blue);scroll-margin-top:64px;line-height:1.3;}
+
+    /* ---------- game tabs + duration filter ---------- */
+    .sg-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--sg-line);margin-top:2px;}
+    .sg-tabs::-webkit-scrollbar{display:none;}
+    .sg-tabs[hidden]{display:none;}
+    .sg-tab{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:9px 11px 8px;font-size:12.5px;font-weight:900;color:#8FA6C4;cursor:pointer;white-space:nowrap;letter-spacing:.2px;font-family:inherit;}
+    .sg-tab.on{color:#fff;border-bottom-color:var(--sg-blue);}
+    .sg-durs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0;}
+    .sg-durs::-webkit-scrollbar{display:none;}
+    .sg-durs[hidden]{display:none;}
+    .sg-dur{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:20px;border:1px solid var(--sg-line);background:#101D2F;color:#B9C9DE;cursor:pointer;white-space:nowrap;font-family:inherit;}
+    .sg-dur.on{background:rgba(47,123,255,.18);border-color:var(--sg-blue);color:#fff;}
+    .sg-empty{font-size:11.5px;font-weight:700;color:var(--sg-mut);padding:14px 2px;text-align:center;}
+
+    /* ---------- package cards ---------- */
+    .sg-pkg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+    .sg-sub-grid{display:flex;flex-direction:column;gap:9px;}
+    .sg-pkg{position:relative;background:linear-gradient(180deg,#16253C,#111C2E);border:1px solid var(--sg-line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
+    .sg-pkg.vip{border-color:rgba(255,194,75,.35);background:linear-gradient(180deg,#2A2313,#141B2A);}
+    .sg-pkg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+    .sg-pkg-corners{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto;}
+    .sg-pkg-tag{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .sg-pkg.vip .sg-pkg-tag{background:rgba(255,194,75,.16);color:var(--sg-gold);border-color:rgba(255,194,75,.34);}
+    .sg-pkg-value{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(43,196,120,.14);color:#7BE0A8;border:1px solid rgba(43,196,120,.3);white-space:nowrap;}
+    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;}
+    .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);font-size:14px;}
+    /* البونص في سطر مستقل تحت المقدار، عشان سطر المقدار ما يتكسرش في نص الكارت */
+    .sg-pkg-amt em.sg-amt-bonus{display:block;margin-top:3px;font-size:13px;}
+    .sg-pkg-amt small{font-size:10px;font-weight:900;color:#9CC6FF;letter-spacing:0;}
+    .sg-amt-txt{font-size:13px;font-weight:900;display:inline-block;line-height:1.25;}
+    .sg-pkg-sub{font-size:9.5px;font-weight:700;color:#A9BCD6;text-align:right;line-height:1.35;}
+    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;}
+    .sg-pkg-total b{color:#fff;font-weight:900;}
+    .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1.1;text-align:right;margin-top:auto;}
+    .sg-pkg-price small{font-size:9.5px;font-weight:900;color:#B9C9DE;}
+    .sg-buy{width:100%;font-size:12.5px;font-weight:800;padding:9px 6px;letter-spacing:0;border-radius:9px;border:0;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);color:#fff;cursor:pointer;white-space:nowrap;font-family:inherit;}
+    .sg-pkg.vip .sg-buy{background:linear-gradient(135deg,#FFD166,#F5A524);color:#221703;}
+    .sg-desc-btn{background:none;border:0;border-top:1px solid var(--sg-line);margin-top:2px;padding:7px 0 1px;color:#8CC0FF;font-size:10.5px;font-weight:800;cursor:pointer;text-align:right;font-family:inherit;display:flex;align-items:center;justify-content:flex-start;gap:5px;width:100%;}
+    .sg-caret{font-size:9px;color:#6E86A6;}
+    .sg-desc{font-size:11px;line-height:1.9;color:#B4C6DC;background:rgba(47,123,255,.07);border:1px solid rgba(47,123,255,.18);border-radius:9px;padding:9px 10px;text-align:right;direction:rtl;unicode-bidi:plaintext;letter-spacing:0;word-break:normal;overflow-wrap:normal;}
+    /* subscription cards: full width, like the official ones */
+    .sg-subcard{gap:5px;padding:11px 11px 10px;}
+    .sg-sub-dur{font-size:16px;font-weight:900;color:#fff;line-height:1.15;text-align:right;}
+    .sg-sub-plan{display:block;font-size:9.5px;font-weight:800;color:#8CC0FF;margin-top:2px;}
+    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;}
+    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;}
+    .sg-daily-lbl{color:#7FA6D6;}
+    /* الوحدة المعزولة: الاتجاه عربي صريح ف الرقم ييجي على اليمين، والعزل يمنع الـ bidi يقلب ترتيب القيم */
+    .sg-u{unicode-bidi:isolate;direction:rtl;white-space:nowrap;}
+    .sg-sub-foot{display:flex;align-items:center;gap:9px;margin-top:6px;padding-top:8px;border-top:1px solid var(--sg-line);}
+    .sg-sub-foot .sg-pkg-price{margin-top:0;font-size:17px;flex:0 0 auto;}
+    .sg-sub-foot .sg-buy{width:auto;flex:1 1 auto;}
+
+    /* keep the old sections in the same rhythm */
+    #sgHowTo,#sgWarranty{border-radius:14px !important;}
+
+    @media (min-width:560px){
+      .sg-game-grid{grid-template-columns:repeat(4,1fr);}
+      .sg-pkg-grid{grid-template-columns:repeat(3,1fr);}
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
 
@@ -1575,170 +1700,106 @@
   </div>
 
   <!-- Header / Navbar -->
-  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-electric to-blue-600 p-[2px] shadow-lg shadow-electric/25">
-          <div class="w-full h-full rounded-[14px] bg-slateDark flex items-center justify-center">
-            <span class="font-black text-xl sm:text-2xl tracking-tighter bg-gradient-to-l from-electric to-babyBlue bg-clip-text text-transparent">
-              SG
-            </span>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-electric transition">
-              SG STORE
-            </span>
-            <span class="px-2 py-0.5 rounded-md bg-electric/15 border border-electric/30 text-electric text-[10px] sm:text-xs font-black">
-              OFFICIAL
-            </span>
-          </div>
-          <p class="text-[11px] sm:text-xs font-bold text-slate-400">
-            شحن فوري وآمن لجميع الألعاب العالمية
-          </p>
-        </div>
+  <header class="sg-top">
+    <div class="sg-top-in">
+      <a href="#top" class="sg-brand" aria-label="SG STORE">
+        <span class="sg-logo">SG</span>
+        <span class="sg-brand-txt"><b>SG STORE</b><i>شحن ألعاب بالـ ID</i></span>
       </a>
-
-
-      <div class="flex flex-col gap-1 w-[132px] sm:w-[160px] shrink-0">
-        <a
-          href="https://wa.me/SG_STORE_X"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="h-[30px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[12px] flex items-center justify-center gap-1.5 transition"
-          title="استفسار على واتساب"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          <span>استفسار</span>
-        </a>
-        <a
-          href="https://t.me/SG_STORE_1"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="h-[30px] rounded-xl bg-[#229ED9] hover:bg-[#1E8FC4] text-white font-black text-[12px] flex items-center justify-center gap-1.5 transition"
-          title="تيليجرام @SG_STORE_1"
-        >
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true"><path d="M21.94 4.3 18.6 20.1c-.25 1.1-.9 1.38-1.83.86l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.13 9.35-8.45c.41-.36-.09-.56-.63-.2L6.9 12.9l-4.97-1.55c-1.08-.34-1.1-1.08.23-1.6l19.4-7.48c.9-.33 1.68.2 1.38 2.03z"/></svg>
-          <span>تيليجرام</span>
-        </a>
-        <a
-          href="https://t.me/sgstoree3"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="h-[30px] w-full rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-black text-[11.5px] flex items-center justify-center gap-1.5 transition"
-        >
-          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-          </svg>
-          <span>قناة الضمانات</span>
-        </a>
+      <div class="sg-top-actions">
+        <a class="sg-pill sg-pill-wa" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">استفسار</a>
+        <a class="sg-pill sg-pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+  <main id="top" class="sg-main">
 
-    <!-- Hero & Active Purchase Gift Event Banner -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slateDark via-[#101829] to-obsidian border border-electric/30 p-6 sm:p-9 shadow-2xl">
-      <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-electric/15 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
-
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <!-- حالة الحدث شغال -->
-          <div id="heroEventCopy" class="space-y-4">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-black">
-              <span>🔥 عرض لفترة محدودة</span>
-              <span class="text-slate-400">•</span>
-              <span id="eventPillDate">ينتهي يوم 1/1</span>
-            </div>
-
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-              حدث هدايا الشراء رجع تاني!
-              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
-                دلوقتي بتاخد شدات أكتر بكتير من الأول
-              </span>
-            </h1>
-
-            <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
-              للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span id="eventParaDate" class="text-amber-300 font-black">1/1</span>.
-              اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> بأقوى الأسعار في مصر، ومتاح شحن فري فاير، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
-            </p>
-
-            <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-3.5 sm:p-4 flex items-start gap-3">
-              <span class="text-xl shrink-0">⚠️</span>
-              <p class="text-xs sm:text-sm font-black text-amber-200 leading-relaxed">
-                ملحوظة مهمة: بتستلم الشدات الأساسية فوراً، وبتستلم <span class="underline decoration-amber-400">الزيادة الإضافية (+)</span> من داخل اللعبة من <span class="text-white">حدث هدايا الشراء</span>.
-              </p>
-            </div>
+<div id="homeScreen">
+    <section class="sg-hero" aria-label="عروض SG STORE">
+      <div class="sg-hero-track" id="heroTrack">
+        <article class="sg-slide sg-slide-1">
+          <img class="sg-slide-art" src="/assets/art/pubg.webp" alt="" aria-hidden="true" />
+          <div class="sg-slide-txt">
+            <span class="sg-slide-pill">عرض الشدات · لحد 1/1</span>
+            <h2>60 + 60 UC بـ 65 جنيه</h2>
+            <p>الـ 60 الزيادة بتستلمها من حدث هدايا الشراء جوه اللعبة</p>
+            <button type="button" class="sg-slide-btn" onclick="openGame('pubg')">اشحن ببجي</button>
           </div>
-
-          <!-- حالة الحدث خلص: شدات أساسية بس -->
-          <div id="heroBaseCopy" class="space-y-4 hidden">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric/15 border border-electric/40 text-electric text-xs sm:text-sm font-black">
-              <span>⚡ شحن فوري بالـ ID</span>
-            </div>
-
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-              اشحن شدات ببجي العالمية UC
-              <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
-                بأرخص سعر في مصر
-              </span>
-            </h1>
-
-            <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
-              اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> واستلم الشدات الأساسية فوراً، ومتاح شحن فري فاير، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
-            </p>
+        </article>
+        <article class="sg-slide sg-slide-2">
+          <img class="sg-slide-art" src="/assets/art/freefire.webp" alt="" aria-hidden="true" />
+          <div class="sg-slide-txt">
+            <span class="sg-slide-pill">شحن بالـ ID</span>
+            <h2>باقات فري فاير وفيفا وبيس</h2>
+            <p>تختار الباقة، تكتب الـ ID، وتدفع فودافون كاش</p>
+            <button type="button" class="sg-slide-btn" onclick="document.getElementById('gamesSection').scrollIntoView({behavior:'smooth'})">اختار لعبتك</button>
           </div>
-        </div>
-
-        <div class="lg:col-span-4 space-y-4">
-          <div id="eventCountdownCard" class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 sm:p-5 text-center space-y-3">
-            <div id="eventCountdownLabel" class="text-xs font-black text-electric uppercase tracking-wider">
-              الوقت المتبقي على انتهاء الحدث (1/1)
-            </div>
-            <div id="countdownGrid" dir="ltr" class="grid grid-cols-4 gap-2 num-tabular">
-              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdDays" class="text-xl sm:text-2xl font-black text-white">00</div>
-                <div class="text-[10px] font-bold text-slate-400">يوم</div>
-              </div>
-              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdHours" class="text-xl sm:text-2xl font-black text-electric">00</div>
-                <div class="text-[10px] font-bold text-slate-400">ساعة</div>
-              </div>
-              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdMinutes" class="text-xl sm:text-2xl font-black text-white">00</div>
-                <div class="text-[10px] font-bold text-slate-400">دقيقة</div>
-              </div>
-              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdSeconds" class="text-xl sm:text-2xl font-black text-amber-400">00</div>
-                <div class="text-[10px] font-bold text-slate-400">ثانية</div>
-              </div>
-            </div>
+        </article>
+        <article class="sg-slide sg-slide-3">
+          <img class="sg-slide-art" src="/assets/art/growth.webp" alt="" aria-hidden="true" />
+          <div class="sg-slide-txt">
+            <span class="sg-slide-pill">ضمان موثّق</span>
+            <h2>كل طلب بيتنشر إثباته</h2>
+            <p>صور الشحن بتتنشر في قناة الضمانات بعد كل طلب</p>
+            <a class="sg-slide-btn" href="https://t.me/sgstoree3" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;">قناة الضمانات</a>
           </div>
-
-          <div class="rounded-2xl bg-gradient-to-l from-electric/10 to-slateDark border border-electric/30 p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-extrabold text-slate-400">فودافون كاش<span class="sg-instapay-only"> / انستاباي</span></div>
-              <div dir="ltr" class="text-lg sm:text-xl font-black text-white num-tabular tracking-wide">
-                01033511989
-              </div>
-            </div>
-            <button
-              type="button"
-              onclick="copyCashNumber('تم نسخ رقم التحويل (01033511989) بنجاح!')"
-              class="px-3.5 py-2.5 rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-xs sm:text-sm transition cursor-pointer shrink-0 shadow-md shadow-electric/20"
-            >
-              نسخ الرقم
-            </button>
-          </div>
-        </div>
+        </article>
+      </div>
+      <div class="sg-dots" id="heroDots"><span class="on"></span><span></span><span></span></div>
+    </section>
+    <section class="sg-sec" id="gamesSection" aria-label="الألعاب المتاحة">
+      <div class="sg-sec-head">
+        <h2>كل الألعاب</h2>
+        <span class="sg-sec-sub">اختار اللعبة واشحن بالـ ID</span>
+      </div>
+      <div class="sg-chips" id="gameChips">
+        <button type="button" class="sg-chip on" data-cat="all" onclick="sgFilterGames('all',this)">جميع الألعاب</button>
+        <button type="button" class="sg-chip" data-cat="pubg" onclick="sgFilterGames('pubg',this)">ببجي</button>
+        <button type="button" class="sg-chip" data-cat="freefire" onclick="sgFilterGames('freefire',this)">فري فاير</button>
+        <button type="button" class="sg-chip" data-cat="fifa" onclick="sgFilterGames('fifa',this)">فيفا</button>
+        <button type="button" class="sg-chip" data-cat="pes" onclick="sgFilterGames('pes',this)">بيس</button>
+      </div>
+      <div class="sg-game-grid" id="gameGrid">
+        <button type="button" class="sg-game" data-cat="pubg" onclick="openGame('pubg')">
+          <span class="sg-game-art"><img src="/assets/art/pubg.webp" alt="ببجي موبايل" loading="lazy" width="160" height="160" /></span>
+          <span class="sg-game-name">ببجي موبايل</span>
+          <span class="sg-game-price" data-start="pubg">تبدأ من 65 ج.م</span>
+        </button>
+        <button type="button" class="sg-game" data-cat="freefire" onclick="openGame('freefire')">
+          <span class="sg-game-art"><img src="/assets/art/freefire.webp" alt="فري فاير" loading="lazy" width="160" height="160" /></span>
+          <span class="sg-game-name">فري فاير</span>
+          <span class="sg-game-price" data-start="freefire">تبدأ من 30 ج.م</span>
+        </button>
+        <button type="button" class="sg-game" data-cat="fifa" onclick="openGame('fifa')">
+          <span class="sg-game-art"><img src="/assets/art/fifa.webp" alt="فيفا موبايل" loading="lazy" width="160" height="160" /></span>
+          <span class="sg-game-name">فيفا FC</span>
+          <span class="sg-game-price" data-start="fifa">تبدأ من 25 ج.م</span>
+        </button>
+        <button type="button" class="sg-game" data-cat="pes" onclick="openGame('pes')">
+          <span class="sg-game-art"><img src="/assets/art/pes.webp" alt="بيس eFootball" loading="lazy" width="160" height="160" /></span>
+          <span class="sg-game-name">بيس كوينز</span>
+          <span class="sg-game-price" data-start="pes">تبدأ من 60 ج.م</span>
+        </button>
       </div>
     </section>
-
-    <!-- ===== إزاي تشحن في ٣ خطوات ===== -->
+    </div>
+    <section id="gameScreen" class="sg-game-screen hidden" aria-label="باقات اللعبة">
+      <div class="sg-gs-top">
+        <button type="button" class="sg-back" onclick="closeGame()" aria-label="رجوع"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="sg-gs-title"><b id="gsName">ببجي موبايل</b><span class="sg-verified">رسمي ✓</span></div>
+      </div>
+      <div class="sg-gs-hero">
+        <img id="gsArt" src="/assets/art/pubg.webp" alt="" />
+        <span id="gsTag">UC</span>
+      </div>
+      <div class="sg-idbar"><span class="sg-idbar-ic">ID</span><span>الشحن بالـ ID — بتكتبه في فورم الطلب بعد ما تختار الباقة</span></div>
+      <div class="sg-gs-note" id="gsNote"></div>
+      <div class="sg-tabs" id="gameTabs" hidden role="tablist" aria-label="أقسام اللعبة"></div>
+      <div class="sg-durs" id="gameDur" hidden aria-label="المدة"></div>
+      <div id="pkgWrap"></div>
+    </section>
     <section id="sgHowTo" aria-label="إزاي تشحن في ٣ خطوات" class="rounded-3xl bg-slateDark border border-electric/25 p-5 sm:p-7 space-y-4 shadow-xl">
       <h2 class="text-lg sm:text-2xl font-black text-white">إزاي تشحن في ٣ خطوات</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1785,383 +1846,6 @@
     </section>
 
     <!-- Supported Games Strip -->
-    <section aria-label="الألعاب المتاحة للشحن" class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm sm:text-base font-black text-slate-300 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-electric"></span>
-          الألعاب المتاح شحنها في المتجر
-        </h2>
-        <span class="text-xs font-bold text-slate-400">اختر اللعبة أو الباقة بالأسفل</span>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="switchTab('pubg')" class="game-pill group rounded-2xl bg-slateDark border border-electric/50 text-right hover:border-electric transition cursor-pointer overflow-hidden">
-          <span class="sg-game-art">
-            <img src="assets/art/pubg.webp" alt="PUBG Mobile" width="256" height="256" loading="lazy" decoding="async" />
-            <span class="sg-game-badge blue">ID شحن</span>
-          </span>
-          <span class="block px-1.5 py-1.5">
-            <span class="block text-[11px] font-black text-white leading-tight group-hover:text-electric transition">ببجي العالمية</span>
-            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">PUBG Mobile</span>
-          </span>
-        </button>
-        <button type="button" onclick="switchTab('freefire', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
-          <span class="sg-game-art">
-            <img src="assets/art/freefire.webp" alt="Free Fire" width="256" height="256" loading="lazy" decoding="async" />
-            <span class="sg-game-badge ">جواهر</span>
-          </span>
-          <span class="block px-1.5 py-1.5">
-            <span class="block text-[11px] font-black text-white leading-tight group-hover:text-electric transition">فري فاير</span>
-            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">Free Fire</span>
-          </span>
-        </button>
-        <button type="button" onclick="switchTab('fifa', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
-          <span class="sg-game-art">
-            <img src="assets/art/fifa.webp" alt="EA SPORTS FC Mobile" width="256" height="256" loading="lazy" decoding="async" />
-            <span class="sg-game-badge ">FC Points</span>
-          </span>
-          <span class="block px-1.5 py-1.5">
-            <span class="block text-[11px] font-black text-white leading-tight group-hover:text-electric transition">فيفا</span>
-            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">FIFA / FC</span>
-          </span>
-        </button>
-        <button type="button" onclick="switchTab('pes', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 text-right hover:border-electric transition cursor-pointer overflow-hidden">
-          <span class="sg-game-art">
-            <img src="assets/art/pes.webp" alt="eFootball" width="256" height="256" loading="lazy" decoding="async" />
-            <span class="sg-game-badge ">كوينز</span>
-          </span>
-          <span class="block px-1.5 py-1.5">
-            <span class="block text-[11px] font-black text-white leading-tight group-hover:text-electric transition">بيس</span>
-            <span class="block text-[9px] font-bold text-slate-400 leading-tight mt-0.5">eFootball PES</span>
-          </span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Category Tabs & Search/Filter Bar -->
-    <section id="storeSection" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slateDark/90 border border-slate-800 p-3 sm:p-4 rounded-3xl">
-        <div role="tablist" class="flex gap-2 w-full md:w-auto flex-1 overflow-x-auto pb-1">
-          <button
-            id="tabBtn-pubg"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            onclick="switchTab('pubg')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-electric text-obsidian font-black text-xs sm:text-sm shadow-lg shadow-electric/20 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🆔</span>
-            <span>ببجي UC</span>
-          </button>
-<button
-            id="tabBtn-growth"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('growth')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🌟</span>
-            <span>حزم ازدهار ID</span>
-          </button>
-<button
-            id="tabBtn-popularity"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('popularity')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🔥</span>
-            <span>شعبية وجحفلة</span>
-          </button>
-
-          <button
-            id="tabBtn-freefire"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('freefire')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>💎</span>
-            <span>فري فاير</span>
-          </button>
-
-          <button
-            id="tabBtn-fifa"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('fifa')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>⚽</span>
-            <span>فيفا FC</span>
-          </button>
-
-          
-          
-          <button
-            id="tabBtn-pes"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('pes')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🏆</span>
-            <span>بيس Coins</span>
-          </button>
-
-          <button
-            id="tabBtn-other"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            onclick="switchTab('other')"
-            class="tab-btn shrink-0 whitespace-nowrap px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>🎮</span>
-            <span>ألعاب أخرى</span>
-          </button>
-        </div>
-
-        <div id="pubgSearchWrapper" class="w-full md:w-64 shrink-0">
-          <div class="relative">
-            <input
-              id="ucSearchInput"
-              type="text"
-              oninput="renderPubgPackages()"
-              placeholder="ابحث بالكمية أو السعر..."
-              class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3 text-sm font-bold text-white placeholder-slate-500 transition"
-            />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 1: PUBG Mobile Global UC Packages -->
-      <div id="tabPanel-pubg" class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              <span>أسعار شحن ببجي العالمية 🆔</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">17 باقة</span>
-            </h2>
-            <p id="pubgTabSubtitle" class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-              الشحن عن طريق الـ ID فقط — الزيادة تُستلم من حدث هدايا الشراء داخل اللعبة
-            </p>
-          </div>
-          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
-            الأسعار بالجنيه المصري (L.E)
-          </span>
-        </div>
-
-        <div id="pubgPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- TAB 2: Popularity & Jahfala Buying -->
-      <div id="tabPanel-popularity" class="hidden space-y-6">
-        <div class="rounded-3xl bg-gradient-to-l from-amber-500/15 via-slateDark to-cardDark border border-amber-400/35 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black">
-              <span>🖱️ شراء الشعبية والجحفلة</span>
-              <span>•</span>
-              <span>الناس تبيع و SG STORE يشتري</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-white">
-              بيع شعبيتك أو الجحفلة واستلم كاش أو شدات UC فوراً 💯
-            </h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed">
-              لو معاك شعبية أو جحفلة وعايز تبيعها، اختار الباقة المناسبة وحدد الكمية، واختار طريقة الاستلام: لو فلوس اكتب رقم الكاش بس، ولو شدات UC اكتب الـ ID فقط.
-            </p>
-          </div>
-          <span class="px-3.5 py-2 rounded-2xl bg-obsidian/90 border border-amber-400/30 text-amber-300 text-xs font-black shrink-0">
-            شروط الحساب: ليفل فوق 45 💯
-          </span>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-lg sm:text-xl font-black text-white">
-              🖱️ أسعار شراء الشعبية (ليفل فوق 45) 💯
-            </h3>
-            <span class="text-xs font-black text-emerald-300">استلام كاش / شدات</span>
-          </div>
-          <div id="popCashGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-lg sm:text-xl font-black text-amber-300">
-              🔽 الجحفله 🔽
-            </h3>
-            <span class="text-xs font-black text-amber-300">كروت وهيلي</span>
-          </div>
-          <div id="popJahfalaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-lg sm:text-xl font-black text-electric">
-              🔽 اليواسي (شراء الشعبية والجحفلة مقابل UC) 🔽
-            </h3>
-            <span class="text-xs font-black text-electric">استلام شدات UC</span>
-          </div>
-          <div id="popUcGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: Growth Packs (ID) & Repeatable Gems -->
-      <div id="tabPanel-growth" class="hidden space-y-5">
-        <div class="px-1">
-          <h2 class="text-xl sm:text-2xl font-black text-white">
-            شحن حزم الازدهار (ID) والكريستال 💎
-          </h2>
-          <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-            حزم الازدهار تُشحن بالـ ID مباشرة، والكريستال متاح تكراره بأي كمية
-          </p>
-        </div>
-
-        <div id="growthPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- TAB: Free Fire Alone -->
-      <div id="tabPanel-freefire" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              <span>أسعار شحن جواهر فري فاير 💎</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">8 باقات</span>
-            </h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-              اختر باقة الجواهر واكتب الـ ID بتاعك في فري فاير لإرسال الطلب فوراً
-            </p>
-          </div>
-          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
-            الأسعار بالجنيه المصري (L.E)
-          </span>
-        </div>
-
-        <div id="freeFirePackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- TAB: FIFA Alone -->
-      <div id="tabPanel-fifa" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              <span>أسعار شحن فيفا (FC Points) ⚽</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">9 باقات</span>
-            </h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-              اختر باقة النقاط واكتب بيانات حسابك لإرسال طلب الشحن فوراً
-            </p>
-          </div>
-          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
-            الأسعار بالجنيه المصري (L.E)
-          </span>
-        </div>
-
-        <div id="fifaPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- TAB: eFootball PES Alone -->
-      <div id="tabPanel-pes" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-              <span>أسعار شحن بيس (eFootball Coins) 🏆</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">10 باقات</span>
-            </h2>
-            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
-              اختر باقة الكوينز واكتب بيانات حسابك في بيس لإرسال طلب الشحن فوراً
-            </p>
-          </div>
-          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
-            الأسعار بالجنيه المصري (L.E)
-          </span>
-        </div>
-
-        <div id="pesPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- TAB: Other Games Alone -->
-      <div id="tabPanel-other" class="hidden">
-        <div class="rounded-3xl bg-slateDark border border-slate-800 p-6 sm:p-8 max-w-3xl mx-auto space-y-6 shadow-xl">
-          <div class="space-y-2">
-            <span class="inline-block px-3 py-1 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-black">
-              شحن جميع الألعاب
-            </span>
-            <h2 class="text-xl sm:text-3xl font-black text-white">
-              اطلب شحن لأي لعبة تانية بأفضل سعر
-            </h2>
-            <p class="text-sm font-bold text-slate-400 leading-relaxed">
-              متاح شحن فري فاير، فيفا، بيس، وموبايل ليجند. اختر اللعبة واكتب الباقة أو الكمية المطلوبة وهنرد عليك فوراً بالسعر.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="customGameSelect" class="block text-sm font-black text-slate-200 mb-2">
-                اختر اللعبة
-              </label>
-              <select
-                id="customGameSelect"
-                class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-black text-white"
-              >
-                <option value="فري فاير (Free Fire)">فري فاير (Free Fire)</option>
-                <option value="فيفا موبايل (EA SPORTS FC / FIFA)">فيفا موبايل (EA SPORTS FC / FIFA)</option>
-                <option value="بيس إي فوتبول (eFootball PES)">بيس إي فوتبول (eFootball PES)</option>
-                <option value="موبايل ليجند (Mobile Legends)">موبايل ليجند (Mobile Legends)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="customGamePackInput" class="block text-sm font-black text-slate-200 mb-2">
-                الباقة أو الكمية المطلوبة
-              </label>
-              <input
-                id="customGamePackInput"
-                type="text"
-                placeholder="مثال: 520 جوهرة / 1000 كوينز..."
-                class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-bold text-white placeholder-slate-500"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label for="customGamePlayerId" class="block text-sm font-black text-slate-200 mb-2">
-              الـ ID الخاص بحسابك في اللعبة (اختياري للاستفسار)
-            </label>
-            <input
-              id="customGamePlayerId"
-              type="tel"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              dir="ltr"
-              placeholder="Player ID / Tag"
-              class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-black text-white placeholder-slate-500 text-right"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 gap-3 pt-2">
-            <button
-              type="button"
-              onclick="submitCustomGameOrder()"
-              class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>استفسار / طلب لعبة تانية</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== شريط الثقة ===== -->
     <section aria-label="ليه تشحن من SG STORE" class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <div class="rounded-2xl bg-slateDark border border-emerald-500/30 p-3 text-center">
         <div class="text-lg">🛡️</div>
@@ -2441,10 +2125,10 @@
       <nav aria-label="صفحات الألعاب" class="border-t border-slate-800 pt-5">
         <p class="text-xs font-black text-slate-400 mb-2">صفحات الألعاب بالأسعار وطريقة الدفع:</p>
         <div class="flex flex-wrap gap-2 text-xs font-black">
-          <a href="/pubg.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن شدات ببجي بفودافون كاش</a>
-          <a href="/free-fire.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن جواهر فري فاير</a>
-          <a href="/fifa.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن فيفا FC Points</a>
-          <a href="/pes.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن بيس كوينز</a>
+          <a href="pubg.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن شدات ببجي بفودافون كاش</a>
+          <a href="free-fire.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن جواهر فري فاير</a>
+          <a href="fifa.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن فيفا FC Points</a>
+          <a href="pes.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">شحن بيس كوينز</a>
         </div>
       </nav>
 
@@ -2487,6 +2171,7 @@
       </div>
     </div>
   <p class="text-[13px] font-normal text-slate-400 mt-4 text-center" dir="ltr">Designed &amp; developed by Sohail</p>
+<div class="sg-old-link"><a href="/classic/">النسخة القديمة من الموقع</a></div>
 </footer>
 
   <!-- Interactive Checkout / Order Modal -->
@@ -4564,25 +4249,415 @@
   
   <script src="assets/reviews.js?v=73" defer></script>
   <script src="assets/support.js?v=73" defer></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=73').then((reg) => {
-          try { reg.update(); } catch (e) {}
-        }).catch(() => {});
-        // أول ما النسخة الجديدة تاخد الصفحة، نعمل ريفريش مرة واحدة بس عشان
-        // الزائر يشوف آخر نسخة من غير ما يمسح الكاش بإيده.
-        let sgReloading = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (sgReloading) return;
-          if (sessionStorage.getItem('sgSwReloaded') === '1') return;
-          sgReloading = true;
-          try { sessionStorage.setItem('sgSwReloaded', '1'); } catch (e) {}
-          location.reload();
+<script>
+  // ===== preview home: games grid, game tabs, package screens =====
+  var SG_GAME_META = {
+    pubg:       { name: 'ببجي موبايل', art: '/assets/art/pubg.webp',  tag: 'UC',     note: '' },
+    freefire:   { name: 'فري فاير',    art: '/assets/art/freefire.webp', tag: 'جواهر', note: 'الشحن بالـ ID — الجواهر بتوصل على حسابك بعد تأكيد التحويل.' },
+    fifa:       { name: 'فيفا FC',     art: '/assets/art/fifa.webp',   tag: 'FC Points', note: 'الشحن بالـ ID — اكتب رقم الـ ID بتاع حسابك في اللعبة.' },
+    pes:        { name: 'بيس كوينز',   art: '/assets/art/pes.webp',    tag: 'كوينز',  note: 'الشحن بالـ ID — اكتب رقم الـ ID بتاع حسابك في اللعبة.' },
+    growth:     { name: 'حزم الازدهار', art: '/assets/art/growth.webp', tag: 'ID',    note: 'حزم الازدهار بتتشحن بالـ ID على طول.' },
+    popularity: { name: 'بيع شعبية وجحفلة', art: '/assets/art/popularity.webp', tag: 'بنشتري منك', note: 'بتبيع شعبية أو جحفلة لـ SG STORE — ليفل الحساب فوق 45.' }
+  };
+
+  // الأقسام اللي جوه كل لعبة
+  var SG_TABS = {
+    pubg: [
+      { k: 'uc',        label: 'UC' },
+      { k: 'prime',     label: 'PRIME' },
+      { k: 'primeplus', label: 'PRIME PLUS' },
+      { k: 'growth',    label: 'الازدهار' },
+      { k: 'popularity', label: 'شعبية' }
+    ]
+  };
+
+  var SG_DURS = [
+    { k: 'all', label: 'الكل' },
+    { k: '1',   label: 'شهر' },
+    { k: '3',   label: 'ربع سنوي' },
+    { k: '6',   label: 'نصف سنوي' },
+    { k: '12',  label: 'سنة' }
+  ];
+
+  // ببجي برايم — أسعاره + مزاياه
+  var PUBG_PRIME = [
+    { id: 'prime-1m', months: 1, label: 'شهر واحد', price: 55, tag: '',
+      bonus: ['60 UC', 'عناصر بـ 150 UC'], value: 210, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+    { id: 'prime-3m', months: 3, label: '3 شهور', price: 165, tag: 'الأكثر طلباً',
+      bonus: ['180 UC', 'عناصر بـ 450 UC'], value: 630, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+    { id: 'prime-6m', months: 6, label: '6 شهور', price: 335, tag: '',
+      bonus: ['360 UC', 'عناصر بـ 900 UC'], value: 1260, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' },
+    { id: 'prime-12m', months: 12, label: '12 شهر', price: 670, tag: '', vip: true,
+      bonus: ['720 UC', 'عناصر بـ 1800 UC'], value: 2520, daily: ['3 UC', '5 RP'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه عناصر BP.' }
+  ];
+
+  // برايم بلس
+  var PUBG_PRIME_PLUS = [
+    { id: 'primeplus-1m', months: 1, label: 'شهر واحد', price: 560, tag: '',
+      bonus: ['660 UC', '300 RP', 'عناصر بـ 1440 UC'], value: 2100, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+    { id: 'primeplus-3m', months: 3, label: '3 شهور', price: 1680, tag: 'الأكثر طلباً',
+      bonus: ['1980 UC', '900 RP', 'عناصر بـ 4320 UC'], value: 6300, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+    { id: 'primeplus-6m', months: 6, label: '6 شهور', price: 3360, tag: '',
+      bonus: ['3960 UC', '1800 RP', 'عناصر بـ 8640 UC'], value: 12600, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' },
+    { id: 'primeplus-12m', months: 12, label: '12 شهر', price: 6720, tag: '', vip: true,
+      bonus: ['7920 UC', '3600 RP', 'عناصر بـ 17280 UC'], value: 25200, daily: ['8 UC', '10 RP', '50 G'],
+      desc: 'الاشتراك بيتفعّل على الـ ID اللي هتكتبه في الطلب. اللي بتاخده أول ما يتفعّل بيوصلك في صندوق البريد جوه اللعبة، والمكافآت اليومية بتطالب بيها كل يوم من العروض الخاصة ← الاشتراكات. ومعاه كمان عناصر BP وخصم في المتجر وصندوق ولبس.' }
+  ];
+
+  var sgCurrentGame = null;
+  var sgTab = 'uc';
+  var sgDur = 'all';
+
+  function openPrimeOrderModal(pkgId) {
+    var all = PUBG_PRIME.concat(PUBG_PRIME_PLUS);
+    var p = null;
+    for (var i = 0; i < all.length; i++) if (all[i].id === pkgId) { p = all[i]; break; }
+    if (!p) return;
+    checkoutState.mode = 'buy';
+    checkoutState.paymentMethod = 'vodafone';
+    checkoutState.item = {
+      badge: p.months === 12 ? '12 شهر' : (p.label),
+      title: p.plan || (p.id.indexOf('primeplus') === 0 ? 'اشتراك برايم بلس' : 'اشتراك ببجي برايم'),
+      subtitle: 'اشتراك بيتفعل على الـ ID — مش شدات',
+      unitPrice: p.price,
+      unitSuffix: 'L.E',
+      repeatable: false,
+      requiresId: true,
+      idKind: 'digits',
+      idLabel: 'أدخل رقم الـ ID بتاع حساب ببجي *',
+      idPlaceholder: 'مثال: 5123456789',
+      idHint: 'الاشتراك بيتفعل على الـ ID ده، اتأكد إنه صح.'
+    };
+    checkoutState.quantity = 1;
+    openModalUI();
+  }
+
+  function sgCleanTag(v) {
+    return String(v == null ? '' : v).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2190}-\u{21FF}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function sgEsc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function sgNum(n) {
+    try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
+  }
+
+  // وحدة معزولة باتجاه عربي: الرقم على اليمين والوحدة على شماله، والوحدة كلها متلزقة في سطر واحد
+  // (bdi لوحدها بتخلي الأساس لاتيني فالرقم بيتقلب على شمال الوحدة، عشان كده الاتجاه هنا rtl صريح)
+  function sgU(t) { return '<span class="sg-u">' + t + '</span>'; }
+
+  // قيم متسلسلة بواو عربي بدل +، وكل قيمة وحدة معزولة لوحدها
+  function sgVals(list) {
+    return (list || []).map(sgU).join(' و ');
+  }
+
+  function sgDescBlock(desc) {
+    if (!desc) return '';
+    return '<button type="button" class="sg-desc-btn" onclick="sgToggleDesc(this)" aria-expanded="false">الوصف <span class="sg-caret">▾</span></button>'
+      + '<div class="sg-desc" hidden>' + desc + '</div>';
+  }
+
+  // بطاقة الباقة: المقدار + الهدية على اليمين، الإجمالي تحته، السعر، اطلب الآن، والوصف
+  function sgPkgCard(o) {
+    var tag = o.tag ? '<span class="sg-pkg-tag">' + sgEsc(o.tag) + '</span>' : '';
+    var value = o.value ? '<span class="sg-pkg-value">' + sgEsc(o.value) + '</span>' : '';
+    var sub = o.sub ? '<div class="sg-pkg-sub">' + sgEsc(o.sub) + '</div>' : '';
+    return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
+      + '<div class="sg-pkg-top">'
+      + '<div class="sg-pkg-amt">' + o.amountHtml + '</div>'
+      + '<div class="sg-pkg-corners">' + tag + value + '</div>'
+      + '</div>'
+      + sub + (o.totalHtml || '')
+      + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
+      + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
+      + sgDescBlock(o.desc)
+      + '</article>';
+  }
+
+  // بطاقة الاشتراك: بعرض الشاشة زي بطاقات الاشتراك الرسمية
+  function sgSubCard(p, planLabel) {
+    var tag = p.tag ? '<span class="sg-pkg-tag">' + sgEsc(sgCleanTag(p.tag)) + '</span>' : '';
+    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgU(sgNum(p.value) + ' UC') + '</span>' : '';
+    return '<article class="sg-pkg sg-subcard' + (p.vip ? ' vip' : '') + '">'
+      + '<div class="sg-pkg-top">'
+      + '<div class="sg-sub-dur">' + sgEsc(p.label) + '<span class="sg-sub-plan">' + sgEsc(planLabel) + '</span></div>'
+      + '<div class="sg-pkg-corners">' + tag + value + '</div>'
+      + '</div>'
+      + '<div class="sg-sub-bonus">' + sgVals(p.bonus) + '</div>'
+      + '<div class="sg-sub-daily"><span class="sg-daily-lbl">كل يوم:</span> ' + sgVals(p.daily) + '</div>'
+      + '<div class="sg-sub-foot">'
+      + '<div class="sg-pkg-price">' + sgU(sgEsc(p.price) + ' <small>ج.م</small>') + '</div>'
+      + '<button type="button" class="sg-buy" onclick="openPrimeOrderModal(' + JSON.stringify(String(p.id)) + ')">اطلب الآن</button>'
+      + '</div>'
+      + sgDescBlock(p.desc)
+      + '</article>';
+  }
+
+  function sgToggleDesc(btn) {
+    var box = btn.nextElementSibling;
+    if (!box) return;
+    var open = !box.hasAttribute('hidden');
+    if (open) { box.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+    else { box.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+    var caret = btn.querySelector('.sg-caret');
+    if (caret) caret.textContent = open ? '▾' : '▴';
+  }
+
+  function sgGroup(title, note, inner) {
+    return '<div class="sg-pkg-group">' + sgEsc(title) + '</div>'
+      + (note ? '<div class="sg-gs-note">' + sgEsc(note) + '</div>' : '')
+      + inner;
+  }
+
+  function sgPopularityGroups() {
+    var group = function (title, list, payout) {
+      return '<div class="sg-pkg-group">' + sgEsc(title) + '</div><div class="sg-pkg-grid">' + list.map(function (p) {
+        var isUc = payout === 'uc';
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.badge),
+          amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
+          sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
+          cta: p.cta,
+          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
+          onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
         });
-        setTimeout(() => { try { sessionStorage.removeItem('sgSwReloaded'); } catch (e) {} }, 4000);
+      }).join('') + '</div>';
+    };
+    return group('شعبية — استلام كاش', POP_CASH_ITEMS, 'cash')
+      + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash')
+      + group('استلام شدات UC', POP_UC_ITEMS, 'uc');
+  }
+
+  function sgUcCards() {
+    return '<div class="sg-pkg-grid">' + PUBG_UC_PACKAGES.map(function (p) {
+      var bonus = sgBonusFor(p);
+      var total = p.base + bonus;
+      var tag = sgCleanTag(p.tag);
+      var pct = bonus > 0 ? Math.round((bonus / p.base) * 100) : 0;
+      var desc = bonus > 0
+        ? 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' و ' + sgU(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgU(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgU('ID') + ' بعد تأكيد التحويل.'
+        : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
+      return sgPkgCard({
+        id: p.id, tag: tag, vip: !!p.vip,
+        amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و ' + sgU(sgNum(bonus) + ' UC') + '</em>' : ''),
+        value: pct > 0 ? '+' + pct + '%' : '',
+        sub: bonus > 0 ? 'هدية حدث الشراء' : '',
+        totalHtml: bonus > 0
+          ? '<div class="sg-pkg-total">الإجمالي: ' + sgU('<b>' + sgNum(total) + '</b> شدة') + '</div>'
+          : '<div class="sg-pkg-total">شحن بالـ ID</div>',
+        price: p.price, open: 'openPubgOrderModal', desc: desc
       });
+    }).join('') + '</div>';
+  }
+
+  function sgSubCards(list, planLabel) {
+    var out = list.filter(function (p) { return sgDur === 'all' || String(p.months) === sgDur; });
+    if (!out.length) return '<div class="sg-empty">مفيش مدة مطابقة.</div>';
+    return '<div class="sg-sub-grid">' + out.map(function (p) { return sgSubCard(p, planLabel); }).join('') + '</div>';
+  }
+
+  function sgRenderTab() {
+    var wrap = document.getElementById('pkgWrap');
+    if (!wrap) return;
+    var key = sgCurrentGame;
+    if (key === 'pubg') {
+      if (sgTab === 'prime') {
+        wrap.innerHTML = sgGroup('ببجي برايم', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME, 'ببجي برايم'));
+      } else if (sgTab === 'primeplus') {
+        wrap.innerHTML = sgGroup('برايم بلس', 'اشتراك بيتفعل على الـ ID اللي هتكتبه في الطلب', sgSubCards(PUBG_PRIME_PLUS, 'برايم بلس'));
+      } else if (sgTab === 'growth') {
+        wrap.innerHTML = sgGroup('حزم الازدهار', 'حزمة بتتشحن بالـ ID', sgGrowthGrid());
+      } else if (sgTab === 'popularity') {
+        wrap.innerHTML = sgPopularityGroups();
+      } else {
+        wrap.innerHTML = sgGroup('شدات UC', 'الشحن بالـ ID — الزيادة بتستلمها من حدث هدايا الشراء جوه اللعبة', sgUcCards());
+      }
+      return;
     }
-  </script>
+    if (key === 'freefire') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgU(sgNum(p.gems) + ' <small>جوهرة</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openFreeFireOrderModal',
+          desc: 'شحن ' + sgU(sgNum(p.gems) + ' جوهرة') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'fifa') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgU(sgNum(p.points) + ' <small>Point</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openFifaOrderModal',
+          desc: 'شحن ' + sgU(sgNum(p.points) + ' FC Point') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'pes') {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
+        return sgPkgCard({
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          amountHtml: sgU(sgNum(p.coins) + ' <small>كوين</small>'),
+          totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
+          price: p.price, open: 'openPesOrderModal',
+          desc: 'شحن ' + sgU(sgNum(p.coins) + ' كوين') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+        });
+      }).join('') + '</div>';
+      return;
+    }
+    if (key === 'growth') {
+      wrap.innerHTML = sgGrowthGrid();
+      return;
+    }
+    if (key === 'popularity') {
+      wrap.innerHTML = sgPopularityGroups();
+      return;
+    }
+  }
+
+  function sgGrowthGrid() {
+    return '<div class="sg-pkg-grid">' + GROWTH_PACKAGES.map(function (p) {
+      return sgPkgCard({
+        id: p.id, tag: sgCleanTag(p.badge),
+        amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
+        sub: p.rewardText,
+        totalHtml: '<div class="sg-pkg-total">حزمة تُشحن بالـ ID</div>',
+        price: p.price, open: 'openGrowthOrderModal',
+        desc: sgEsc(p.rewardText) + ' — الحزمة بتتشحن بالـ ID بعد تأكيد التحويل.'
+      });
+    }).join('') + '</div>';
+  }
+
+  function sgRenderTabs() {
+    var bar = document.getElementById('gameTabs');
+    if (!bar) return;
+    var tabs = SG_TABS[sgCurrentGame];
+    if (!tabs) { bar.innerHTML = ''; bar.hidden = true; sgRenderDur(); return; }
+    bar.hidden = false;
+    bar.innerHTML = tabs.map(function (t) {
+      return '<button type="button" class="sg-tab' + (t.k === sgTab ? ' on' : '') + '" onclick="sgSelectTab(\'' + t.k + '\')">' + sgEsc(t.label) + '</button>';
+    }).join('');
+    sgRenderDur();
+  }
+
+  function sgRenderDur() {
+    var box = document.getElementById('gameDur');
+    if (!box) return;
+    var isSub = (sgCurrentGame === 'pubg' && (sgTab === 'prime' || sgTab === 'primeplus'));
+    if (!isSub) { box.innerHTML = ''; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = SG_DURS.map(function (d) {
+      return '<button type="button" class="sg-dur' + (d.k === sgDur ? ' on' : '') + '" onclick="sgSelectDur(\'' + d.k + '\')">' + sgEsc(d.label) + '</button>';
+    }).join('');
+  }
+
+  function sgSelectTab(k) {
+    sgTab = k;
+    sgDur = 'all';
+    sgRenderTabs();
+    sgRenderTab();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function sgSelectDur(k) {
+    sgDur = k;
+    sgRenderDur();
+    sgRenderTab();
+  }
+
+  function openGame(key) {
+    var meta = SG_GAME_META[key];
+    if (!meta) return;
+    sgCurrentGame = key;
+    sgTab = 'uc';
+    sgDur = 'all';
+    document.getElementById('gsName').textContent = meta.name;
+    document.getElementById('gsArt').src = meta.art;
+    document.getElementById('gsArt').alt = meta.name;
+    document.getElementById('gsTag').textContent = meta.tag;
+    var noteEl = document.getElementById('gsNote');
+    noteEl.textContent = meta.note || '';
+    noteEl.hidden = !meta.note;
+    sgRenderTabs();
+    sgRenderTab();
+    document.getElementById('homeScreen').classList.add('hidden');
+    document.getElementById('gameScreen').classList.remove('hidden');
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    try { history.replaceState(null, '', '?game=' + key); } catch (e) {}
+  }
+
+  function closeGame() {
+    sgCurrentGame = null;
+    document.getElementById('gameScreen').classList.add('hidden');
+    document.getElementById('homeScreen').classList.remove('hidden');
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    var g = document.getElementById('gamesSection');
+    if (g) { try { g.scrollIntoView({ block: 'start' }); } catch (e) {} }
+  }
+
+  function sgFilterGames(cat, btn) {
+    var chips = document.querySelectorAll('#gameChips .sg-chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('on');
+    if (btn) btn.classList.add('on');
+    var cards = document.querySelectorAll('#gameGrid .sg-game');
+    for (var j = 0; j < cards.length; j++) {
+      var c = cards[j].getAttribute('data-cat');
+      cards[j].classList.toggle('hide', !(cat === 'all' || c === cat));
+    }
+  }
+
+  // dots follow the carousel
+  (function () {
+    var track = document.getElementById('heroTrack');
+    var dots = document.getElementById('heroDots');
+    if (!track || !dots) return;
+    track.addEventListener('scroll', function () {
+      var i = Math.round(Math.abs(track.scrollLeft) / Math.max(1, track.clientWidth + 10));
+      for (var k = 0; k < dots.children.length; k++) dots.children[k].classList.toggle('on', k === i);
+    }, { passive: true });
+  })();
+
+  window.addEventListener('DOMContentLoaded', function () {
+    // real "starting from" prices straight from the package data
+    var starts = {
+      pubg: Math.min.apply(null, PUBG_UC_PACKAGES.map(function (p) { return p.price; })),
+      freefire: Math.min.apply(null, FREE_FIRE_PACKAGES.map(function (p) { return p.price; })),
+      fifa: Math.min.apply(null, FIFA_FC_PACKAGES.map(function (p) { return p.price; })),
+      pes: Math.min.apply(null, PES_COIN_PACKAGES.map(function (p) { return p.price; })),
+      growth: Math.min.apply(null, GROWTH_PACKAGES.map(function (p) { return p.price; }))
+    };
+    Object.keys(starts).forEach(function (k) {
+      var el = document.querySelector('[data-start="' + k + '"]');
+      if (el) el.textContent = 'تبدأ من ' + starts[k] + ' ج.م';
+    });
+    try {
+      var qs = new URLSearchParams(location.search);
+      var g = qs.get('game');
+      var t = qs.get('tab');
+      if (g && SG_GAME_META[g]) {
+        openGame(g);
+        if (t && SG_TABS[g]) {
+          for (var i = 0; i < SG_TABS[g].length; i++) if (SG_TABS[g][i].k === t) { sgSelectTab(t); break; }
+        }
+      }
+    } catch (e) {}
+  });
+
+</script>
+
 </body>
 </html>

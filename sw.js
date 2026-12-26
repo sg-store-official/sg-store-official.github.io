@@ -31,6 +31,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // النسخة القديمة في /classic/ مالهاش علاقة بالسيرفس ووركر بتاع الموقع الجديد
+  if (url.pathname.indexOf('/classic/') === 0) return;
   // Always ask the network for a fresh copy: cache: 'no-store' skips the browser's
   // HTTP cache too, so a page that was cached before a release can never win.
   event.respondWith(
