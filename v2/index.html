@@ -1643,12 +1643,12 @@
     .sg-pkg-tag{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     .sg-pkg.vip .sg-pkg-tag{background:rgba(255,194,75,.16);color:var(--sg-gold);border-color:rgba(255,194,75,.34);}
     .sg-pkg-value{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(43,196,120,.14);color:#7BE0A8;border:1px solid rgba(43,196,120,.3);white-space:nowrap;}
-    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;direction:rtl;unicode-bidi:isolate;}
+    .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;}
     .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);font-size:14px;}
     .sg-pkg-amt small{font-size:10px;font-weight:900;color:#9CC6FF;letter-spacing:0;}
     .sg-amt-txt{font-size:13px;font-weight:900;display:inline-block;line-height:1.25;}
     .sg-pkg-sub{font-size:9.5px;font-weight:700;color:#A9BCD6;text-align:right;line-height:1.35;}
-    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;direction:rtl;unicode-bidi:isolate;}
+    .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;}
     .sg-pkg-total b{color:#fff;font-weight:900;}
     .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1.1;text-align:right;margin-top:auto;}
     .sg-pkg-price small{font-size:9.5px;font-weight:900;color:#B9C9DE;}
@@ -1661,11 +1661,11 @@
     .sg-subcard{gap:5px;padding:11px 11px 10px;}
     .sg-sub-dur{font-size:16px;font-weight:900;color:#fff;line-height:1.15;text-align:right;}
     .sg-sub-plan{display:block;font-size:9.5px;font-weight:800;color:#8CC0FF;margin-top:2px;}
-    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;direction:rtl;unicode-bidi:isolate;}
-    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;direction:rtl;unicode-bidi:isolate;}
+    .sg-sub-bonus{font-size:12px;font-weight:900;color:#EAF1FF;text-align:right;line-height:1.45;}
+    .sg-sub-daily{font-size:10.5px;font-weight:800;color:#9CC6FF;text-align:right;}
     .sg-daily-lbl{color:#7FA6D6;}
-    .sg-waw{color:#8FA8C6;font-weight:800;}
-    .sg-pkg-amt bdi,.sg-pkg-total bdi,.sg-sub-bonus bdi,.sg-sub-daily bdi,.sg-desc bdi,.sg-pkg-value bdi,.sg-pkg-sub bdi{unicode-bidi:isolate;}
+    /* الوحدة المعزولة: الاتجاه عربي صريح ف الرقم ييجي على اليمين، والعزل يمنع الـ bidi يقلب ترتيب القيم */
+    .sg-u{unicode-bidi:isolate;direction:rtl;white-space:nowrap;}
     .sg-sub-foot{display:flex;align-items:center;gap:9px;margin-top:6px;padding-top:8px;border-top:1px solid var(--sg-line);}
     .sg-sub-foot .sg-pkg-price{margin-top:0;font-size:17px;flex:0 0 auto;}
     .sg-sub-foot .sg-buy{width:auto;flex:1 1 auto;}
@@ -4345,12 +4345,13 @@
     try { return Number(n).toLocaleString('en-US'); } catch (e) { return String(n); }
   }
 
-  // عزل اتجاه: الأرقام واللاتيني جوه bdi، عشان محرك الـ bidi ما يعكسهاش ولا يلخبط ترتيبها
-  function sgIso(html) { return '<bdi>' + html + '</bdi>'; }
+  // وحدة معزولة باتجاه عربي: الرقم على اليمين والوحدة على شماله، والوحدة كلها متلزقة في سطر واحد
+  // (bdi لوحدها بتخلي الأساس لاتيني فالرقم بيتقلب على شمال الوحدة، عشان كده الاتجاه هنا rtl صريح)
+  function sgU(t) { return '<span class="sg-u">' + t + '</span>'; }
 
-  // قيم متسلسلة بواو عربي، كل قيمة وحدة معزولة لوحدها
+  // قيم متسلسلة بواو عربي بدل +، وكل قيمة وحدة معزولة لوحدها
   function sgVals(list) {
-    return (list || []).map(function (v) { return sgIso(v); }).join(' <span class="sg-waw">و</span> ');
+    return (list || []).map(sgU).join(' و ');
   }
 
   function sgDescBlock(desc) {
@@ -4379,7 +4380,7 @@
   // بطاقة الاشتراك: بعرض الشاشة زي بطاقات الاشتراك الرسمية
   function sgSubCard(p, planLabel) {
     var tag = p.tag ? '<span class="sg-pkg-tag">' + sgEsc(sgCleanTag(p.tag)) + '</span>' : '';
-    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgIso(sgNum(p.value) + ' UC') + '</span>' : '';
+    var value = p.value ? '<span class="sg-pkg-value">قيمة ' + sgU(sgNum(p.value) + ' UC') + '</span>' : '';
     return '<article class="sg-pkg sg-subcard' + (p.vip ? ' vip' : '') + '">'
       + '<div class="sg-pkg-top">'
       + '<div class="sg-sub-dur">' + sgEsc(p.label) + '<span class="sg-sub-plan">' + sgEsc(planLabel) + '</span></div>'
@@ -4437,15 +4438,15 @@
       var tag = sgCleanTag(p.tag);
       var pct = bonus > 0 ? Math.round((bonus / p.base) * 100) : 0;
       var desc = bonus > 0
-        ? 'شحن ' + sgIso(sgNum(p.base) + ' UC') + ' و ' + sgIso(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgIso(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgIso('ID') + ' بعد تأكيد التحويل.'
-        : 'شحن ' + sgIso(sgNum(p.base) + ' UC') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
+        ? 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' و ' + sgU(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgU(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgU('ID') + ' بعد تأكيد التحويل.'
+        : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
         id: p.id, tag: tag, vip: !!p.vip,
-        amountHtml: sgIso(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و <bdi>' + sgNum(bonus) + ' UC</bdi></em>' : ''),
+        amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و <bdi>' + sgNum(bonus) + ' UC</bdi></em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
         sub: bonus > 0 ? 'هدية حدث الشراء' : '',
         totalHtml: bonus > 0
-          ? '<div class="sg-pkg-total">الإجمالي: ' + sgIso('<b>' + sgNum(total) + '</b> شدة') + '</div>'
+          ? '<div class="sg-pkg-total">الإجمالي: ' + sgU('<b>' + sgNum(total) + '</b> شدة') + '</div>'
           : '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
         price: p.price, open: 'openPubgOrderModal', desc: desc
       });
@@ -4480,10 +4481,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgIso(sgNum(p.gems) + ' <small>جوهرة</small>'),
+          amountHtml: sgU(sgNum(p.gems) + ' <small>جوهرة</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openFreeFireOrderModal',
-          desc: 'شحن ' + sgIso(sgNum(p.gems) + ' جوهرة') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgU(sgNum(p.gems) + ' جوهرة') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
@@ -4492,10 +4493,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgIso(sgNum(p.points) + ' <small>Point</small>'),
+          amountHtml: sgU(sgNum(p.points) + ' <small>Point</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openFifaOrderModal',
-          desc: 'شحن ' + sgIso(sgNum(p.points) + ' FC Point') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgU(sgNum(p.points) + ' FC Point') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
@@ -4504,10 +4505,10 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
-          amountHtml: sgIso(sgNum(p.coins) + ' <small>كوين</small>'),
+          amountHtml: sgU(sgNum(p.coins) + ' <small>كوين</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ <bdi>ID</bdi></div>',
           price: p.price, open: 'openPesOrderModal',
-          desc: 'شحن ' + sgIso(sgNum(p.coins) + ' كوين') + ' على الـ ' + sgIso('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
+          desc: 'شحن ' + sgU(sgNum(p.coins) + ' كوين') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
       }).join('') + '</div>';
       return;
