@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-26.3" />
+  <meta name="sg-build" content="2026-12-26.5" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -131,11 +131,11 @@
       "position": 1,
       "item": {
         "@type": "Product",
-        "name": "شحن 60 UC ببجي موبايل + 60 UC بونص",
+        "name": "شحن 120 UC ببجي موبايل",
         "sku": "pubg-uc-1",
         "url": "https://sg-store-official.github.io/",
         "image": "https://sg-store-official.github.io/og-pubg.png",
-        "description": "شحن 60 UC ببجي موبايل + 60 UC بونص بسعر 65 جنيه مصري، شحن بالـ ID.",
+        "description": "شحن 120 UC ببجي موبايل بسعر 65 جنيه مصري، شحن بالـ ID.",
         "brand": {
           "@type": "Brand",
           "name": "SG STORE"
@@ -2540,10 +2540,10 @@
               شحن ببجي العالمية
             </div>
             <div id="modalPackTitle" class="text-base sm:text-lg font-black text-white">
-              60 + 60 UC
+              120 UC
             </div>
             <div id="modalPackSub" class="text-xs font-bold text-amber-300 mt-0.5">
-              الإجمالي: 120 شدة (منهم 60 من حدث الشراء)
+              الشحن بالـ ID — الشدات الأساسية بتوصل فوراً
             </div>
           </div>
 
@@ -3056,7 +3056,7 @@
     // البونص مش مكتوب هنا — قيمته بتتقرأ من SG_BONUS_EVENT اللي في أول الملف.
     // baseTag = اللافتة اللي تظهر لما الحدث يخلص (لو مختلفة عن tag).
     const PUBG_UC_PACKAGES = [
-      { id: 'uc-1', base: 60, extraGift: false, price: 65, tag: 'بداية سريعة' },
+      { id: 'uc-1', base: 60, extraGift: false, price: 65, tag: 'بداية سريعة', noBonusSplit: true },
       { id: 'uc-2', base: 120, extraGift: false, price: 125, tag: '' },
       { id: 'uc-3', base: 180, extraGift: false, price: 180, tag: '' },
       { id: 'uc-4', base: 325, extraGift: false, price: 260, tag: 'الأكثر طلباً 🔥' },
@@ -3515,15 +3515,17 @@
           ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${tagText}</span>`
           : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">شحن ID 🆔</span>`;
 
-        const giftChip = hasBonus
+        const plainTotal = !!pkg.noBonusSplit && hasBonus;
+
+        const giftChip = hasBonus && !plainTotal
           ? `<span class="text-xs font-black text-amber-400 num-tabular">+${bonus} هدية</span>`
           : '';
 
-        const bonusInline = hasBonus
+        const bonusInline = hasBonus && !plainTotal
           ? ' <span class="text-amber-400">+ ' + bonus + (pkg.extraGift ? ' + 🎁' : '') + '</span>'
           : '';
 
-        const totalLine = hasBonus
+        const totalLine = hasBonus && !plainTotal
           ? '<div class="text-xs font-extrabold text-slate-400">الإجمالي: <span class="text-white font-black num-tabular">' + totalUc + '</span> شدة' + (pkg.extraGift ? ' + هدية إضافية 🎁' : '') + '</div>'
           : '';
 
@@ -3537,7 +3539,7 @@
 
               <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
                 <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-tight">
-                  ${pkg.base}${bonusInline} <span class="text-electric text-base">UC</span>
+                  ${pkg.noBonusSplit ? totalUc : pkg.base}${bonusInline} <span class="text-electric text-base">UC</span>
                 </div>
                 ${totalLine}
               </div>
@@ -4009,12 +4011,16 @@
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
         badge: 'شحن ببجي العالمية 🆔',
-        title: bonus > 0
-          ? `${pkg.base} + ${bonus}${pkg.extraGift ? ' + 🎁' : ''} UC`
-          : `${pkg.base} UC`,
-        subtitle: bonus > 0
-          ? `الإجمالي: ${totalUc} شدة (منهم ${bonus} زيادة حدث الشراء)`
-          : 'الشحن بالـ ID — الشدات الأساسية بتوصل فوراً',
+        title: pkg.noBonusSplit && bonus > 0
+          ? `${totalUc} UC`
+          : bonus > 0
+            ? `${pkg.base} + ${bonus}${pkg.extraGift ? ' + 🎁' : ''} UC`
+            : `${pkg.base} UC`,
+        subtitle: pkg.noBonusSplit && bonus > 0
+          ? 'الشحن بالـ ID — الشدات الأساسية بتوصل فوراً'
+          : bonus > 0
+            ? `الإجمالي: ${totalUc} شدة (منهم ${bonus} زيادة حدث الشراء)`
+            : 'الشحن بالـ ID — الشدات الأساسية بتوصل فوراً',
         unitPrice: pkg.price,
         unitSuffix: 'L.E',
         repeatable: false,
