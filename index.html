@@ -1712,6 +1712,26 @@
     .sg-disc-in::placeholder{letter-spacing:0;font-weight:700;color:#64748B;}
     .sg-disc-in:focus{border-color:var(--sg-blue);}
     .sg-disc-hint{font-size:11px;font-weight:700;color:#94A3B8;margin-top:5px;}
+
+    /* ---------- ليه تشتري مننا ---------- */
+    .sg-why{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:16px;padding:13px 13px 5px;}
+    .sg-why h2{font-size:15px;font-weight:900;color:#fff;margin:0 0 10px;}
+    .sg-why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+    .sg-why li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--sg-line);}
+    .sg-why li:first-child{border-top:0;}
+    .sg-why-ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(47,123,255,.14);border:1px solid rgba(47,123,255,.3);}
+    .sg-why-ic.green{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.34);}
+    .sg-why-txt{min-width:0;}
+    .sg-why-txt b{display:block;font-size:13.5px;font-weight:900;color:#fff;line-height:1.25;}
+    .sg-why-txt span{display:block;font-size:11px;font-weight:700;color:var(--sg-mut);margin-top:2px;line-height:1.35;}
+
+    /* ---------- إثباتات الشحن ---------- */
+    .sg-proofs.hidden{display:none !important;}
+    .sg-proof-track{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;}
+    .sg-proof-track::-webkit-scrollbar{display:none;}
+    .sg-proof{flex:0 0 84%;margin:0;scroll-snap-align:center;border:1px solid var(--sg-line);border-radius:14px;overflow:hidden;background:#0B101B;position:relative;}
+    .sg-proof img{display:block;width:100%;height:250px;object-fit:contain;background:#0B101B;}
+    .sg-proof figcaption{position:absolute;inset-inline:0;bottom:0;padding:7px 10px;font-size:10.5px;font-weight:900;color:#DCE9FF;background:linear-gradient(180deg,rgba(6,12,24,0),rgba(6,12,24,.92));}
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
@@ -1870,6 +1890,34 @@
       <p class="text-xs sm:text-sm font-black text-emerald-300">بنشحن أول ما نتأكد إن التحويل وصل.</p>
     </section>
 
+    <!-- ===== ليه تشتري مننا ===== -->
+    <section id="sgWhy" class="sg-why" aria-label="ليه تشتري مننا">
+      <h2>ليه تشتري مننا؟</h2>
+      <ul>
+        <li>
+          <span class="sg-why-ic green" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M13 3 5.5 13.2h5L10 21l8-10.6h-5.2L13 3z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <div class="sg-why-txt">
+            <b>تسليم سريع</b>
+            <span>بنشحن أول ما نتأكد إن التحويل وصل — على طول.</span>
+          </div>
+        </li>
+        <li>
+          <span class="sg-why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 3.4 19 6v5.6c0 4-2.9 7.2-7 9-4.1-1.8-7-5-7-9V6l7-2.6z" fill="none" stroke="#8CC0FF" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="#8CC0FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="sg-why-txt">
+            <b>ضمان تشوفه بعينك</b>
+            <span>صورة الشحن بتتحفظ مع طلبك وتقدر تفتحها في أي وقت.</span>
+          </div>
+        </li>
+        <li>
+          <span class="sg-why-ic green" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M20 12.2c0 3.7-3.6 6.7-8 6.7-1 0-2-.2-2.9-.5L4.5 20l1.1-3.1A6.4 6.4 0 0 1 4 12.2c0-3.7 3.6-6.7 8-6.7s8 3 8 6.7z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <div class="sg-why-txt">
+            <b>دعم على واتساب</b>
+            <span>أي مشكلة، كلمنا على واتساب أو تيليجرام وحد بيرد عليك.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <!-- ===== الضمان باختصار ===== -->
     <section id="sgWarranty" aria-label="الضمان باختصار" class="rounded-3xl bg-slateDark border border-electric/40 p-5 sm:p-6 space-y-3 shadow-xl">
       <div class="flex items-center gap-2">
@@ -1912,6 +1960,16 @@
       </div>
     </section>
 
+
+    <!-- ===== إثباتات الشحن ===== -->
+    <section id="sgProofs" class="sg-proofs hidden" aria-label="إثباتات الشحن">
+      <div class="sg-sec-head">
+        <h2>إثباتات الشحن</h2>
+        <span class="sg-sec-sub">من طلبات حقيقية</span>
+      </div>
+      <div class="sg-proof-track" id="sgProofTrack"></div>
+      <div class="sg-dots" id="sgProofDots"></div>
+    </section>
 
     <!-- ===== شارك المتجر ===== -->
     <section class="sg-share" id="sgShare" aria-label="شارك المتجر">
@@ -2707,7 +2765,7 @@
         sgClearOrderFallback();
         sgBotPostForm(fd)
           .then(function (j) {
-            if (j && j.ok) { sgShowOrderLink(j.id, j.link); report('ok'); return; }
+            if (j && j.ok) { sgShowOrderLink(j.id, j.link); sgLastOrderSetId(j.id); report('ok'); return; }
             sgShowOrderLink(null, null);
             sgShowOrderFallback(text);
             report('fail');
@@ -2761,6 +2819,18 @@
       if (!hit) { showToast('الباقة دي مش متاحة دلوقتي — اختار الباقة اللي عايزها.'); return; }
       try { if (hit.tab) switchTab(hit.tab, false); } catch (e) {}
       try { hit.open(hit.id); } catch (e) {}
+      // كرر الطلب: بنحط الـ ID اللي اتحفظ على الجهاز دا
+      var pid = String(q.get('pid') || '').trim();
+      if (!pid) { var lo = sgLastOrderGet(); pid = (lo && lo.pid) ? String(lo.pid) : ''; }
+      if (pid) {
+        setTimeout(function () {
+          var idEl = document.getElementById('modalPlayerIdInput');
+          if (idEl && !idEl.value.trim()) {
+            idEl.value = pid;
+            try { idEl.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+          }
+        }, 60);
+      }
     }
 
     // ===== تحقق من الـ ID ورقم الواتساب =====
@@ -4240,6 +4310,18 @@
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
 
+      // بنحفظ الطلب على الجهاز دا بس (مفيش حسابات): عشان «كرر الطلب» والـ ID
+      if (!isSell) {
+        sgLastOrderSave({
+          g: item.badge,
+          p: item.repeatable ? item.title + ' × ' + checkoutState.quantity : item.title,
+          pr: displayTotal,
+          pid: playerIdVal || '',
+          id: '',
+          ts: Date.now(),
+        });
+      }
+
       // الطلب مش بيروح واتساب خلاص: بيتبعت على تيليجرام بس.
       window.__sgOrderText = formattedMessage || '';
 
@@ -4292,6 +4374,76 @@
       showToast('الطلب اتنسخ — ابعته وهنستلمه على طول.');
     }
 
+    // ===== آخر طلب على الجهاز دا (بيتحفظ محلياً، مفيش حسابات ولا تسجيل) =====
+    function sgLastOrderGet() {
+      try {
+        var raw = localStorage.getItem('sg_last');
+        if (!raw) return null;
+        var o = JSON.parse(raw);
+        return (o && typeof o === 'object') ? o : null;
+      } catch (e) { return null; }
+    }
+    function sgLastOrderSave(o) {
+      try { localStorage.setItem('sg_last', JSON.stringify(o)); } catch (e) {}
+    }
+    function sgLastOrderSetId(id) {
+      var o = sgLastOrderGet();
+      if (!o || !id) return;
+      o.id = String(id);
+      sgLastOrderSave(o);
+    }
+
+    // ===== إثباتات الشحن: صور حقيقية من assets/proofs/proofs.json (بتلف لوحدها) =====
+    function sgProofsInit() {
+      var box = document.getElementById('sgProofs');
+      var track = document.getElementById('sgProofTrack');
+      var dots = document.getElementById('sgProofDots');
+      if (!box || !track) return;
+      fetch('/assets/proofs/proofs.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (list) {
+          if (!list || !list.length) return;
+          track.innerHTML = list.map(function (it) {
+            var src = typeof it === 'string' ? it : (it && it.src) || '';
+            var cap = typeof it === 'string' ? '' : (it && it.caption) || '';
+            if (!src) return '';
+            return '<figure class="sg-proof"><img src="' + src + '" alt="إثبات شحن من SG STORE" loading="lazy" />'
+              + (cap ? '<figcaption>' + String(cap).replace(/[<>]/g, '') + '</figcaption>' : '') + '</figure>';
+          }).join('');
+          if (dots) dots.innerHTML = list.map(function (_, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '></span>'; }).join('');
+          box.classList.remove('hidden');
+          var idx = 0, timer = null;
+          function paintDots() {
+            if (!dots) return;
+            Array.prototype.forEach.call(dots.children, function (d, i) { d.className = i === idx ? 'on' : ''; });
+          }
+          function go(i) {
+            var cards = track.children;
+            if (!cards.length) return;
+            idx = (i + cards.length) % cards.length;
+            try { track.scrollTo({ left: cards[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' }); } catch (e) { track.scrollLeft = cards[idx].offsetLeft; }
+            paintDots();
+          }
+          function play() {
+            if (timer || list.length < 2) return;
+            timer = setInterval(function () { go(idx + 1); }, 3800);
+          }
+          function stop() { if (timer) { clearInterval(timer); timer = null; } }
+          track.addEventListener('pointerdown', stop, { passive: true });
+          track.addEventListener('touchstart', stop, { passive: true });
+          track.addEventListener('scroll', function () {
+            var cards = track.children, best = 0, min = 1e9;
+            for (var i = 0; i < cards.length; i++) {
+              var d = Math.abs(cards[i].offsetLeft - track.offsetLeft - track.scrollLeft);
+              if (d < min) { min = d; best = i; }
+            }
+            if (best !== idx) { idx = best; paintDots(); }
+          }, { passive: true });
+          if (list.length > 1) play();
+        })
+        .catch(function () {});
+    }
+
     // ===== تتبع الطلب: رقم الطلب (٦ حروف/أرقام) أو لينك كامل =====
     function sgTrackNormalize(raw) {
       var v = String(raw == null ? '' : raw).trim();
@@ -4332,6 +4484,7 @@
         if (wantedTab && wantedTab !== 'pubg') switchTab(wantedTab, true);
       } catch (e) {}
       sgHandleOrderAgain();
+      sgProofsInit();
       renderPopularitySections();
       renderGrowthPackages();
       renderFreeFirePackages();
