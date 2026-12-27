@@ -1682,6 +1682,36 @@
       .sg-game-grid{grid-template-columns:repeat(4,1fr);}
       .sg-pkg-grid{grid-template-columns:repeat(3,1fr);}
     }
+
+    /* ---------- تتبع الطلب ---------- */
+    .sg-track{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:9px;}
+    .sg-track-top{display:flex;align-items:center;gap:9px;}
+    .sg-track-ic{flex:0 0 auto;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:rgba(47,123,255,.16);border:1px solid rgba(47,123,255,.35);}
+    .sg-track-top b{display:block;font-size:13px;font-weight:900;color:#fff;line-height:1.2;}
+    .sg-track-top span{display:block;font-size:10.5px;font-weight:700;color:var(--sg-mut);margin-top:2px;line-height:1.3;}
+    .sg-track-form{display:flex;gap:7px;}
+    .sg-track-form input{flex:1 1 auto;min-width:0;background:var(--sg-bg2);border:1px solid var(--sg-line);border-radius:10px;padding:10px 11px;font-size:13.5px;font-weight:900;color:#fff;text-align:center;letter-spacing:2px;font-family:inherit;outline:none;}
+    .sg-track-form input::placeholder{letter-spacing:0;font-weight:700;color:#6E86A6;}
+    .sg-track-form input:focus{border-color:var(--sg-blue);}
+    .sg-track-form button{flex:0 0 auto;border:0;border-radius:10px;padding:0 17px;font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);cursor:pointer;font-family:inherit;box-shadow:0 8px 18px -10px rgba(47,123,255,.9);}
+    .sg-track-err{font-size:10.5px;font-weight:900;color:#FCA5A5;margin:0;}
+
+    /* ---------- شارك المتجر ---------- */
+    .sg-share{background:linear-gradient(135deg,rgba(47,123,255,.14),rgba(16,185,129,.1));border:1px solid rgba(47,123,255,.3);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;}
+    .sg-share-txt{flex:1 1 auto;min-width:0;}
+    .sg-share-txt b{display:block;font-size:13px;font-weight:900;color:#fff;line-height:1.2;}
+    .sg-share-txt span{display:block;font-size:10.5px;font-weight:700;color:#BBD3F2;margin-top:2px;line-height:1.3;}
+    .sg-share-btns{display:flex;gap:6px;flex:0 0 auto;}
+    .sg-share-btn{font-size:11px;font-weight:900;padding:9px 11px;border-radius:10px;text-decoration:none;white-space:nowrap;border:1px solid transparent;}
+    .sg-share-btn.wa{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.4);color:#6EE7B7;}
+    .sg-share-btn.tg{background:rgba(41,158,217,.16);border-color:rgba(41,158,217,.42);color:#7DD3FC;}
+
+    /* ---------- كود الخصم في نموذج الطلب ---------- */
+    .sg-disc-lbl{display:block;font-size:13px;font-weight:900;color:#E2E8F0;margin-bottom:7px;}
+    .sg-disc-in{width:100%;background:var(--sg-bg);border:2px solid #334155;border-radius:14px;padding:11px 14px;font-size:14px;font-weight:900;color:#fff;text-align:right;font-family:inherit;outline:none;letter-spacing:1px;}
+    .sg-disc-in::placeholder{letter-spacing:0;font-weight:700;color:#64748B;}
+    .sg-disc-in:focus{border-color:var(--sg-blue);}
+    .sg-disc-hint{font-size:11px;font-weight:700;color:#94A3B8;margin-top:5px;}
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
@@ -1749,6 +1779,23 @@
       </div>
       <div class="sg-dots" id="heroDots"><span class="on"></span><span></span><span></span></div>
     </section>
+
+    <!-- ===== تتبع الطلب ===== -->
+    <section class="sg-track" id="sgTrack" aria-label="تتبع طلبك">
+      <div class="sg-track-top">
+        <span class="sg-track-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="#8CC0FF" stroke-width="2"/><path d="M15.2 15.2 20 20" fill="none" stroke="#8CC0FF" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div>
+          <b>تتبع طلبك</b>
+          <span>اكتب رقم الطلب اللي وصلك وشوف حالته</span>
+        </div>
+      </div>
+      <form class="sg-track-form" onsubmit="sgTrackSubmit(event)">
+        <input id="sgTrackInput" type="text" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" placeholder="A1B2C3" aria-label="رقم الطلب" />
+        <button type="submit">تتبع</button>
+      </form>
+      <p id="sgTrackError" class="sg-track-err hidden" role="alert"></p>
+    </section>
+
     <section class="sg-sec" id="gamesSection" aria-label="الألعاب المتاحة">
       <div class="sg-sec-head">
         <h2>كل الألعاب</h2>
@@ -1865,6 +1912,18 @@
       </div>
     </section>
 
+
+    <!-- ===== شارك المتجر ===== -->
+    <section class="sg-share" id="sgShare" aria-label="شارك المتجر">
+      <div class="sg-share-txt">
+        <b>شارك المتجر</b>
+        <span>ابعت لينك SG STORE لأصحابك بضغطة</span>
+      </div>
+      <div class="sg-share-btns">
+        <a class="sg-share-btn wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81+%D9%85%D8%AA%D8%AC%D8%B1+SG+STORE+%D9%84%D8%B4%D8%AD%D9%86+%D8%B4%D8%AF%D8%A7%D8%AA+%D8%A8%D8%A8%D8%AC%D9%8A+%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%81%D8%B1%D9%8A+%D9%81%D8%A7%D9%8A%D8%B1+%D9%88%D9%81%D9%8A%D9%81%D8%A7+%D9%88%D8%A8%D9%8A%D8%B3+%D8%A8%D8%A7%D9%84%D9%80+ID+%D9%88%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4%3A+https%3A%2F%2Fsg-store-official.github.io%2F" target="_blank" rel="noopener noreferrer">واتساب</a>
+        <a class="sg-share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fsg-store-official.github.io%2F&text=%D8%B4%D9%88%D9%81%20%D9%85%D8%AA%D8%AC%D8%B1%20SG%20STORE%20%D9%84%D8%B4%D8%AD%D9%86%20%D8%B4%D8%AF%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%AC%D9%8A%20%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1%20%D9%81%D8%B1%D9%8A%20%D9%81%D8%A7%D9%8A%D8%B1%20%D9%88%D9%81%D9%8A%D9%81%D8%A7%20%D9%88%D8%A8%D9%8A%D8%B3%20%D8%A8%D8%A7%D9%84%D9%80%20ID%20%D9%88%D8%AF%D9%81%D8%B9%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+      </div>
+    </section>
 
     <!-- Direct Official Contact & Channels Section -->
     <section aria-label="قنوات التواصل الرسمية" class="rounded-3xl bg-slateDark border border-slate-800 p-5 sm:p-7 space-y-5 shadow-xl">
@@ -2303,6 +2362,20 @@
           <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبته، هنقدر نكلمك على تيليجرام كمان. مش إلزامي.</p>
         </div>
 
+        <div>
+          <label for="modalDiscountInput" class="sg-disc-lbl">كود خصم (اختياري)</label>
+          <input
+            id="modalDiscountInput"
+            type="text"
+            dir="ltr"
+            autocomplete="off"
+            maxlength="24"
+            placeholder="WELCOME10"
+            class="sg-disc-in"
+          />
+          <p class="sg-disc-hint">لو معاك كود، اكتبه هنا — بيوصل مع الطلب.</p>
+        </div>
+
         <div id="modalReceiverFieldWrapper" class="hidden">
           <label id="modalReceiverLabel" for="modalReceiverInput" class="block text-sm font-black text-slate-200 mb-2">
             رقم الاستلام <span class="text-red-400">*</span>
@@ -2608,6 +2681,7 @@
           sgTelegramLine('اسم العميل', customerName),
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
+          sgTelegramLine('كود الخصم', d.code),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
@@ -2626,6 +2700,7 @@
         fd.set('contact', d.contact || '');
         fd.set('name', customerName || '');
         fd.set('tg', d.tg || '');
+        fd.set('code', d.code || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4037,6 +4112,8 @@
       const modalNameInput = document.getElementById('modalNameInput');
       const modalWaInput = document.getElementById('modalWhatsappInput');
       const modalTgInput = document.getElementById('modalTelegramInput');
+      const modalDiscountInput = document.getElementById('modalDiscountInput');
+      const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
       let customerTg = modalTgInput ? modalTgInput.value.trim() : '';
       customerTg = customerTg
@@ -4139,6 +4216,7 @@
         const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
         lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
+        if (discountCode) lines.push(`• كود الخصم: ${discountCode}`);
         lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
       }
@@ -4157,6 +4235,7 @@
         contact: isSell && checkoutState.paymentMethod !== 'uc' ? receiverVal : customerWa,
         customerName: customerName,
         tg: customerTg,
+        code: discountCode,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -4211,6 +4290,28 @@
       } catch (e) {}
       window.open('https://t.me/SG_STORE_1', '_blank', 'noopener,noreferrer');
       showToast('الطلب اتنسخ — ابعته وهنستلمه على طول.');
+    }
+
+    // ===== تتبع الطلب: رقم الطلب (٦ حروف/أرقام) أو لينك كامل =====
+    function sgTrackNormalize(raw) {
+      var v = String(raw == null ? '' : raw).trim();
+      var m = v.match(/[?&]id=([0-9A-Za-z]{6})/);
+      if (m) v = m[1];
+      return v.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+    }
+    function sgTrackSubmit(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var input = document.getElementById('sgTrackInput');
+      var err = document.getElementById('sgTrackError');
+      var id = sgTrackNormalize(input ? input.value : '');
+      if (!/^[0-9A-Z]{6}$/.test(id)) {
+        if (err) { err.textContent = 'رقم الطلب ٦ حروف أو أرقام — زي A1B2C3'; err.classList.remove('hidden'); }
+        if (input) { try { input.focus(); } catch (e) {} }
+        return;
+      }
+      if (err) err.classList.add('hidden');
+      if (input) input.value = id;
+      location.href = '/order.html?id=' + encodeURIComponent(id);
     }
 
     document.getElementById('orderModalBackdrop').addEventListener('click', (event) => {
