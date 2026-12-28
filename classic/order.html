@@ -83,6 +83,8 @@
       <p class="text-xs sm:text-sm font-black text-white leading-relaxed">مستنيين تأكيد استلام التحويل، وبعدها الشحن بيبدأ على طول. الصفحة بتتحدث لوحدها — سيبها مفتوحة.</p>
       <p id="pendingHint" class="text-[11px] font-bold text-slate-400">آخر تحديث: الآن</p>
       <button type="button" id="refreshBtn" class="rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black px-4 py-2 cursor-pointer">🔄 تحديث الحالة</button>
+      <button type="button" id="lateBtn" hidden class="w-full rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-2.5 text-xs font-black text-rose-200 cursor-pointer">طلبي اتأخر — بلّغنا</button>
+      <p id="lateStatus" hidden class="text-[11px] font-black text-amber-300 leading-relaxed"></p>
       <a id="tgNotifyBtn" hidden href="#" target="_blank" rel="noopener noreferrer"
          class="flex items-center justify-center gap-2 w-full rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 py-3 text-xs font-black text-sky-200 hover:bg-sky-500/15 transition">
         ✈️ بلّغني على تيليجرام أول ما نشحن
@@ -289,6 +291,7 @@
         }
         show(sPending);
         pendingHint.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        try { sgLateInit(data); } catch (e) {}
       }
 
       // ===== صورة إثبات الطلب (كارت من الموقع) =====
@@ -380,6 +383,56 @@
           }).catch(fallback);
         } catch (e) { fallback(); }
       };
+
+      // ===== طلبي اتأخر: بيظهر بس لو الطلب فاتح أكتر من 45 دقيقة =====
+      var LATE_AFTER_MIN = 45;
+      function sgOrderAgeMin(data) {
+        var raw = data && (data.createdAt || data.created_at || data.ts || data.time);
+        var t = 0;
+        if (raw) { t = (typeof raw === 'number') ? raw : Date.parse(raw); }
+        if (!t || isNaN(t)) {
+          try {
+            var lo = JSON.parse(localStorage.getItem('sg_last') || '{}') || {};
+            if (lo && String(lo.id || '') === String(id) && lo.ts) t = Number(lo.ts);
+          } catch (e) {}
+        }
+        if (!t || isNaN(t)) return null;
+        return Math.max(0, Math.round((Date.now() - t) / 60000));
+      }
+      function sgLateInit(data) {
+        var btn = document.getElementById('lateBtn');
+        if (!btn) return;
+        var age = sgOrderAgeMin(data);
+        if (age === null || age < LATE_AFTER_MIN || data.status === 'done') { btn.hidden = true; return; }
+        btn.hidden = false;
+        btn.textContent = 'طلبي اتأخر ' + age + ' دقيقة — بلّغنا';
+        if (!btn.dataset.wired) {
+          btn.dataset.wired = '1';
+          btn.addEventListener('click', function () {
+            var st = document.getElementById('lateStatus');
+            btn.disabled = true;
+            if (st) { st.hidden = false; st.textContent = 'بنبعت التنبيه...'; }
+            var fd = new FormData();
+            fd.set('kind', 'late');
+            fd.set('id', id);
+            fd.set('minutes', String(age));
+            fd.set('text', 'طلب متأخر في SG STORE — رقم ' + id + ' فاتح من ' + age + ' دقيقة ولسه مستني.');
+            fetch(SG_BOT_API + '/', { method: 'POST', body: fd })
+              .then(function (r) { return r.json(); })
+              .then(function (j) {
+                if (j && j.ok) { if (st) st.textContent = 'وصل التنبيه — بنراجع طلبك دلوقتي.'; btn.hidden = true; return; }
+                throw new Error('rejected');
+              })
+              .catch(function () {
+                btn.disabled = false;
+                if (st) { st.textContent = 'مقدرناش نبعت التنبيه — كلمنا على تيليجرام من الزرار اللي تحت وهيترد عليك على طول.'; }
+              });
+          });
+        }
+      }
+
+      window.sgLateInit = sgLateInit;
+      window.sgOrderAgeMin = sgOrderAgeMin;
 
       function load() {
         if (stopped) return;
