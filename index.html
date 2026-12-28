@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-26.14" />
+  <meta name="sg-build" content="2026-12-29.1" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1838,6 +1838,42 @@
     .sg-proof img{display:block;width:100%;height:auto;background:#0B101B;}
     .sg-proof figcaption{position:absolute;inset-inline:0;bottom:0;padding:7px 10px;font-size:10.5px;font-weight:900;color:#DCE9FF;background:linear-gradient(180deg,rgba(6,12,24,0),rgba(6,12,24,.92));}
   </style>
+  <style id="sg-add-2026-12-29">
+    /* ---------- بحث سريع في الهيدر ---------- */
+    .sg-search{max-width:720px;margin:0 auto;padding:0 12px 9px;position:relative;}
+    .sg-search-form{display:flex;align-items:center;gap:7px;background:#0F1B2D;border:1px solid var(--sg-line);border-radius:12px;padding:0 10px;height:38px;}
+    .sg-search-form:focus-within{border-color:rgba(47,123,255,.65);box-shadow:0 0 0 3px rgba(47,123,255,.12);}
+    .sg-search-ic{display:flex;color:#7D93B0;flex:0 0 auto;}
+    .sg-search-form input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:none;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;}
+    .sg-search-form input::placeholder{color:#7D93B0;font-weight:700;}
+    .sg-search-x{flex:0 0 auto;border:0;background:rgba(255,255,255,.08);color:#B7C7DD;width:22px;height:22px;border-radius:7px;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit;}
+    .sg-search-x.hidden{display:none;}
+    .sg-search-out{position:absolute;inset-inline:12px;top:44px;z-index:45;background:#0F1B2D;border:1px solid rgba(47,123,255,.35);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);overflow:hidden;}
+    .sg-search-out.hidden{display:none;}
+    .sg-search-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:0;border-bottom:1px solid var(--sg-line);padding:10px 11px;color:#EAF1FF;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;text-align:start;}
+    .sg-search-item:last-child{border-bottom:0;}
+    .sg-search-item:active{background:rgba(47,123,255,.14);}
+    .sg-search-item span{font-size:10px;font-weight:800;color:#8FA3BE;flex:0 0 auto;}
+    .sg-search-empty{padding:11px;font-size:11.5px;font-weight:800;color:#C6D4E8;line-height:1.7;}
+    .sg-search-empty a{color:#7DD3FC;font-weight:900;}
+    /* ---------- معايا كام جنيه ---------- */
+    .sg-budget{background:linear-gradient(180deg,rgba(255,194,75,.10),rgba(19,31,51,0)),var(--sg-card);border:1px solid rgba(255,194,75,.30);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
+    .sg-budget b{font-size:13px;font-weight:900;color:#fff;}
+    .sg-budget-sub{font-size:10.5px;font-weight:700;color:var(--sg-mut);}
+    .sg-budget-row{display:flex;gap:7px;}
+    .sg-budget-row input{flex:1 1 auto;min-width:0;background:var(--sg-bg2);border:1px solid var(--sg-line);border-radius:10px;padding:9px 11px;font-size:14px;font-weight:900;color:#fff;text-align:center;font-family:inherit;outline:none;}
+    .sg-budget-row input:focus{border-color:var(--sg-gold);}
+    .sg-budget-row button{flex:0 0 auto;border:0;border-radius:10px;padding:0 16px;font-size:12px;font-weight:900;color:#1A1206;background:linear-gradient(135deg,#FFD27A,#FFC24B);font-family:inherit;cursor:pointer;}
+    .sg-budget-out{font-size:12px;font-weight:800;color:#DCE9FF;line-height:1.8;margin:0;}
+    .sg-budget-out b{color:#FFC24B;font-weight:900;}
+    .sg-budget-open{border:0;border-radius:9px;padding:7px 12px;margin-top:6px;font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);font-family:inherit;cursor:pointer;}
+    .sg-budget-out.hidden{display:none;}
+    /* ---------- الأكثر مبيعًا ---------- */
+    .sg-pkg-hot{display:inline-block;font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:linear-gradient(135deg,#FF8A3D,#FF5A1F);color:#fff;white-space:nowrap;}
+    /* ---------- لينك مين احنا ---------- */
+    .sg-about-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#8CC0FF;text-decoration:none;background:rgba(47,123,255,.12);border:1px solid rgba(47,123,255,.32);border-radius:10px;padding:8px 12px;}
+    .sg-idwarn{color:#FCD34D !important;}
+  </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
 
@@ -1865,6 +1901,15 @@
         <a class="sg-pill sg-pill-wa" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">استفسار</a>
         <a class="sg-pill sg-pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
+    </div>
+    <!-- بحث سريع: اكتب اسم اللعبة وهتوصلك على طول -->
+    <div class="sg-search">
+      <form class="sg-search-form" role="search" onsubmit="sgSearchSubmit(event)">
+        <span class="sg-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <input id="sgSearchInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="دور على لعبتك: ببجي، فري فاير، فيفا، بيس" aria-label="دور على لعبة" oninput="sgSearchRun(this.value)" onfocus="sgSearchRun(this.value)" />
+        <button type="button" class="sg-search-x hidden" id="sgSearchClear" onclick="sgSearchClear()" aria-label="مسح البحث">✕</button>
+      </form>
+      <div class="sg-search-out hidden" id="sgSearchOut" role="listbox" aria-label="نتايج البحث"></div>
     </div>
     <!-- سطر المواعيد تحت اسم المتجر، جوه الهيدر الثابت -->
     <div class="sg-hours" id="sgHours" aria-label="مواعيد الشغل">
@@ -2066,6 +2111,16 @@
           <span class="text-amber-400 text-sm leading-6">ℹ️</span>
           <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed"><span class="text-white font-black">البونص (+)</span> بتيجي من حدث هدايا الشراء جوه اللعبة نفسها، مش من المتجر.</p>
         </li>
+      </ul>
+    </section>
+
+    <!-- ===== الأمان ===== -->
+    <section id="sgSafety" aria-label="الأمان" class="rounded-3xl bg-slateDark border border-emerald-500/30 p-5 space-y-2.5">
+      <h2 class="text-base sm:text-lg font-black text-white">الأمان</h2>
+      <ul class="space-y-2 text-xs sm:text-sm font-bold text-slate-300 leading-relaxed">
+        <li>🔒 إحنا بنشحن بالـ <span class="text-white font-black">ID</span> بس — مش بنطلب منك باسورد ولا تسجيل دخول لحسابك في اللعبة.</li>
+        <li>💬 محدش من المتجر هيكلمك الأول ويطلب منك باسورد أو كود. لو حد عمل كده، اعرف إنه مش مننا.</li>
+        <li>💵 التحويل على رقم فودافون كاش اللي في المتجر بس <span dir="ltr" class="text-white font-black">01033511989</span>.</li>
       </ul>
     </section>
 
@@ -2405,6 +2460,14 @@
           ⚠️ تنبيه هام: مش بندخل خاص لحد ومش هنكلمك الأول.. أي حد هيخش يكلمك الأول اعرف إنه نصاب!
         </p>
       </div>
+
+      <nav aria-label="عن المتجر" class="border-t border-slate-800 pt-5">
+        <p class="text-xs font-black text-slate-400 mb-2">عن المتجر:</p>
+        <div class="flex flex-wrap gap-2 text-xs font-black">
+          <a href="/about.html" class="px-3 py-2 rounded-xl bg-electric/15 border border-electric/40 text-electric hover:bg-electric/25 transition">مين احنا — حكاية SG STORE</a>
+          <a href="/warranty.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">الضمان والشروط</a>
+        </div>
+      </nav>
 
       <nav aria-label="صفحات الألعاب" class="border-t border-slate-800 pt-5">
         <p class="text-xs font-black text-slate-400 mb-2">صفحات الألعاب بالأسعار وطريقة الدفع:</p>
@@ -3059,8 +3122,10 @@
       if (!raw) return { ok: false, message: kind === 'digits' ? 'اكتب رقم الـ ID بتاعك في اللعبة الأول.' : 'اكتب الـ ID أو بيانات حسابك الأول.' };
       if (kind === 'digits') {
         const digits = sgNormalizeDigits(raw);
-        if (!/^[0-9]+$/.test(digits)) return { ok: false, message: 'الـ ID لازم أرقام إنجليزي بس (0-9). اكتبه تاني من غير حروف أو مسافات.' };
-        if (digits.length < 8 || digits.length > 12) return { ok: false, message: 'رقم الـ ID بيتكون من 8 لـ 12 رقم. اتأكد من الـ ID اللي جوه اللعبة.' };
+        // الأرقام مؤكدة لكل الألعاب اللي بتتشحن بالـ ID. الطول مش قاعدة مؤكدة،
+        // فبننبّه عليه بس ومبنمنعش الطلب — العميل هو اللي يعرف الـ ID بتاعه.
+        if (!/^[0-9]+$/.test(digits)) return { ok: false, message: 'الـ ID لازم أرقام إنجليزي بس (0-9). شيل الحروف والرموز واكتبه تاني.' };
+        if (digits.length < 6 || digits.length > 12) return { ok: true, value: digits, warn: 'الـ ID عادةً من 8 لـ 12 رقم — اتأكد إنه صح. الطلب هيمشي زي ما هو.' };
         return { ok: true, value: digits };
       }
       if (raw.length < 3) return { ok: false, message: 'اكتب الـ ID أو بيانات حسابك كاملة الأول.' };
@@ -4227,6 +4292,13 @@
       const giftChkReset = document.getElementById('modalGiftCheck');
       if (giftChkReset) giftChkReset.checked = false;
       sgGiftToggle(false);
+      // فاكرين آخر ID كتبه العميل على الجهاز ده، بنحطه له جاهز (لو الشحن مش هدية)
+      if (idInput && checkoutState.item && checkoutState.item.idKind === 'digits') {
+        var savedId = sgSavedIdGet();
+        if (savedId) idInput.value = savedId;
+      }
+      sgModalIdWarn('');
+      sgIdLiveInit();
       sgLoyalPaint();
 
       updateModalContent();
@@ -4527,8 +4599,10 @@
           const idCheck = sgCheckPlayerId(playerIdVal, 'digits');
           if (!idCheck.ok) { sgModalIdError(idCheck.message); showToast(idCheck.message); if (idInput) idInput.focus(); return; }
           sgModalIdError('');
+          sgModalIdWarn(idCheck.warn || '');
           playerIdVal = idCheck.value;
           if (idInput) idInput.value = playerIdVal;
+          sgSavedIdSet(playerIdVal);
         } else {
           const phoneCheck = sgCheckPhone(receiverVal);
           if (!phoneCheck.ok) { showToast(phoneCheck.message); if (receiverInput) receiverInput.focus(); return; }
@@ -4539,8 +4613,10 @@
         const idCheck = sgCheckPlayerId(playerIdVal, item.idKind || (item.requiresId ? 'digits' : 'none'));
         if (!idCheck.ok) { sgModalIdError(idCheck.message); showToast(idCheck.message); if (idInput) idInput.focus(); return; }
         sgModalIdError('');
+        sgModalIdWarn(idCheck.warn || '');
         playerIdVal = idCheck.value;
         if (idInput) idInput.value = playerIdVal;
+        if ((item.idKind || '') === 'digits' || item.requiresId) sgSavedIdSet(playerIdVal);
       }
 
       const totalAmount = item.unitPrice * checkoutState.quantity;
@@ -5124,11 +5200,12 @@
     var tag = o.tag ? '<span class="sg-pkg-tag">' + sgEsc(o.tag) + '</span>' : '';
     var value = o.value ? '<span class="sg-pkg-value">' + sgEsc(o.value) + '</span>' : '';
     var best = o.best ? '<span class="sg-pkg-value sg-pkg-best">أفضل قيمة</span>' : '';
+    var hot = o.hot ? '<span class="sg-pkg-hot">🔥 الأكثر مبيعًا</span>' : '';
     var sub = o.sub ? '<div class="sg-pkg-sub">' + sgEsc(o.sub) + '</div>' : '';
     return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
       + '<div class="sg-pkg-top">'
       + '<div class="sg-pkg-amt">' + o.amountHtml + '</div>'
-      + '<div class="sg-pkg-corners">' + tag + value + best + '</div>'
+      + '<div class="sg-pkg-corners">' + hot + tag + value + best + '</div>'
       + '</div>'
       + sub + (o.totalHtml || '')
       + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
@@ -5193,7 +5270,8 @@
   }
 
   function sgUcCards() {
-    return '<div class="sg-pkg-grid">' + PUBG_UC_PACKAGES.map(function (p) {
+    var list = sgOrderByBestSellers(PUBG_UC_PACKAGES, 'pubg');
+    return '<div class="sg-pkg-grid">' + list.map(function (p, i) {
       var bonus = sgBonusFor(p);
       var total = p.base + bonus;
       var tag = sgCleanTag(p.tag);
@@ -5202,7 +5280,7 @@
         ? 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' و ' + sgU(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgU(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgU('ID') + ' بعد تأكيد التحويل.'
         : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
-        id: p.id, tag: tag, vip: !!p.vip,
+        id: p.id, tag: tag, vip: !!p.vip, hot: sgIsHot(i),
         best: p.id === sgBestValueId(PUBG_UC_PACKAGES, 'base', sgBonusFor),
         amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و ' + sgU(sgNum(bonus) + ' UC') + '</em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
@@ -5212,7 +5290,7 @@
           : '<div class="sg-pkg-total">شحن بالـ ID</div>',
         price: p.price, open: 'openPubgOrderModal', desc: desc
       });
-    }).join('') + '</div>' + sgCalcBlock();
+    }).join('') + '</div>' + sgCalcBlock() + sgBudgetBlock('pubg');
   }
 
   function sgCalcBlock() {
@@ -5274,42 +5352,42 @@
       return;
     }
     if (key === 'freefire') {
-      wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(FREE_FIRE_PACKAGES, 'freefire').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
           best: p.id === sgBestValueId(FREE_FIRE_PACKAGES, 'gems'),
           amountHtml: sgU(sgNum(p.gems) + ' <small>جوهرة</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openFreeFireOrderModal',
           desc: 'شحن ' + sgU(sgNum(p.gems) + ' جوهرة') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
-      }).join('') + '</div>';
+      }).join('') + '</div>' + sgBudgetBlock('freefire');
       return;
     }
     if (key === 'fifa') {
-      wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(FIFA_FC_PACKAGES, 'fifa').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
           best: p.id === sgBestValueId(FIFA_FC_PACKAGES, 'points'),
           amountHtml: sgU(sgNum(p.points) + ' <small>Point</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openFifaOrderModal',
           desc: 'شحن ' + sgU(sgNum(p.points) + ' FC Point') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
-      }).join('') + '</div>';
+      }).join('') + '</div>' + sgBudgetBlock('fifa');
       return;
     }
     if (key === 'pes') {
-      wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
+      wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(PES_COIN_PACKAGES, 'pes').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
           best: p.id === sgBestValueId(PES_COIN_PACKAGES, 'coins'),
           amountHtml: sgU(sgNum(p.coins) + ' <small>كوين</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openPesOrderModal',
           desc: 'شحن ' + sgU(sgNum(p.coins) + ' كوين') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.'
         });
-      }).join('') + '</div>';
+      }).join('') + '</div>' + sgBudgetBlock('pes');
       return;
     }
     if (key === 'growth') {
@@ -5452,5 +5530,204 @@
 
 </script>
 
+<script>
+  /* ===== إضافات 2026-12-29: بحث سريع، معايا كام جنيه، الأكثر مبيعًا، ID محفوظ ===== */
+
+  // ===== الأكثر مبيعًا: ترتيب الباقات في كل لعبة =====
+  // غيّر الأرقام اللي تحت بس لو عايز باقة تطلع الأول، والباقي بيتحط وراها لوحده.
+  window.SG_BEST_SELLERS = {
+    pubg:     ['uc-1', 'uc-4', 'uc-7', 'uc-12', 'uc-16'],
+    freefire: ['ff-1', 'ff-4', 'ff-3', 'ff-7'],
+    fifa:     ['fc-1', 'fc-3', 'fc-6', 'fc-9'],
+    pes:      ['pes-1', 'pes-3', 'pes-7', 'pes-10']
+  };
+  var SG_HOT_COUNT = 3; // أول كام باقة تاخد شارة «الأكثر مبيعًا»
+
+  function sgBestSellerIds(game) {
+    var all = window.SG_BEST_SELLERS || {};
+    return (all && all[game]) ? all[game] : [];
+  }
+  function sgOrderByBestSellers(list, game) {
+    var ids = sgBestSellerIds(game);
+    if (!ids || !ids.length) return list;
+    var byId = {}, out = [], used = {};
+    (list || []).forEach(function (p) { if (p && p.id) byId[p.id] = p; });
+    ids.forEach(function (id) { if (byId[id] && !used[id]) { out.push(byId[id]); used[id] = true; } });
+    (list || []).forEach(function (p) { if (p && p.id && !used[p.id]) { out.push(p); used[p.id] = true; } });
+    return out;
+  }
+  function sgIsHot(i) { return i < SG_HOT_COUNT; }
+
+  // ===== معايا كام جنيه؟ (عكس حاسبة الشدات: بتحسب من الفلوس للكمية) =====
+  function sgMoneyCfg(game) {
+    if (game === 'pubg') return { list: PUBG_UC_PACKAGES, qty: 'base', unit: 'شدة', tag: 'UC', bonus: true, open: 'openPubgOrderModal' };
+    if (game === 'freefire') return { list: FREE_FIRE_PACKAGES, qty: 'gems', unit: 'جوهرة', tag: 'جوهرة', bonus: false, open: 'openFreeFireOrderModal' };
+    if (game === 'fifa') return { list: FIFA_FC_PACKAGES, qty: 'points', unit: 'Point', tag: 'Point', bonus: false, open: 'openFifaOrderModal' };
+    if (game === 'pes') return { list: PES_COIN_PACKAGES, qty: 'coins', unit: 'كوين', tag: 'كوين', bonus: false, open: 'openPesOrderModal' };
+    return null;
+  }
+  function sgBudgetBlock(game) {
+    if (!sgMoneyCfg(game)) return '';
+    return '<div class="sg-budget" id="sgBudget" aria-label="معايا كام جنيه">'
+      + '<div><b>معايا كام جنيه؟</b> <span class="sg-budget-sub">اكتب المبلغ ونقولك تجيب بيه إيه</span></div>'
+      + '<div class="sg-budget-row">'
+      + '<input id="sgBudgetInput" type="tel" inputmode="numeric" placeholder="مثال: 200" aria-label="المبلغ بالجنيه" />'
+      + '<button type="button" onclick="sgBudgetRun()">اعرف</button>'
+      + '</div>'
+      + '<p class="sg-budget-out hidden" id="sgBudgetOut"></p>'
+      + '</div>';
+  }
+  function sgBudgetRun() {
+    var cfg = sgMoneyCfg(sgCurrentGame);
+    var inp = document.getElementById('sgBudgetInput');
+    var out = document.getElementById('sgBudgetOut');
+    if (!cfg || !out) return;
+    var n = parseInt(String((inp && inp.value) || '').replace(/[^0-9]/g, ''), 10);
+    out.classList.remove('hidden');
+    if (!n || n <= 0) { out.innerHTML = 'اكتب المبلغ اللي معاك الأول.'; return; }
+    var best = null, cheapest = null;
+    cfg.list.forEach(function (p) {
+      var price = Number(p.price);
+      if (!isFinite(price)) return;
+      if (!cheapest || price < Number(cheapest.price)) cheapest = p;
+      if (price > n) return;
+      var base = Number(p[cfg.qty]) || 0;
+      var q = base + (cfg.bonus ? Number(sgBonusFor(p) || 0) : 0);
+      if (!best || q > best.q || (q === best.q && price < Number(best.p.price))) best = { p: p, q: q, base: base };
+    });
+    if (!best) {
+      out.innerHTML = 'أرخص باقة عندنا ' + sgU(sgNum(cheapest[cfg.qty]) + ' ' + cfg.tag) + ' بـ ' + sgU(sgNum(cheapest.price) + ' ج.م') + '. شوف باقة تانية فوق.'
+        + '<br><button type="button" class="sg-budget-open" onclick="' + cfg.open + '(' + JSON.stringify(String(cheapest.id)) + ')">اطلب الباقة دي</button>';
+      return;
+    }
+    var left = n - Number(best.p.price);
+    var gift = best.q - best.base;
+    out.innerHTML = 'بـ <b>' + sgU(sgNum(n) + ' ج.م') + '</b> تجيب <b>' + sgU(sgNum(best.q) + ' ' + cfg.unit) + '</b>'
+      + (gift > 0 ? ' (' + sgU(sgNum(best.base) + ' ' + cfg.tag) + ' + ' + sgU(sgNum(gift) + ' هدية') + ')' : '')
+      + ' من باقة ' + sgU(sgNum(best.p.price) + ' ج.م')
+      + (left > 0 ? '، ويفضل معاك ' + sgU(sgNum(left) + ' ج.م') : '')
+      + '<br><button type="button" class="sg-budget-open" onclick="' + cfg.open + '(' + JSON.stringify(String(best.p.id)) + ')">اطلب الباقة دي</button>';
+  }
+
+  // ===== بحث سريع: العميل يكتب اسم اللعبة ويروح عليها =====
+  var SG_SEARCH = [
+    { game: 'pubg', tab: 'uc', title: 'ببجي موبايل — شدات UC', sub: 'شحن بالـ ID', words: 'ببجي بوبجي pubg uc شدات شدة ببجي موبايل ببجي العالمية' },
+    { game: 'pubg', tab: 'prime', title: 'ببجي برايم — اشتراك', sub: 'اشتراك', words: 'برايم prime اشتراك ببجي' },
+    { game: 'pubg', tab: 'primeplus', title: 'برايم بلس', sub: 'اشتراك', words: 'برايم بلس prime plus primeplus اشتراك' },
+    { game: 'pubg', tab: 'growth', title: 'حزم الازدهار — ببجي', sub: 'شحن بالـ ID', words: 'ازدهار جحفلة ماتريال كريستال growth' },
+    { game: 'pubg', tab: 'popularity', title: 'بيع شعبية وجحفلة', sub: 'بنشتري منك', words: 'شعبية جحفلة هيلي بيع popularity' },
+    { game: 'freefire', tab: 'uc', title: 'فري فاير — جواهر', sub: 'شحن بالـ ID', words: 'فري فاير فاير فري fire free ff جواهر جوهرة' },
+    { game: 'fifa', tab: 'uc', title: 'فيفا FC — Points', sub: 'شحن بالـ ID', words: 'فيفا fifa fc points نقاط فيفا موبايل' },
+    { game: 'pes', tab: 'uc', title: 'بيس — كوينز', sub: 'شحن بالـ ID', words: 'بيس pes efootball كوين كوينز' }
+  ];
+  function sgNormText(v) {
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[^0-9a-z\u0600-\u06FF\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function sgSearchMatches(q) {
+    var nq = sgNormText(q);
+    if (!nq) return [];
+    var parts = nq.split(' ');
+    var out = [];
+    SG_SEARCH.forEach(function (e) {
+      var w = sgNormText(e.words + ' ' + e.title);
+      for (var i = 0; i < parts.length; i++) { if (parts[i] && w.indexOf(parts[i]) < 0) return; }
+      out.push(e);
+    });
+    return out.slice(0, 5);
+  }
+  function sgSearchRun(v) {
+    var out = document.getElementById('sgSearchOut');
+    var clearBtn = document.getElementById('sgSearchClear');
+    if (!out) return;
+    var q = String(v == null ? '' : v).trim();
+    if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+    if (!q) { out.classList.add('hidden'); out.innerHTML = ''; return; }
+    var hits = sgSearchMatches(q);
+    if (!hits.length) {
+      out.innerHTML = '<div class="sg-search-empty">مفيش لعبة بالاسم ده عندنا دلوقتي. <a href="#sgSoon" onclick="sgSearchClear()">اطلب لعبتك</a> وهنجيبها لك.</div>';
+    } else {
+      out.innerHTML = hits.map(function (e) {
+        return '<button type="button" class="sg-search-item" role="option" onclick="sgSearchPick(' + JSON.stringify(e.game) + ',' + JSON.stringify(e.tab) + ')">'
+          + '<b>' + sgEsc(e.title) + '</b><span>' + sgEsc(e.sub) + '</span></button>';
+      }).join('');
+    }
+    out.classList.remove('hidden');
+  }
+  function sgSearchPick(game, tab) {
+    sgSearchClear();
+    var inp = document.getElementById('sgSearchInput');
+    if (inp) { try { inp.blur(); } catch (e) {} }
+    openGame(game);
+    if (tab && tab !== 'uc' && typeof sgSelectTab === 'function') sgSelectTab(tab);
+    try { document.getElementById('gameScreen').scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+  function sgSearchSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var inp = document.getElementById('sgSearchInput');
+    var hits = sgSearchMatches(inp ? inp.value : '');
+    if (hits.length) sgSearchPick(hits[0].game, hits[0].tab);
+  }
+  function sgSearchClear() {
+    var inp = document.getElementById('sgSearchInput');
+    var out = document.getElementById('sgSearchOut');
+    var cb = document.getElementById('sgSearchClear');
+    if (inp) inp.value = '';
+    if (out) { out.classList.add('hidden'); out.innerHTML = ''; }
+    if (cb) cb.classList.add('hidden');
+  }
+  document.addEventListener('click', function (e) {
+    var box = document.querySelector('.sg-search');
+    if (box && !box.contains(e.target)) {
+      var out = document.getElementById('sgSearchOut');
+      if (out) out.classList.add('hidden');
+    }
+  });
+
+  // ===== حفظ الـ ID على الجهاز =====
+  function sgSavedIdGet() { try { return localStorage.getItem('sg_pid') || ''; } catch (e) { return ''; } }
+  function sgSavedIdSet(v) {
+    try { var t = String(v == null ? '' : v).trim(); if (t) localStorage.setItem('sg_pid', t); } catch (e) {}
+  }
+
+  // ===== تنبيه الـ ID (مش بيمنع الطلب) =====
+  function sgModalIdWarn(msg) {
+    var hint = document.getElementById('modalPlayerIdHint');
+    if (!hint) return;
+    var item = checkoutState.item;
+    var base = (item && item.idHint) || 'تأكد من كتابة الـ ID الخاص بحسابك بدقة.';
+    if (typeof sgGiftOn === 'function' && sgGiftOn()) base = 'الهدية هتتشحن على الآي دي دا — اتأكد منه مع صاحبك قبل ما تبعت.';
+    if (!msg) { hint.textContent = base; hint.classList.remove('sg-idwarn'); return; }
+    hint.textContent = msg;
+    hint.classList.add('sg-idwarn');
+  }
+  function sgIdLiveInit() {
+    var el = document.getElementById('modalPlayerIdInput');
+    if (!el || el.getAttribute('data-sg-live') === '1') return;
+    el.setAttribute('data-sg-live', '1');
+    el.addEventListener('input', function () {
+      var item = checkoutState.item;
+      var kind = item ? (item.idKind || (item.requiresId ? 'digits' : 'none')) : 'none';
+      if (kind !== 'digits') return;
+      var raw = String(el.value == null ? '' : el.value).trim();
+      var err = document.getElementById('modalPlayerIdError');
+      if (!raw) { if (err) { err.textContent = ''; err.classList.add('hidden'); } sgModalIdWarn(''); return; }
+      var digits = sgNormalizeDigits(raw);
+      var bad = !/^[0-9]+$/.test(digits);
+      if (err) {
+        if (bad) { err.textContent = 'الـ ID أرقام بس — شيل أي حروف أو رموز.'; err.classList.remove('hidden'); }
+        else { err.textContent = ''; err.classList.add('hidden'); }
+      }
+      if (!bad && (digits.length < 6 || digits.length > 12)) sgModalIdWarn('الـ ID عادةً من 8 لـ 12 رقم — اتأكد إنه صح.');
+      else sgModalIdWarn('');
+    });
+  }
+</script>
 </body>
 </html>
