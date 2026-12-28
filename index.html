@@ -1725,6 +1725,22 @@
     .sg-why-txt b{display:block;font-size:13.5px;font-weight:900;color:#fff;line-height:1.25;}
     .sg-why-txt span{display:block;font-size:11px;font-weight:700;color:var(--sg-mut);margin-top:2px;line-height:1.35;}
 
+    /* ---------- زرار اطلب دلوقتي الثابت ---------- */
+    .sg-cta{position:fixed;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;max-width:696px;margin:0 auto;
+      display:none;align-items:center;justify-content:center;gap:7px;height:46px;border:0;border-radius:14px;
+      background:linear-gradient(135deg,#5AA2FF,#2F7BFF);color:#fff;font-family:inherit;font-size:14px;font-weight:900;
+      box-shadow:0 10px 24px -10px rgba(47,123,255,.95),0 2px 8px rgba(0,0,0,.35);cursor:pointer;}
+    .sg-cta.on{display:flex;}
+    body.sg-cta-open{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));}
+    @media (min-width:720px){ .sg-cta{display:none !important;} body.sg-cta-open{padding-bottom:0;} }
+
+    /* ---------- شريط المواعيد (متجهز، مخفي لحد ما يتفعّل) ---------- */
+    .sg-hours{display:none;background:rgba(47,123,255,.10);border-top:1px solid var(--sg-line);}
+    .sg-hours.on{display:block;}
+    .sg-hours-in{max-width:720px;margin:0 auto;padding:5px 10px;text-align:center;font-size:10.5px;font-weight:800;color:#BBD3F2;line-height:1.45;}
+    .sg-hours-in b{color:#fff;font-weight:900;}
+    .sg-hours-in .dot{color:#5A7BA6;padding:0 4px;}
+
     /* ---------- إثباتات الشحن ---------- */
     .sg-proofs.hidden{display:none !important;}
     .sg-proof-track{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;}
@@ -1759,6 +1775,12 @@
       <div class="sg-top-actions">
         <a class="sg-pill sg-pill-wa" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">استفسار</a>
         <a class="sg-pill sg-pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+      </div>
+    </div>
+    <!-- سطر المواعيد تحت اسم المتجر، جوه الهيدر الثابت -->
+    <div class="sg-hours" id="sgHours" aria-label="مواعيد الشغل">
+      <div class="sg-hours-in">
+        <b>شغالين من ١٠ صباحًا لحد ١٢ بالليل</b><span class="dot">•</span>الشحن بياخد ٥–١٠ دقايق
       </div>
     </div>
   </header>
@@ -2292,6 +2314,8 @@
 </footer>
 
   <!-- Interactive Checkout / Order Modal -->
+  <button type="button" class="sg-cta" id="sgCta" onclick="sgGoPackages()" aria-label="اطلب دلوقتي">اطلب دلوقتي</button>
+
   <div id="orderModalBackdrop" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div
       id="orderModalBox"
@@ -2324,6 +2348,10 @@
             <div id="modalPackTitle" class="text-base sm:text-lg font-black text-white">
               60 + 60 UC
             </div>
+            <button type="button" onclick="sgCopyPkgLink()" class="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-electric/30 bg-electric/10 px-2 py-1 text-[10.5px] font-black text-electric cursor-pointer">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0L6 13a3.5 3.5 0 0 0 5 5l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              انسخ لينك الباقة
+            </button>
             <div id="modalPackSub" class="text-xs font-bold text-amber-300 mt-0.5">
               الإجمالي: 120 شدة (منهم 60 من حدث الشراء)
             </div>
@@ -3540,6 +3568,7 @@
       const pkg = PES_COIN_PACKAGES.find((p) => p.id === pkgId);
       if (!pkg) return;
 
+      SG_CURRENT_PKG = { g: 'pes', id: pkgId };
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
@@ -3615,6 +3644,7 @@
       const pkg = FIFA_FC_PACKAGES.find((p) => p.id === pkgId);
       if (!pkg) return;
 
+      SG_CURRENT_PKG = { g: 'fifa', id: pkgId };
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
@@ -3690,6 +3720,7 @@
       const pkg = FREE_FIRE_PACKAGES.find((p) => p.id === pkgId);
       if (!pkg) return;
 
+      SG_CURRENT_PKG = { g: 'freefire', id: pkgId };
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
@@ -3817,6 +3848,7 @@
 
       const bonus = sgBonusFor(pkg);
       const totalUc = pkg.base + bonus;
+      SG_CURRENT_PKG = { g: 'pubg', id: pkgId };
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
@@ -4374,6 +4406,84 @@
       showToast('الطلب اتنسخ — ابعته وهنستلمه على طول.');
     }
 
+    // ===== لينك مباشر للباقة: ?g=pubg&p=uc-4 =====
+    var SG_CURRENT_PKG = null;
+    function sgPkgUrl(game, id) {
+      return location.origin + '/?g=' + encodeURIComponent(game) + '&p=' + encodeURIComponent(id);
+    }
+    function sgCopyPkgLink() {
+      if (!SG_CURRENT_PKG) return;
+      var url = sgPkgUrl(SG_CURRENT_PKG.g, SG_CURRENT_PKG.id);
+      var done = function () { try { showToast('اتنسخ لينك الباقة ✅'); } catch (e) {} };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () { done(); });
+          return;
+        }
+      } catch (e) {}
+      done();
+    }
+    function sgHandlePkgLink() {
+      var q;
+      try { q = new URLSearchParams(location.search); } catch (e) { return; }
+      var g = String(q.get('g') || '').toLowerCase();
+      var pid = String(q.get('p') || '').trim();
+      if (!g || !pid) return;
+      var openers = { pubg: openPubgOrderModal, freefire: openFreeFireOrderModal, fifa: openFifaOrderModal, pes: openPesOrderModal };
+      var fn = openers[g];
+      if (!fn) return;
+      setTimeout(function () {
+        try { if (typeof switchTab === 'function') switchTab(g, false); } catch (e) {}
+        try { fn(pid); } catch (e) {}
+      }, 250);
+    }
+
+    // ===== زرار «اطلب دلوقتي» الثابت =====
+    // بيتفعّل من SG_STICKY_CTA، وبيختفي لما قسم الباقات يبقى في الشاشة أو لما نافذة الطلب تفتح.
+    var SG_STICKY_CTA = true;
+    function sgGoPackages() {
+      var target = document.getElementById('gameScreen');
+      var open = target && !target.classList.contains('hidden');
+      var el = open ? (document.getElementById('gameScreen') || document.getElementById('gamesSection')) : document.getElementById('gamesSection');
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    }
+    function sgCtaInit() {
+      var btn = document.getElementById('sgCta');
+      if (!btn || !SG_STICKY_CTA) return;
+      var games = document.getElementById('gamesSection');
+      var modal = document.getElementById('orderModalBackdrop');
+      var gamesInView = false;
+      function paint() {
+        var scrolled = (window.pageYOffset || document.documentElement.scrollTop || 0) > 260;
+        var modalOpen = modal && !modal.classList.contains('hidden');
+        var show = scrolled && !gamesInView && !modalOpen;
+        btn.classList.toggle('on', show);
+        document.body.classList.toggle('sg-cta-open', show);
+      }
+      if (games && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          gamesInView = entries[0].isIntersecting;
+          paint();
+        }, { rootMargin: '-40px 0px 0px 0px', threshold: 0.01 }).observe(games);
+      }
+      window.addEventListener('scroll', paint, { passive: true });
+      window.addEventListener('resize', paint);
+      if (modal) {
+        new MutationObserver(paint).observe(modal, { attributes: true, attributeFilter: ['class'] });
+      }
+      paint();
+    }
+
+    // ===== شريط المواعيد: متجهز بس مش ظاهر =====
+    // عشان يظهر: خلي SG_HOURS_ENABLED = true
+    var SG_HOURS_ENABLED = true;
+    function sgHoursInit() {
+      var box = document.getElementById('sgHours');
+      if (!box) return;
+      box.classList.toggle('on', !!SG_HOURS_ENABLED);
+    }
+
     // ===== آخر طلب على الجهاز دا (بيتحفظ محلياً، مفيش حسابات ولا تسجيل) =====
     function sgLastOrderGet() {
       try {
@@ -4485,6 +4595,9 @@
       } catch (e) {}
       sgHandleOrderAgain();
       sgProofsInit();
+      sgCtaInit();
+      sgHoursInit();
+      sgHandlePkgLink();
       renderPopularitySections();
       renderGrowthPackages();
       renderFreeFirePackages();
