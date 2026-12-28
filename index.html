@@ -1758,6 +1758,11 @@
     .sg-open.is-closed{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.35);color:#CBD5E1;}
     .sg-open.is-closed i{background:#94A3B8;}
 
+    /* ---------- نقاط الولاء ---------- */
+    .sg-loyal{background:rgba(255,194,75,.09);border:1px solid rgba(255,194,75,.32);border-radius:14px;padding:10px 12px;}
+    .sg-loyal b{display:block;font-size:12.5px;font-weight:900;color:#FCD34D;}
+    .sg-loyal span{display:block;font-size:10.5px;font-weight:800;color:#D9C8A6;margin-top:3px;line-height:1.45;}
+
     /* ---------- قريبًا + اطلب لعبتك ---------- */
     .sg-soon{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;}
     .sg-soon-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -2462,14 +2467,6 @@
             <div id="modalPackTitle" class="text-base sm:text-lg font-black text-white">
               60 + 60 UC
             </div>
-            <button type="button" onclick="sgCopyPkgLink()" class="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-electric/30 bg-electric/10 px-2 py-1 text-[10.5px] font-black text-electric cursor-pointer">
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0L6 13a3.5 3.5 0 0 0 5 5l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-              انسخ لينك الباقة
-            </button>
-            <button type="button" onclick="sgSharePkg()" class="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2 py-1 text-[10.5px] font-black text-emerald-300 cursor-pointer">
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20.5 3.5 3.8 9.9c-.9.3-.9 1.5 0 1.8l6.1 2.1 2.1 6.1c.3.9 1.5.9 1.8 0l6.4-16.7c.3-.8-.5-1.5-1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-              شارك الباقة
-            </button>
             <div id="modalPackSub" class="text-xs font-bold text-amber-300 mt-0.5">
               الإجمالي: 120 شدة (منهم 60 من حدث الشراء)
             </div>
@@ -2593,6 +2590,13 @@
             class="sg-disc-in"
           />
           <p class="sg-disc-hint">لو معاك كود، اكتبه هنا — بيوصل مع الطلب.</p>
+        </div>
+
+        <div id="modalLoyalty" class="hidden">
+          <div class="sg-loyal">
+            <b>طلباتك معانا</b>
+            <span id="modalLoyaltyText"></span>
+          </div>
         </div>
 
         <div id="modalReceiverFieldWrapper" class="hidden">
@@ -2897,6 +2901,7 @@
           sgTelegramLine('السعر', d.price),
           sgTelegramLine('طريقة الدفع', d.payment),
           sgTelegramLine(d.gift ? '🎁 ID الهدية' : 'ID اللاعب', d.playerId),
+          sgTelegramLine('نقاط الولاء', d.orderNo ? ('الطلب رقم ' + d.orderNo + ' من العميل دا' + (Number(d.orderNo) % 5 === 0 ? ' — بقى ليه خصم' : '')) : ''),
           sgTelegramLine('هدية', d.gift ? ('أيوه — على آي دي صاحب العميل' + (d.giftName ? ' / اسمه: ' + String(d.giftName).trim() : '')) : ''),
           sgTelegramLine('اسم العميل', customerName),
           sgTelegramLine('واتساب العميل', d.contact),
@@ -2923,6 +2928,7 @@
         fd.set('code', d.code || '');
         fd.set('gift', d.gift || '');
         fd.set('giftName', d.giftName || '');
+        fd.set('orderNo', d.orderNo || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4083,6 +4089,29 @@
       el.classList.remove('hidden');
     }
 
+    // ===== نقاط الولاء: عدّاد على جهاز العميل، والموقع مش بيحسب فلوس =====
+    function sgLoyalGet() {
+      var n = 0;
+      try { n = parseInt(localStorage.getItem('sg_orders') || '0', 10) || 0; } catch (e) {}
+      return n;
+    }
+    function sgLoyalPaint() {
+      var box = document.getElementById('modalLoyalty');
+      var txt = document.getElementById('modalLoyaltyText');
+      if (!box || !txt) return;
+      var n = sgLoyalGet();
+      if (n <= 0) { box.classList.add('hidden'); return; }
+      var left = 5 - (n % 5);
+      if (left === 5) left = 0;
+      txt.textContent = 'عملت ' + n + ' طلب معانا' + (left > 0 ? ' — فاضل ' + left + ' وتاخد خصم.' : ' — بقى ليك خصم عندنا، اكتب كود الخصم لو وصلك.');
+      box.classList.remove('hidden');
+    }
+    function sgLoyalBump() {
+      var n = sgLoyalGet() + 1;
+      try { localStorage.setItem('sg_orders', String(n)); } catch (e) {}
+      return n;
+    }
+
     // ===== شحن هدية =====
     function sgGiftOn() { const c = document.getElementById('modalGiftCheck'); return !!(c && c.checked); }
     function sgGiftRelabel() {
@@ -4122,6 +4151,7 @@
       const giftChkReset = document.getElementById('modalGiftCheck');
       if (giftChkReset) giftChkReset.checked = false;
       sgGiftToggle(false);
+      sgLoyalPaint();
 
       updateModalContent();
       if (backdrop) {
@@ -4382,6 +4412,7 @@
       const modalDiscountInput = document.getElementById('modalDiscountInput');
       const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
       const giftOn = sgGiftOn();
+      const orderNo = sgLoyalBump();
       const giftNameEl = document.getElementById('modalGiftNameInput');
       const giftName = giftOn && giftNameEl ? giftNameEl.value.trim().slice(0, 40) : '';
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
@@ -4511,6 +4542,7 @@
         code: discountCode,
         gift: giftOn ? '1' : '',
         giftName: giftName,
+        orderNo: String(orderNo),
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -4684,27 +4716,6 @@
     var SG_CURRENT_PKG = null;
     function sgPkgUrl(game, id) {
       return location.origin + '/?g=' + encodeURIComponent(game) + '&p=' + encodeURIComponent(id);
-    }
-    function sgSharePkg() {
-      if (!SG_CURRENT_PKG) return;
-      var it = checkoutState.item || {};
-      var url = sgPkgUrl(SG_CURRENT_PKG.g, SG_CURRENT_PKG.id);
-      var name = (it.badge ? it.badge + ' — ' : '') + (it.title || '');
-      var msg = 'شوف الباقة دي في SG STORE: ' + name + '\n' + url;
-      var wa = 'https://wa.me/?text=' + encodeURIComponent(msg);
-      try { window.open(wa, '_blank', 'noopener'); } catch (e) { location.href = wa; }
-    }
-    function sgCopyPkgLink() {
-      if (!SG_CURRENT_PKG) return;
-      var url = sgPkgUrl(SG_CURRENT_PKG.g, SG_CURRENT_PKG.id);
-      var done = function () { try { showToast('اتنسخ لينك الباقة ✅'); } catch (e) {} };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(done).catch(function () { done(); });
-          return;
-        }
-      } catch (e) {}
-      done();
     }
     function sgHandlePkgLink() {
       var q;
