@@ -1712,6 +1712,17 @@
     .sg-disc-in::placeholder{letter-spacing:0;font-weight:700;color:#64748B;}
     .sg-disc-in:focus{border-color:var(--sg-blue);}
     .sg-disc-hint{font-size:11px;font-weight:700;color:#94A3B8;margin-top:5px;}
+    .sg-gift{display:flex;align-items:center;gap:10px;width:100%;background:#0B101B;border:2px solid #334155;border-radius:14px;padding:11px 13px;cursor:pointer;min-height:48px;}
+    .sg-gift input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+    .sg-gift-sw{flex:0 0 auto;width:42px;height:24px;border-radius:999px;background:#334155;position:relative;transition:background .18s;}
+    .sg-gift-sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#94A3B8;transition:transform .18s,background .18s;}
+    .sg-gift input:checked + .sg-gift-sw{background:rgba(34,197,94,.25);}
+    .sg-gift input:checked + .sg-gift-sw::after{transform:translateX(-18px);background:#22C55E;}
+    .sg-gift-ic{flex:0 0 auto;color:#22C55E;display:flex;}
+    .sg-gift-tx{font-size:13px;font-weight:900;color:#E2E8F0;line-height:1.35;}
+    .sg-gift-tx small{display:block;font-size:10.5px;font-weight:700;color:#94A3B8;margin-top:2px;}
+    .sg-gift.is-on{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.08);}
+    .sg-gift-box{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.35);border-radius:14px;padding:12px 13px;margin-top:9px;}
 
     /* ---------- ليه تشتري مننا ---------- */
     .sg-why{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:16px;padding:13px 13px 5px;}
@@ -1757,16 +1768,6 @@
     body.sg-cta-open .sg-wa-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px));}
     @media (min-width:720px){ .sg-wa-fab{width:48px;height:48px;bottom:24px;inset-inline-start:24px;} }
 
-    /* ---------- جيب صاحبك ---------- */
-    .sg-ref{background:linear-gradient(135deg,rgba(255,194,75,.13),rgba(47,123,255,.12));border:1px solid rgba(255,194,75,.32);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
-    .sg-ref-txt b{display:block;font-size:13px;font-weight:900;color:#fff;line-height:1.25;}
-    .sg-ref-txt span{display:block;font-size:10.5px;font-weight:700;color:#D9C8A6;margin-top:2px;line-height:1.4;}
-    .sg-ref-row{display:flex;align-items:center;gap:6px;}
-    .sg-ref-code{flex:1 1 auto;min-width:0;text-align:center;background:rgba(0,0,0,.28);border:1px dashed rgba(255,194,75,.55);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:900;color:var(--sg-gold);letter-spacing:2px;}
-    .sg-ref-btn{flex:0 0 auto;border:0;border-radius:10px;padding:9px 12px;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;}
-    .sg-ref-copy{background:rgba(255,255,255,.1);color:#fff;}
-    .sg-ref-share{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;text-decoration:none;display:inline-block;}
-    .sg-ref-hint{margin:0;font-size:10.5px;font-weight:800;color:#FCD34D;}
 
     /* ---------- حاسبة الشدات ---------- */
     .sg-calc{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
@@ -2079,20 +2080,6 @@
         <a class="sg-share-btn wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81+%D9%85%D8%AA%D8%AC%D8%B1+SG+STORE+%D9%84%D8%B4%D8%AD%D9%86+%D8%B4%D8%AF%D8%A7%D8%AA+%D8%A8%D8%A8%D8%AC%D9%8A+%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%81%D8%B1%D9%8A+%D9%81%D8%A7%D9%8A%D8%B1+%D9%88%D9%81%D9%8A%D9%81%D8%A7+%D9%88%D8%A8%D9%8A%D8%B3+%D8%A8%D8%A7%D9%84%D9%80+ID+%D9%88%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4%3A+https%3A%2F%2Fsg-store-official.github.io%2F" target="_blank" rel="noopener noreferrer">واتساب</a>
         <a class="sg-share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fsg-store-official.github.io%2F&text=%D8%B4%D9%88%D9%81%20%D9%85%D8%AA%D8%AC%D8%B1%20SG%20STORE%20%D9%84%D8%B4%D8%AD%D9%86%20%D8%B4%D8%AF%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%AC%D9%8A%20%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1%20%D9%81%D8%B1%D9%8A%20%D9%81%D8%A7%D9%8A%D8%B1%20%D9%88%D9%81%D9%8A%D9%81%D8%A7%20%D9%88%D8%A8%D9%8A%D8%B3%20%D8%A8%D8%A7%D9%84%D9%80%20ID%20%D9%88%D8%AF%D9%81%D8%B9%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
-    </section>
-
-    <!-- ===== جيب صاحبك ===== -->
-    <section class="sg-ref" id="sgRef" aria-label="جيب صاحبك">
-      <div class="sg-ref-txt">
-        <b>جيب صاحبك</b>
-        <span>كودك انت: ابعته لصاحبك، وهو يكتبه وقت الطلب — وتاخدوا الاتنين خصم.</span>
-      </div>
-      <div class="sg-ref-row">
-        <span class="sg-ref-code" id="sgRefCode" dir="ltr">—</span>
-        <button type="button" class="sg-ref-btn sg-ref-copy" onclick="sgCopyRef()">انسخ</button>
-        <a class="sg-ref-btn sg-ref-share" id="sgRefShare" href="#" target="_blank" rel="noopener noreferrer">ابعته</a>
-      </div>
-      <p class="sg-ref-hint hidden" id="sgRefHint"></p>
     </section>
 
     <!-- ===== آخر الشحنات (بيتغذى من ملف حقيقي، مخفي لو فاضي) ===== -->
@@ -2455,6 +2442,10 @@
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0L6 13a3.5 3.5 0 0 0 5 5l1-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
               انسخ لينك الباقة
             </button>
+            <button type="button" onclick="sgSharePkg()" class="mt-1.5 inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2 py-1 text-[10.5px] font-black text-emerald-300 cursor-pointer">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20.5 3.5 3.8 9.9c-.9.3-.9 1.5 0 1.8l6.1 2.1 2.1 6.1c.3.9 1.5.9 1.8 0l6.4-16.7c.3-.8-.5-1.5-1.3-1.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              شارك الباقة
+            </button>
             <div id="modalPackSub" class="text-xs font-bold text-amber-300 mt-0.5">
               الإجمالي: 120 شدة (منهم 60 من حدث الشراء)
             </div>
@@ -2491,6 +2482,13 @@
       </div>
 
       <div class="space-y-4">
+        <label id="modalGift" class="sg-gift" for="modalGiftCheck">
+          <input type="checkbox" id="modalGiftCheck" onchange="sgGiftToggle(this.checked)" />
+          <span class="sg-gift-sw" aria-hidden="true"></span>
+          <span class="sg-gift-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12v9H4v-9M2 7.5h20v4.5H2zM12 21V7.5M12 7.5H7.8a2.4 2.4 0 0 1 0-4.8C11 2.7 12 7.5 12 7.5zM12 7.5h4.2a2.4 2.4 0 0 0 0-4.8C13 2.7 12 7.5 12 7.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="sg-gift-tx">الشحن هدية لحد تاني<small>هتشحنه على آي دي صاحبك، وإحنا بنكلمك انت.</small></span>
+        </label>
+
         <div>
           <label id="modalPlayerIdLabel" for="modalPlayerIdInput" class="block text-sm font-black text-slate-200 mb-2">
             أدخل رقم الـ ID في اللعبة <span class="text-red-400">*</span>
@@ -2508,6 +2506,14 @@
             تأكد من كتابة الـ ID الخاص بحسابك بدقة.
           </p>
           <p id="modalPlayerIdError" class="hidden text-[11px] font-black text-rose-400 mt-1.5"></p>
+        </div>
+
+        <div id="modalGiftFields" class="hidden">
+          <div class="sg-gift-box">
+            <label for="modalGiftNameInput" class="sg-disc-lbl">اسم صاحبك (اختياري)</label>
+            <input id="modalGiftNameInput" type="text" autocomplete="off" maxlength="40" placeholder="اسم صاحبك اللي هيوصله الشحن" class="sg-disc-in" />
+            <p class="sg-disc-hint">هيوصلك انت رقم الطلب، وابعتله الصورة بعد ما الشحن يوصل.</p>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2549,12 +2555,6 @@
             class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right"
           />
           <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبته، هنقدر نكلمك على تيليجرام كمان. مش إلزامي.</p>
-        </div>
-
-        <div>
-          <label for="modalRefInput" class="sg-disc-lbl">كود صاحبك (لو حد قالك عليه)</label>
-          <input id="modalRefInput" type="text" dir="ltr" autocomplete="off" maxlength="8" placeholder="SGXXXX" class="sg-disc-in" />
-          <p class="sg-disc-hint">لو صاحبك بعتلك كود «جيب صاحبك»، اكتبه هنا — بيوصل مع الطلب وتاخدوا الاتنين خصم.</p>
         </div>
 
         <div>
@@ -2872,13 +2872,12 @@
           sgTelegramLine('الباقة', d.pkg),
           sgTelegramLine('السعر', d.price),
           sgTelegramLine('طريقة الدفع', d.payment),
-          sgTelegramLine('ID اللاعب', d.playerId),
+          sgTelegramLine(d.gift ? '🎁 ID الهدية' : 'ID اللاعب', d.playerId),
+          sgTelegramLine('هدية', d.gift ? ('أيوه — على آي دي صاحب العميل' + (d.giftName ? ' / اسمه: ' + String(d.giftName).trim() : '')) : ''),
           sgTelegramLine('اسم العميل', customerName),
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
           sgTelegramLine('كود الخصم', d.code),
-          sgTelegramLine('كود صاحبك', d.ref),
-          sgTelegramLine('كود العميل', d.myRef),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
@@ -2898,8 +2897,8 @@
         fd.set('name', customerName || '');
         fd.set('tg', d.tg || '');
         fd.set('code', d.code || '');
-        fd.set('ref', d.ref || '');
-        fd.set('myRef', d.myRef || '');
+        fd.set('gift', d.gift || '');
+        fd.set('giftName', d.giftName || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4060,6 +4059,31 @@
       el.classList.remove('hidden');
     }
 
+    // ===== شحن هدية =====
+    function sgGiftOn() { const c = document.getElementById('modalGiftCheck'); return !!(c && c.checked); }
+    function sgGiftRelabel() {
+      const on = sgGiftOn();
+      const item = checkoutState.item;
+      const lbl = document.getElementById('modalPlayerIdLabel');
+      const hint = document.getElementById('modalPlayerIdHint');
+      const box = document.getElementById('modalGift');
+      if (box) box.classList.toggle('is-on', on);
+      if (on) {
+        if (lbl) lbl.textContent = 'آي دي صاحبك اللي هيوصله الشحن *';
+        if (hint) hint.textContent = 'الهدية هتتشحن على الآي دي دا — اتأكد منه مع صاحبك قبل ما تبعت.';
+      } else if (item) {
+        if (lbl) lbl.textContent = item.idLabel;
+        if (hint) hint.textContent = item.idHint;
+      }
+    }
+    function sgGiftToggle(on) {
+      const f = document.getElementById('modalGiftFields');
+      const inp = document.getElementById('modalPlayerIdInput');
+      if (f) f.classList.toggle('hidden', !on);
+      if (on && inp && inp.value.trim()) { inp.value = ''; }
+      sgGiftRelabel();
+    }
+
     function openModalUI() {
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
@@ -4071,6 +4095,9 @@
       const receiverInput = document.getElementById('modalReceiverInput');
       if (idInput) idInput.value = '';
       if (receiverInput) receiverInput.value = '';
+      const giftChkReset = document.getElementById('modalGiftCheck');
+      if (giftChkReset) giftChkReset.checked = false;
+      sgGiftToggle(false);
 
       updateModalContent();
       if (backdrop) {
@@ -4153,6 +4180,7 @@
       idLabel.textContent = item.idLabel;
       idInput.placeholder = item.idPlaceholder;
       idHint.textContent = item.idHint;
+      sgGiftRelabel();
 
       const vfBtn = document.getElementById('payBtn-vodafone');
       const ipBtn = document.getElementById('payBtn-instapay');
@@ -4329,16 +4357,9 @@
       const modalTgInput = document.getElementById('modalTelegramInput');
       const modalDiscountInput = document.getElementById('modalDiscountInput');
       const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
-      const modalRefInput = document.getElementById('modalRefInput');
-      let friendCode = modalRefInput ? modalRefInput.value.trim().toUpperCase() : '';
-      if (!friendCode) friendCode = sgRefBy();
-      const myRefCode = sgRefCode();
-      if (friendCode && (!/^SG[0-9A-Z]{4}$/.test(friendCode) || friendCode === myRefCode)) {
-        if (friendCode && friendCode === myRefCode) { showToast('دا كودك انت — ابعته لصاحبك بدل ما تكتبه.'); }
-        else { showToast('كود صاحبك مش مظبوط — شكله SG و٤ حروف/أرقام.'); }
-        if (modalRefInput) modalRefInput.focus();
-        return;
-      }
+      const giftOn = sgGiftOn();
+      const giftNameEl = document.getElementById('modalGiftNameInput');
+      const giftName = giftOn && giftNameEl ? giftNameEl.value.trim().slice(0, 40) : '';
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
       let customerTg = modalTgInput ? modalTgInput.value.trim() : '';
       customerTg = customerTg
@@ -4440,10 +4461,11 @@
         lines.push(`• الإجمالي: ${displayTotal}`);
         const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
         lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
+        if (giftOn) {
+          lines.push('• 🎁 هدية: الشحن على آي دي صاحب العميل' + (giftName ? ` — لـ ${giftName}` : ''));
+        }
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
         if (discountCode) lines.push(`• كود الخصم: ${discountCode}`);
-        if (friendCode) lines.push(`• كود صاحبك: ${friendCode}`);
-        lines.push(`• كود العميل (جيب صاحبك): ${myRefCode}`);
         lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
       }
@@ -4463,8 +4485,8 @@
         customerName: customerName,
         tg: customerTg,
         code: discountCode,
-        ref: friendCode,
-        myRef: myRefCode,
+        gift: giftOn ? '1' : '',
+        giftName: giftName,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -4475,7 +4497,7 @@
           g: item.badge,
           p: item.repeatable ? item.title + ' × ' + checkoutState.quantity : item.title,
           pr: displayTotal,
-          pid: playerIdVal || '',
+          pid: giftOn ? '' : (playerIdVal || ''),
           id: '',
           ts: Date.now(),
         });
@@ -4557,55 +4579,6 @@
       setInterval(sgOpenNow, 60000);
     }
 
-    // ===== جيب صاحبك: كود لكل عميل على جهازه، ومفيش حسابات =====
-    function sgRefCode() {
-      var c = null;
-      try { c = localStorage.getItem('sg_ref'); } catch (e) {}
-      if (!c || !/^SG[0-9A-Z]{4}$/.test(c)) {
-        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
-        for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
-        c = 'SG' + out;
-        try { localStorage.setItem('sg_ref', c); } catch (e) {}
-      }
-      return c;
-    }
-    function sgRefBy() {
-      var v = '';
-      try { v = localStorage.getItem('sg_ref_by') || ''; } catch (e) {}
-      return /^SG[0-9A-Z]{4}$/.test(v) ? v : '';
-    }
-    function sgCopyRef() {
-      var el = document.getElementById('sgRefCode');
-      if (!el) return;
-      var code = el.textContent.trim();
-      var done = function () { try { showToast('اتنسخ كودك ✅'); } catch (e) {} };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done).catch(done); return; }
-      } catch (e) {}
-      done();
-    }
-    function sgRefInit() {
-      var codeEl = document.getElementById('sgRefCode');
-      var share = document.getElementById('sgRefShare');
-      var hint = document.getElementById('sgRefHint');
-      var mine = sgRefCode();
-      if (codeEl) codeEl.textContent = mine;
-      // كود صاحبك من اللينك
-      var q;
-      try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
-      var ref = q ? String(q.get('ref') || '').trim().toUpperCase() : '';
-      if (/^SG[0-9A-Z]{4}$/.test(ref) && ref !== mine) {
-        try { localStorage.setItem('sg_ref_by', ref); } catch (e) {}
-      }
-      var from = sgRefBy();
-      if (hint && from) { hint.textContent = 'صاحبك اللي بعتلك اللينك: ' + from + ' — اكتب الكود دا وقت الطلب وتاخدوا الاتنين خصم.'; hint.classList.remove('hidden'); }
-      if (share) {
-        var link = location.origin + '/?ref=' + encodeURIComponent(mine);
-        var msg = 'خد كودي في SG STORE: ' + mine + ' — اكتبه وقت الطلب وتاخد خصم، واشحن من هنا: ' + link;
-        share.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-      }
-    }
-
     // ===== اسأل عن الباقة على واتساب =====
     function sgAskPkg(btn) {
       var card = btn && btn.closest ? btn.closest('.sg-pkg') : null;
@@ -4642,6 +4615,15 @@
     var SG_CURRENT_PKG = null;
     function sgPkgUrl(game, id) {
       return location.origin + '/?g=' + encodeURIComponent(game) + '&p=' + encodeURIComponent(id);
+    }
+    function sgSharePkg() {
+      if (!SG_CURRENT_PKG) return;
+      var it = checkoutState.item || {};
+      var url = sgPkgUrl(SG_CURRENT_PKG.g, SG_CURRENT_PKG.id);
+      var name = (it.badge ? it.badge + ' — ' : '') + (it.title || '');
+      var msg = 'شوف الباقة دي في SG STORE: ' + name + '\n' + url;
+      var wa = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      try { window.open(wa, '_blank', 'noopener'); } catch (e) { location.href = wa; }
     }
     function sgCopyPkgLink() {
       if (!SG_CURRENT_PKG) return;
@@ -4830,7 +4812,6 @@
       sgCtaInit();
       sgHoursInit();
       sgHandlePkgLink();
-      sgRefInit();
       sgRecentInit();
       sgOpenInit();
       renderPopularitySections();
