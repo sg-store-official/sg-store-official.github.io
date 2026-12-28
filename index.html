@@ -70,12 +70,12 @@
   },
   "sameAs": [
     "https://t.me/SG_STORE_1",
-    "https://wa.me/201507807760"
+    "https://wa.me/SG_STORE_X"
   ],
   "contactPoint": [
     {
       "@type": "ContactPoint",
-      "url": "https://wa.me/201507807760",
+      "url": "https://wa.me/SG_STORE_X",
       "contactType": "sales",
       "areaServed": "EG",
       "availableLanguage": [
@@ -1821,7 +1821,7 @@
         <span class="sg-brand-txt"><b>SG STORE</b><i>شحن ألعاب بالـ ID</i></span>
       </a>
       <div class="sg-top-actions">
-        <a class="sg-pill sg-pill-wa" href="https://wa.me/201507807760" target="_blank" rel="noopener noreferrer">استفسار</a>
+        <a class="sg-pill sg-pill-wa" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">استفسار</a>
         <a class="sg-pill sg-pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
     </div>
@@ -2099,13 +2099,13 @@
           <div class="space-y-1">
             <div class="text-xs font-black text-emerald-400">واتساب الشحن (WhatsApp)</div>
             <div dir="ltr" class="text-xl sm:text-2xl font-black text-white text-right">
-              01507807760
+              @SG_STORE_X
             </div>
-            <p class="text-[11px] font-bold text-slate-400 leading-relaxed">لو اللينك مافتحش، افتح واتساب وابحث عن الرقم <span dir="ltr" class="text-slate-200 font-black">01507807760</span></p>
+            <p class="text-[11px] font-bold text-slate-400 leading-relaxed">لو اللينك مافتحش، افتح واتساب وابحث عن <span dir="ltr" class="text-slate-200 font-black">@SG_STORE_X</span></p>
           </div>
           <div class="flex items-center gap-2">
             <a
-              href="https://wa.me/201507807760"
+              href="https://wa.me/SG_STORE_X"
               target="_blank"
               rel="noopener noreferrer"
               class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm text-center transition"
@@ -2365,12 +2365,12 @@
           </a>
 
           <a
-            href="https://wa.me/201507807760"
+            href="https://wa.me/SG_STORE_X"
             target="_blank"
             rel="noopener noreferrer"
             class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs sm:text-sm transition"
           >
-            💬 واتساب الشحن (01507807760)
+            💬 واتساب الشحن (@SG_STORE_X)
           </a>
 
           <a
@@ -2689,7 +2689,7 @@
         </div>
         <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
           <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
-            📋 انسخ رقم الواتساب: <span dir="ltr" class="font-black">01507807760</span>
+            📋 نسخ يوزر الواتساب: <span dir="ltr" class="font-black">@SG_STORE_X</span>
           </button>
           <span>•</span>
           <button type="button" onclick="copyTelegramHandle()" class="hover:text-electric transition cursor-pointer">
@@ -2710,8 +2710,8 @@
 
   <script>
     const PAYMENT_NUMBER = '01033511989';
-    const WHATSAPP_USERNAME = '01507807760';
-    const WHATSAPP_LINK = 'https://wa.me/201507807760';
+    const WHATSAPP_USERNAME = '@SG_STORE_X';
+    const WHATSAPP_LINK = 'https://wa.me/SG_STORE_X';
     const TELEGRAM_HANDLE = '@SG_STORE_1';
     // رابط تطبيق Google Apps Script بعد النشر (بينتهي بـ /exec).
     // سيبه فاضي لحد ما يتجهّز، والصفحة هتشتغل على واتساب وتيليجرام عادي.
@@ -3275,7 +3275,7 @@
     function copyWhatsAppNumber() {
       copyTextToClipboard(
         WHATSAPP_USERNAME,
-        `تم نسخ رقم واتساب التواصل (${WHATSAPP_USERNAME}) بنجاح!`
+        `تم نسخ يوزر واتساب التواصل (${WHATSAPP_USERNAME}) بنجاح!`
       );
     }
 
@@ -4575,7 +4575,7 @@
       var game = gsTitle ? gsTitle.textContent.trim() : (tab ? tab.textContent.trim() : '');
       var msg = 'السلام عليكم SG STORE 👋\nعايز أستفسر عن باقة '
         + (amt || '') + (game ? ' في ' + game : '') + (price ? ' — ' + price : '') + '\nممكن تفاصيلها؟';
-      window.open('https://wa.me/201507807760?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      window.open('https://wa.me/SG_STORE_X?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     }
 
     // ===== آخر الشحنات: من ملف حقيقي، ومخفي لو فاضي =====
