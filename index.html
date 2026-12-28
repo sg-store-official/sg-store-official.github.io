@@ -1643,6 +1643,7 @@
     .sg-pkg-corners{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto;}
     .sg-pkg-tag{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(47,123,255,.2);color:#9CC6FF;border:1px solid rgba(47,123,255,.32);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
     .sg-pkg.vip .sg-pkg-tag{background:rgba(255,194,75,.16);color:var(--sg-gold);border-color:rgba(255,194,75,.34);}
+    .sg-pkg-best{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#6EE7B7;}
     .sg-pkg-value{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(43,196,120,.14);color:#7BE0A8;border:1px solid rgba(43,196,120,.3);white-space:nowrap;}
     .sg-pkg-amt{font-size:19px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.3px;text-align:right;}
     .sg-pkg-amt em{font-style:normal;color:var(--sg-gold);font-size:14px;}
@@ -1757,6 +1758,17 @@
     .sg-open.is-open i{background:#34D399;box-shadow:0 0 0 2px rgba(52,211,153,.25);}
     .sg-open.is-closed{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.35);color:#CBD5E1;}
     .sg-open.is-closed i{background:#94A3B8;}
+
+    /* ---------- أسئلة سريعة جوه نافذة الطلب ---------- */
+    .sg-qfaq{background:var(--sg-bg2);border:1px solid var(--sg-line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;}
+    .sg-qfaq>b{font-size:12.5px;font-weight:900;color:#fff;margin-bottom:4px;}
+    .sg-qfaq details{border-top:1px solid rgba(148,163,184,.14);padding:7px 0 3px;}
+    .sg-qfaq details:first-of-type{border-top:0;}
+    .sg-qfaq summary{font-size:12px;font-weight:900;color:#BBD3F2;cursor:pointer;list-style:none;}
+    .sg-qfaq summary::-webkit-details-marker{display:none;}
+    .sg-qfaq summary::after{content:"+";float:left;color:#5AA2FF;font-weight:900;}
+    .sg-qfaq details[open] summary::after{content:"−";}
+    .sg-qfaq p{margin:6px 0 0;font-size:11px;font-weight:700;color:var(--sg-mut);line-height:1.55;}
 
     /* ---------- نقاط الولاء ---------- */
     .sg-loyal{background:rgba(255,194,75,.09);border:1px solid rgba(255,194,75,.32);border-radius:14px;padding:10px 12px;}
@@ -2740,6 +2752,22 @@
         </div>
 
       </div>
+      <div class="sg-qfaq" id="sgQuickFaq">
+        <b>أسئلة سريعة</b>
+        <details>
+          <summary>الشحن بياخد قد إيه؟</summary>
+          <p>من ٥ لـ ١٠ دقايق بعد ما نتأكد من التحويل، وبيوصلك على طول.</p>
+        </details>
+        <details>
+          <summary>بدفع إزاي؟</summary>
+          <p>فودافون كاش على 01033511989، وبعد التحويل ترفع صورة التحويل هنا في الفورم.</p>
+        </details>
+        <details>
+          <summary>لو الشدات موصلتش؟</summary>
+          <p>فلوسك ترجع أو بنشحنها تاني — مفيش خسارة عليك.</p>
+        </details>
+      </div>
+
       <div class="sg-sticky" id="sgStickyBar">
         <div class="sg-total">
           <small id="sgBarLabel">الإجمالي المطلوب</small>
@@ -5030,14 +5058,29 @@
   }
 
   // بطاقة الباقة: المقدار + الهدية على اليمين، الإجمالي تحته، السعر، اطلب الآن، والوصف
+  // أعلى قيمة = أعلى كمية لكل جنيه في نفس اللعبة، بيتحسب من البيانات نفسها
+  function sgBestValueId(list, qtyKey, bonusFn) {
+    var best = '', bestRatio = -1;
+    (list || []).forEach(function (p) {
+      var q = Number(p && p[qtyKey]);
+      var pr = Number(p && p.price);
+      if (!q || !pr || !isFinite(q) || !isFinite(pr)) return;
+      if (bonusFn) { var b = Number(bonusFn(p) || 0); if (isFinite(b)) q += b; }
+      var r = q / pr;
+      if (r > bestRatio) { bestRatio = r; best = p.id; }
+    });
+    return best;
+  }
+
   function sgPkgCard(o) {
     var tag = o.tag ? '<span class="sg-pkg-tag">' + sgEsc(o.tag) + '</span>' : '';
     var value = o.value ? '<span class="sg-pkg-value">' + sgEsc(o.value) + '</span>' : '';
+    var best = o.best ? '<span class="sg-pkg-value sg-pkg-best">أفضل قيمة</span>' : '';
     var sub = o.sub ? '<div class="sg-pkg-sub">' + sgEsc(o.sub) + '</div>' : '';
     return '<article class="sg-pkg' + (o.vip ? ' vip' : '') + '">'
       + '<div class="sg-pkg-top">'
       + '<div class="sg-pkg-amt">' + o.amountHtml + '</div>'
-      + '<div class="sg-pkg-corners">' + tag + value + '</div>'
+      + '<div class="sg-pkg-corners">' + tag + value + best + '</div>'
       + '</div>'
       + sub + (o.totalHtml || '')
       + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
@@ -5112,6 +5155,7 @@
         : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
         id: p.id, tag: tag, vip: !!p.vip,
+        best: p.id === sgBestValueId(PUBG_UC_PACKAGES, 'base', sgBonusFor),
         amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و ' + sgU(sgNum(bonus) + ' UC') + '</em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
         sub: bonus > 0 ? 'هدية حدث الشراء' : '',
@@ -5185,6 +5229,7 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FREE_FIRE_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          best: p.id === sgBestValueId(FREE_FIRE_PACKAGES, 'gems'),
           amountHtml: sgU(sgNum(p.gems) + ' <small>جوهرة</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openFreeFireOrderModal',
@@ -5197,6 +5242,7 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + FIFA_FC_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          best: p.id === sgBestValueId(FIFA_FC_PACKAGES, 'points'),
           amountHtml: sgU(sgNum(p.points) + ' <small>Point</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openFifaOrderModal',
@@ -5209,6 +5255,7 @@
       wrap.innerHTML = '<div class="sg-pkg-grid">' + PES_COIN_PACKAGES.map(function (p) {
         return sgPkgCard({
           id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip,
+          best: p.id === sgBestValueId(PES_COIN_PACKAGES, 'coins'),
           amountHtml: sgU(sgNum(p.coins) + ' <small>كوين</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
           price: p.price, open: 'openPesOrderModal',

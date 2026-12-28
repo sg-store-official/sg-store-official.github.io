@@ -98,7 +98,10 @@
         <p class="text-xs font-black text-slate-200">صورة إثبات الطلب</p>
         <p class="text-[11px] font-bold text-slate-400 leading-relaxed">صورة جاهزة من الموقع فيها رقم طلبك واللعبة والباقة — احفظها وابعتها لأي حد.</p>
         <img id="proofCardImg" alt="صورة إثبات الطلب" class="w-full rounded-xl border border-slate-700" />
-        <a id="proofCardDl" download class="flex items-center justify-center gap-2 w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian px-3 py-3 text-xs font-black transition">حمّل صورة الإثبات</a>
+        <div class="flex gap-2">
+          <a id="proofCardDl" download class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian px-3 py-3 text-xs font-black transition">حمّل صورة الإثبات</a>
+          <button type="button" id="proofCardShare" class="flex-1 flex items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 px-3 py-3 text-xs font-black transition cursor-pointer">شارك الإثبات</button>
+        </div>
       </div>
 
       <div id="proofBlock" class="space-y-2 rounded-2xl border border-slate-700 bg-black/30 p-3">
@@ -353,8 +356,30 @@
         img.classList.remove('hidden');
         dl.href = url;
         dl.setAttribute('download', 'SG-STORE-' + String(code || 'order') + '.png');
+        window.sgProofCode = String(code || '');
       }
       window.sgBuildProofCard = sgBuildProofCard;
+      window.sgShareProofCard = function () {
+        var img = document.getElementById('proofCardImg');
+        var dl = document.getElementById('proofCardDl');
+        if (!img || !img.src || img.src.indexOf('data:') !== 0) return;
+        var code = String(window.sgProofCode || '');
+        var txt = 'إثبات شحن طلبك رقم ' + code + ' من SG STORE — أي حاجة مش مظبوطة كلمنا.';
+        var fallback = function () {
+          try { if (dl) dl.click(); } catch (e) {}
+          try { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' (الصورة اتحملت على جهازك — ارفقها هنا)'), '_blank', 'noopener'); } catch (e) {}
+        };
+        try {
+          fetch(img.src).then(function (r) { return r.blob(); }).then(function (blob) {
+            var file = new File([blob], 'SG-STORE-' + code + '.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], text: txt }).catch(function () {});
+              return;
+            }
+            fallback();
+          }).catch(fallback);
+        } catch (e) { fallback(); }
+      };
 
       function load() {
         if (stopped) return;
@@ -381,6 +406,8 @@
         if (f && proofName) { proofName.textContent = 'الصورة: ' + (f.name || 'صورة'); proofName.classList.remove('hidden'); }
         else if (proofName) { proofName.classList.add('hidden'); }
       });
+      const proofShareBtn = document.getElementById('proofCardShare');
+      if (proofShareBtn) proofShareBtn.addEventListener('click', function () { window.sgShareProofCard(); });
       const proofBtn = document.getElementById('proofBtn');
       const proofErr = document.getElementById('proofErr');
       const proofStatus = document.getElementById('proofStatus');
