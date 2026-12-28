@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.6" />
+  <meta name="sg-build" content="2026-12-29.7" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1777,8 +1777,6 @@
     .sg-qfaq details[open] summary::after{content:"−";}
     .sg-qfaq p{margin:6px 0 0;font-size:11px;font-weight:700;color:var(--sg-mut);line-height:1.55;}
 
-    /* ---------- نقاط الولاء ---------- */
-
     /* ---------- قريبًا + اطلب لعبتك ---------- */
     .sg-soon{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;}
     .sg-soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
@@ -2999,7 +2997,6 @@
           sgTelegramLine('السعر', d.price),
           sgTelegramLine('طريقة الدفع', d.payment),
           sgTelegramLine(d.gift ? '🎁 ID الهدية' : 'ID اللاعب', d.playerId),
-          sgTelegramLine('نقاط الولاء', d.orderNo ? ('الطلب رقم ' + d.orderNo + ' من العميل دا' + (Number(d.orderNo) % 5 === 0 ? ' — بقى ليه خصم' : '')) : ''),
           sgTelegramLine('هدية', d.gift ? ('أيوه — على آي دي صاحب العميل' + (d.giftName ? ' / اسمه: ' + String(d.giftName).trim() : '')) : ''),
           sgTelegramLine('اسم العميل', customerName),
           sgTelegramLine('واتساب العميل', d.contact),
@@ -3026,7 +3023,6 @@
         fd.set('code', d.code || '');
         fd.set('gift', d.gift || '');
         fd.set('giftName', d.giftName || '');
-        fd.set('orderNo', d.orderNo || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4222,20 +4218,6 @@
       } catch (e) {}
     })();
 
-    // ===== عدّاد الطلبات على الجهاز =====
-    // العميل مش شايفه خلاص (النقاط بقت على صفحة حسابه)، بس الرقم لسه هو اللي
-    // بيتبعت في سطر «نقاط الولاء» جوه رسالة الطلب على تيليجرام، فسبناه زي ما هو.
-    function sgLoyalGet() {
-      var n = 0;
-      try { n = parseInt(localStorage.getItem('sg_orders') || '0', 10) || 0; } catch (e) {}
-      return n;
-    }
-    function sgLoyalBump() {
-      var n = sgLoyalGet() + 1;
-      try { localStorage.setItem('sg_orders', String(n)); } catch (e) {}
-      return n;
-    }
-
     // ===== شحن هدية =====
     function sgGiftOn() { const c = document.getElementById('modalGiftCheck'); return !!(c && c.checked); }
     function sgGiftRelabel() {
@@ -4542,7 +4524,6 @@
       const modalDiscountInput = document.getElementById('modalDiscountInput');
       const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
       const giftOn = sgGiftOn();
-      const orderNo = sgLoyalBump();
       const giftNameEl = document.getElementById('modalGiftNameInput');
       const giftName = giftOn && giftNameEl ? giftNameEl.value.trim().slice(0, 40) : '';
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
@@ -4676,7 +4657,6 @@
         code: discountCode,
         gift: giftOn ? '1' : '',
         giftName: giftName,
-        orderNo: String(orderNo),
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -5671,6 +5651,9 @@
       if (out) out.classList.add('hidden');
     }
   });
+
+  // ===== تنضيف عدّاد الولاء القديم من الجهاز (النقاط بقت على حساب العميل) =====
+  try { localStorage.removeItem('sg_orders'); } catch (e) {}
 
   // ===== حفظ الـ ID على الجهاز =====
   function sgSavedIdGet() { try { return localStorage.getItem('sg_pid') || ''; } catch (e) { return ''; } }
