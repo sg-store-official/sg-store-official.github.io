@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.9" />
+  <meta name="sg-build" content="2026-12-29.10" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5291,7 +5291,7 @@
         ? 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' و ' + sgU(sgNum(bonus) + ' UC') + ' هدية من حدث هدايا الشراء، الإجمالي ' + sgU(sgNum(total) + ' شدة') + '. الهدية بتستلمها من جوه اللعبة، والشحن بيوصل على الـ ' + sgU('ID') + ' بعد تأكيد التحويل.'
         : 'شحن ' + sgU(sgNum(p.base) + ' UC') + ' على الـ ' + sgU('ID') + ' بتاعك، وبيوصل بعد تأكيد التحويل.';
       return sgPkgCard({
-        id: p.id, tag: tag, vip: !!p.vip, hot: sgIsHot(i),
+        id: p.id, tag: tag, vip: !!p.vip, hot: sgIsHot(p.id, 'pubg'),
         best: p.id === sgBestValueId(PUBG_UC_PACKAGES, 'base', sgBonusFor),
         amountHtml: sgU(sgNum(p.base) + ' UC') + (bonus > 0 ? ' <em class="sg-amt-bonus">و ' + sgU(sgNum(bonus) + ' UC') + '</em>' : ''),
         value: pct > 0 ? '+' + pct + '%' : '',
@@ -5365,7 +5365,7 @@
     if (key === 'freefire') {
       wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(FREE_FIRE_PACKAGES, 'freefire').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(p.id, 'freefire'),
           best: p.id === sgBestValueId(FREE_FIRE_PACKAGES, 'gems'),
           amountHtml: sgU(sgNum(p.gems) + ' <small>جوهرة</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
@@ -5378,7 +5378,7 @@
     if (key === 'fifa') {
       wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(FIFA_FC_PACKAGES, 'fifa').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(p.id, 'fifa'),
           best: p.id === sgBestValueId(FIFA_FC_PACKAGES, 'points'),
           amountHtml: sgU(sgNum(p.points) + ' <small>Point</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
@@ -5391,7 +5391,7 @@
     if (key === 'pes') {
       wrap.innerHTML = '<div class="sg-pkg-grid">' + sgOrderByBestSellers(PES_COIN_PACKAGES, 'pes').map(function (p, i) {
         return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(i),
+          id: p.id, tag: sgCleanTag(p.tag), vip: !!p.vip, hot: sgIsHot(p.id, 'pes'),
           best: p.id === sgBestValueId(PES_COIN_PACKAGES, 'coins'),
           amountHtml: sgU(sgNum(p.coins) + ' <small>كوين</small>'),
           totalHtml: '<div class="sg-pkg-total">شحن بالـ ID</div>',
@@ -5558,16 +5558,14 @@
     var all = window.SG_BEST_SELLERS || {};
     return (all && all[game]) ? all[game] : [];
   }
+  // الترتيب في الصفحة زي ما هو في ليستة الباقات — القايمة اللي فوق بتحدد الشارة بس.
   function sgOrderByBestSellers(list, game) {
-    var ids = sgBestSellerIds(game);
-    if (!ids || !ids.length) return list;
-    var byId = {}, out = [], used = {};
-    (list || []).forEach(function (p) { if (p && p.id) byId[p.id] = p; });
-    ids.forEach(function (id) { if (byId[id] && !used[id]) { out.push(byId[id]); used[id] = true; } });
-    (list || []).forEach(function (p) { if (p && p.id && !used[p.id]) { out.push(p); used[p.id] = true; } });
-    return out;
+    return list;
   }
-  function sgIsHot(i) { return i < SG_HOT_COUNT; }
+  function sgIsHot(id, game) {
+    var ids = sgBestSellerIds(game).slice(0, SG_HOT_COUNT);
+    return ids.indexOf(String(id)) !== -1;
+  }
 
   // ===== معايا كام جنيه؟ (عكس حاسبة الشدات: بتحسب من الفلوس للكمية) =====
   function sgMoneyCfg(game) {
