@@ -94,6 +94,13 @@
       <p class="text-xl font-black text-emerald-300">تم شحنك ✅</p>
       <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الشحن خلص. افتح اللعبة واتأكد إن الشدات وصلت.</p>
 
+      <div id="proofCardBlock" class="space-y-2 rounded-2xl border border-emerald-400/40 bg-black/30 p-3">
+        <p class="text-xs font-black text-slate-200">صورة إثبات الطلب</p>
+        <p class="text-[11px] font-bold text-slate-400 leading-relaxed">صورة جاهزة من الموقع فيها رقم طلبك واللعبة والباقة — احفظها وابعتها لأي حد.</p>
+        <img id="proofCardImg" alt="صورة إثبات الطلب" class="w-full rounded-xl border border-slate-700" />
+        <a id="proofCardDl" download class="flex items-center justify-center gap-2 w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian px-3 py-3 text-xs font-black transition">حمّل صورة الإثبات</a>
+      </div>
+
       <div id="proofBlock" class="space-y-2 rounded-2xl border border-slate-700 bg-black/30 p-3">
         <p class="text-xs font-black text-slate-200">ارفع سكرين شوت الشحن من جوه اللعبة (من اللوبي) 📸</p>
         <p class="text-[11px] font-bold text-slate-400 leading-relaxed">الصورة دي بتتحفظ مع طلبك وبتظهر في قناة الضمان بتاعتنا.</p>
@@ -273,12 +280,81 @@
         }
         if (data.status === 'done') {
           show(sDone);
+          try { sgBuildProofCard(data, id); } catch (e) {}
           if (data.shot) revealRate();
           return;
         }
         show(sPending);
         pendingHint.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
       }
+
+      // ===== صورة إثبات الطلب (كارت من الموقع) =====
+      function sgBuildProofCard(data, code) {
+        var img = document.getElementById('proofCardImg');
+        var dl = document.getElementById('proofCardDl');
+        if (!img || !dl) return;
+        var W = 1080, H = 1350;
+        var c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        var x = c.getContext('2d');
+        var bg = x.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0A0E16'); bg.addColorStop(1, '#0F1B2E');
+        x.fillStyle = bg; x.fillRect(0, 0, W, H);
+        x.strokeStyle = 'rgba(0,212,255,.05)'; x.lineWidth = 2;
+        for (var i = 0; i <= W; i += 60) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+        for (var j = 0; j <= H; j += 60) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
+        x.fillStyle = '#00D4FF';
+        if (x.roundRect) { x.beginPath(); x.roundRect(70, 80, 116, 116, 26); x.fill(); }
+        else { x.fillRect(70, 80, 116, 116); }
+        x.textAlign = 'center'; x.direction = 'ltr'; x.fillStyle = '#04141A';
+        x.font = '900 54px Cairo, sans-serif';
+        x.fillText('SG', 128, 156);
+        x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 50px Cairo, sans-serif';
+        x.fillText('SG STORE', 212, 130);
+        x.fillStyle = '#93A4BF'; x.font = '700 28px Cairo, sans-serif';
+        x.fillText('شحن ألعاب بالـ ID', 212, 174);
+        x.direction = 'rtl'; x.textAlign = 'center';
+        x.fillStyle = '#22C55E'; x.font = '900 64px Cairo, sans-serif';
+        x.fillText('إثبات شحن', W / 2, 330);
+        x.fillStyle = '#94A3B8'; x.font = '700 30px Cairo, sans-serif';
+        x.fillText('الطلب دا اتشحن من SG STORE', W / 2, 386);
+        x.fillStyle = 'rgba(0,212,255,.08)';
+        if (x.roundRect) { x.beginPath(); x.roundRect(90, 440, W - 180, 210, 34); x.fill(); }
+        else { x.fillRect(90, 440, W - 180, 210); }
+        x.strokeStyle = 'rgba(0,212,255,.35)'; x.lineWidth = 3;
+        if (x.roundRect) { x.beginPath(); x.roundRect(90, 440, W - 180, 210, 34); x.stroke(); }
+        x.textAlign = 'center'; x.fillStyle = '#93A4BF'; x.font = '700 28px Cairo, sans-serif';
+        x.fillText('رقم الطلب', W / 2, 500);
+        x.direction = 'ltr'; x.fillStyle = '#00D4FF'; x.font = '900 78px Cairo, monospace';
+        x.fillText(String(code || ''), W / 2, 600);
+        var rows = [
+          ['اللعبة', data.game || ''],
+          ['الباقة', data.pkg || ''],
+          ['السعر', data.price || ''],
+          ['التاريخ', new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })]
+        ].filter(function (r) { return String(r[1]).trim(); });
+        var y = 726;
+        x.direction = 'rtl';
+        rows.forEach(function (r) {
+          x.textAlign = 'right'; x.fillStyle = '#93A4BF'; x.font = '700 30px Cairo, sans-serif';
+          x.fillText(r[0], W - 100, y);
+          x.fillStyle = '#fff'; x.font = '900 38px Cairo, sans-serif';
+          x.fillText(String(r[1]), W - 100, y + 50);
+          x.strokeStyle = 'rgba(148,163,184,.18)'; x.lineWidth = 2;
+          x.beginPath(); x.moveTo(100, y + 82); x.lineTo(W - 100, y + 82); x.stroke();
+          y += 106;
+        });
+        x.textAlign = 'center'; x.fillStyle = '#22C55E'; x.font = '900 34px Cairo, sans-serif';
+        x.fillText('لو الشدات موصلتش، فلوسك ترجع أو بنشحنها تاني', W / 2, H - 116);
+        x.fillStyle = '#94A3B8'; x.font = '700 28px Cairo, sans-serif';
+        x.fillText('اتأكد من طلبك على sg-store-official.github.io', W / 2, H - 62);
+        var url = c.toDataURL('image/png');
+        img.src = url;
+        img.classList.remove('hidden');
+        dl.href = url;
+        dl.setAttribute('download', 'SG-STORE-' + String(code || 'order') + '.png');
+      }
+      window.sgBuildProofCard = sgBuildProofCard;
 
       function load() {
         if (stopped) return;
