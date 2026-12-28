@@ -1737,7 +1737,7 @@
     /* ---------- شريط المواعيد (متجهز، مخفي لحد ما يتفعّل) ---------- */
     .sg-hours{display:none;background:rgba(47,123,255,.10);border-top:1px solid var(--sg-line);}
     .sg-hours.on{display:block;}
-    .sg-hours-in{max-width:720px;margin:0 auto;padding:5px 10px;text-align:center;font-size:10.5px;font-weight:800;color:#BBD3F2;line-height:1.45;}
+    .sg-hours-in{max-width:720px;margin:0 auto;padding:4px 8px;text-align:center;font-size:10px;font-weight:800;color:#BBD3F2;line-height:1.45;}
     .sg-hours-in b{color:#fff;font-weight:900;}
     .sg-hours-in .dot{color:#5A7BA6;padding:0 4px;}
 
@@ -4549,7 +4549,7 @@
       var open = hour >= 10; // ١٠ صباحًا لحد ١٢ بالليل
       el.classList.toggle('is-open', open);
       el.classList.toggle('is-closed', !open);
-      txt.textContent = open ? 'مفتوح دلوقتي' : 'مقفول دلوقتي';
+      txt.textContent = open ? 'مفتوح' : 'مقفول';
       el.title = open ? 'بنرد من ١٠ صباحًا لحد ١٢ بالليل' : 'بنفتح ١٠ صباحًا — سيب طلبك وهتلاقينا الصبح';
     }
     function sgOpenInit() {
