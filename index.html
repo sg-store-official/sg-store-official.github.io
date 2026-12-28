@@ -1758,6 +1758,23 @@
     .sg-open.is-closed{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.35);color:#CBD5E1;}
     .sg-open.is-closed i{background:#94A3B8;}
 
+    /* ---------- قريبًا + اطلب لعبتك ---------- */
+    .sg-soon{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;}
+    .sg-soon-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .sg-soon-card{background:var(--sg-bg2);border:1px dashed rgba(148,163,184,.35);border-radius:12px;padding:10px;}
+    .sg-soon-card b{display:block;font-size:12.5px;font-weight:900;color:#fff;line-height:1.25;}
+    .sg-soon-card span{display:block;font-size:10.5px;font-weight:800;color:#FCD34D;margin-top:3px;}
+    .sg-askgame{border-top:1px solid var(--sg-line);padding-top:10px;display:flex;flex-direction:column;gap:7px;}
+    .sg-askgame>b{font-size:13px;font-weight:900;color:#fff;}
+    .sg-askgame>span{font-size:10.5px;font-weight:700;color:var(--sg-mut);line-height:1.45;}
+    .sg-askgame input{width:100%;background:var(--sg-bg2);border:1px solid var(--sg-line);border-radius:10px;padding:9px 11px;font-size:13px;font-weight:800;color:#fff;font-family:inherit;outline:none;}
+    .sg-askgame input:focus{border-color:var(--sg-blue);}
+    .sg-askgame input::placeholder{color:#64748B;font-weight:700;}
+    .sg-askgame button{border:0;border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);font-family:inherit;cursor:pointer;}
+    .sg-askgame button:disabled{opacity:.6;}
+    .sg-askgame p{margin:0;font-size:11px;font-weight:800;color:#6EE7B7;}
+    .sg-askgame p.bad{color:#FCA5A5;}
+
     /* ---------- حاسبة الشدات ---------- */
     .sg-calc{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
     .sg-calc b{font-size:13px;font-weight:900;color:#fff;}
@@ -2068,6 +2085,27 @@
       <div class="sg-share-btns">
         <a class="sg-share-btn wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81+%D9%85%D8%AA%D8%AC%D8%B1+SG+STORE+%D9%84%D8%B4%D8%AD%D9%86+%D8%B4%D8%AF%D8%A7%D8%AA+%D8%A8%D8%A8%D8%AC%D9%8A+%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%81%D8%B1%D9%8A+%D9%81%D8%A7%D9%8A%D8%B1+%D9%88%D9%81%D9%8A%D9%81%D8%A7+%D9%88%D8%A8%D9%8A%D8%B3+%D8%A8%D8%A7%D9%84%D9%80+ID+%D9%88%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4%3A+https%3A%2F%2Fsg-store-official.github.io%2F" target="_blank" rel="noopener noreferrer">واتساب</a>
         <a class="sg-share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fsg-store-official.github.io%2F&text=%D8%B4%D9%88%D9%81%20%D9%85%D8%AA%D8%AC%D8%B1%20SG%20STORE%20%D9%84%D8%B4%D8%AD%D9%86%20%D8%B4%D8%AF%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%AC%D9%8A%20%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1%20%D9%81%D8%B1%D9%8A%20%D9%81%D8%A7%D9%8A%D8%B1%20%D9%88%D9%81%D9%8A%D9%81%D8%A7%20%D9%88%D8%A8%D9%8A%D8%B3%20%D8%A8%D8%A7%D9%84%D9%80%20ID%20%D9%88%D8%AF%D9%81%D8%B9%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+      </div>
+    </section>
+
+    <!-- ===== قريبًا + اطلب لعبتك ===== -->
+    <section id="sgSoon" class="sg-soon" aria-label="قريبًا">
+      <div class="sg-sec-head">
+        <h2>قريبًا في SG STORE</h2>
+        <span class="sg-sec-sub">شغالين عليها</span>
+      </div>
+      <div class="sg-soon-grid">
+        <div class="sg-soon-card"><b>Call of Duty Mobile</b><span>CP — قريبًا</span></div>
+        <div class="sg-soon-card"><b>Mobile Legends</b><span>Diamonds — قريبًا</span></div>
+      </div>
+      <div class="sg-askgame">
+        <b>مش لاقي لعبتك؟ اطلبها</b>
+        <span>اكتب اسم اللعبة والكمية اللي عايزها، وهنرد عليك على واتساب.</span>
+        <input id="sgAskGameName" type="text" maxlength="40" placeholder="اسم اللعبة" />
+        <input id="sgAskGameWant" type="text" maxlength="60" placeholder="عايز إيه؟ (باقة أو كمية) — اختياري" />
+        <input id="sgAskGameWa" type="tel" dir="ltr" inputmode="numeric" maxlength="20" placeholder="رقم واتساب للتواصل" />
+        <button type="button" onclick="sgAskGameSend(this)">ابعت الطلب</button>
+        <p id="sgAskGameMsg" class="hidden"></p>
       </div>
     </section>
 
@@ -4563,6 +4601,51 @@
     function sgOpenInit() {
       sgOpenNow();
       setInterval(sgOpenNow, 60000);
+    }
+
+    // ===== اطلب لعبتك (قريبًا) =====
+    function sgAskGameSend(btn) {
+      var nameEl = document.getElementById('sgAskGameName');
+      var wantEl = document.getElementById('sgAskGameWant');
+      var waEl = document.getElementById('sgAskGameWa');
+      var msgEl = document.getElementById('sgAskGameMsg');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var want = wantEl ? wantEl.value.trim() : '';
+      var wa = waEl ? waEl.value.trim() : '';
+      var say = function (t, bad) {
+        if (!msgEl) return;
+        msgEl.textContent = t;
+        msgEl.classList.remove('hidden');
+        msgEl.classList.toggle('bad', !!bad);
+      };
+      if (name.length < 2) { say('اكتب اسم اللعبة الأول.', true); if (nameEl) nameEl.focus(); return; }
+      var phone = sgCheckPhone(wa);
+      if (!phone.ok) { say(phone.message, true); if (waEl) waEl.focus(); return; }
+      if (btn) { btn.disabled = true; btn.textContent = 'بيتبعت...'; }
+      sgCaptureOrder({
+        type: 'طلب لعبة جديدة (مش طلب شحن)',
+        game: name,
+        pkg: want || 'لسه مش محدد',
+        price: '',
+        payment: '',
+        playerId: '',
+        contact: phone.value,
+        customerName: '',
+        tg: '',
+        code: '',
+        file: null,
+        onResult: function (state) {
+          if (btn) { btn.disabled = false; btn.textContent = 'ابعت الطلب'; }
+          if (state === 'ok') {
+            say('وصلنا طلبك — هنرد عليك على واتساب أول ما اللعبة تنزل.', false);
+            if (nameEl) nameEl.value = '';
+            if (wantEl) wantEl.value = '';
+            if (waEl) waEl.value = '';
+          } else {
+            say('مش عارفين نبعت دلوقتي — كلمنا على واتساب من كارت التواصل تحت.', true);
+          }
+        }
+      });
     }
 
     // ===== اسأل عن الباقة على واتساب =====
