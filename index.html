@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.8" />
+  <meta name="sg-build" content="2026-12-29.9" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2560,7 +2560,7 @@
           </div>
 
           <div class="text-left shrink-0">
-            <div id="modalTotalLabel" class="text-[11px] font-bold text-slate-400">الإجمالي المطلوب</div>
+            <div id="modalTotalLabel" class="text-[11px] font-bold text-slate-400">الإجمالي قبل خصم النقاط</div>
             <div id="modalTotalPrice" class="text-2xl sm:text-3xl font-black text-electric num-tabular">
               65 L.E
             </div>
@@ -2849,7 +2849,7 @@
 
       <div class="sg-sticky" id="sgStickyBar">
         <div class="sg-total">
-          <small id="sgBarLabel">الإجمالي المطلوب</small>
+          <small id="sgBarLabel">الإجمالي قبل خصم النقاط</small>
           <b id="sgBarTotal" class="num-tabular">—</b>
         </div>
         <button type="button" class="sg-btn" onclick="submitModalOrder('bot')">اطلب الآن</button>
@@ -4366,9 +4366,9 @@
 
       document.getElementById('modalTotalLabel').textContent = isSell
         ? 'إجمالي المقابل لك'
-        : 'الإجمالي المطلوب';
+        : 'الإجمالي قبل خصم النقاط';
       const sgBarLabel = document.getElementById('sgBarLabel');
-      if (sgBarLabel) sgBarLabel.textContent = isSell ? 'إجمالي المقابل لك' : 'الإجمالي المطلوب';
+      if (sgBarLabel) sgBarLabel.textContent = isSell ? 'إجمالي المقابل لك' : 'الإجمالي قبل خصم النقاط';
 
       let displayTotal = `${totalAmount} ${item.unitSuffix}`;
       if (item.customDisplay && checkoutState.quantity === 1) {
