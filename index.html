@@ -11,7 +11,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.1" />
+  <meta name="sg-build" content="2026-12-29.2" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1848,6 +1848,7 @@
     .sg-search-form input::placeholder{color:#7D93B0;font-weight:700;}
     .sg-search-x{flex:0 0 auto;border:0;background:rgba(255,255,255,.08);color:#B7C7DD;width:22px;height:22px;border-radius:7px;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit;}
     .sg-search-x.hidden{display:none;}
+    .sg-search-form input::-webkit-search-cancel-button,.sg-search-form input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
     .sg-search-out{position:absolute;inset-inline:12px;top:44px;z-index:45;background:#0F1B2D;border:1px solid rgba(47,123,255,.35);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);overflow:hidden;}
     .sg-search-out.hidden{display:none;}
     .sg-search-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:0;border-bottom:1px solid var(--sg-line);padding:10px 11px;color:#EAF1FF;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;text-align:start;}
@@ -5597,7 +5598,7 @@
     });
     if (!best) {
       out.innerHTML = 'أرخص باقة عندنا ' + sgU(sgNum(cheapest[cfg.qty]) + ' ' + cfg.tag) + ' بـ ' + sgU(sgNum(cheapest.price) + ' ج.م') + '. شوف باقة تانية فوق.'
-        + '<br><button type="button" class="sg-budget-open" onclick="' + cfg.open + '(' + JSON.stringify(String(cheapest.id)) + ')">اطلب الباقة دي</button>';
+        + '<br><button type="button" class="sg-budget-open" onclick="' + sgEsc(cfg.open + '(' + JSON.stringify(String(cheapest.id)) + ')') + '">اطلب الباقة دي</button>';
       return;
     }
     var left = n - Number(best.p.price);
@@ -5606,7 +5607,7 @@
       + (gift > 0 ? ' (' + sgU(sgNum(best.base) + ' ' + cfg.tag) + ' + ' + sgU(sgNum(gift) + ' هدية') + ')' : '')
       + ' من باقة ' + sgU(sgNum(best.p.price) + ' ج.م')
       + (left > 0 ? '، ويفضل معاك ' + sgU(sgNum(left) + ' ج.م') : '')
-      + '<br><button type="button" class="sg-budget-open" onclick="' + cfg.open + '(' + JSON.stringify(String(best.p.id)) + ')">اطلب الباقة دي</button>';
+      + '<br><button type="button" class="sg-budget-open" onclick="' + sgEsc(cfg.open + '(' + JSON.stringify(String(best.p.id)) + ')') + '">اطلب الباقة دي</button>';
   }
 
   // ===== بحث سريع: العميل يكتب اسم اللعبة ويروح عليها =====
@@ -5654,7 +5655,7 @@
       out.innerHTML = '<div class="sg-search-empty">مفيش لعبة بالاسم ده عندنا دلوقتي. <a href="#sgSoon" onclick="sgSearchClear()">اطلب لعبتك</a> وهنجيبها لك.</div>';
     } else {
       out.innerHTML = hits.map(function (e) {
-        return '<button type="button" class="sg-search-item" role="option" onclick="sgSearchPick(' + JSON.stringify(e.game) + ',' + JSON.stringify(e.tab) + ')">'
+        return '<button type="button" class="sg-search-item" role="option" onclick="' + sgEsc('sgSearchPick(' + JSON.stringify(e.game) + ',' + JSON.stringify(e.tab) + ')') + '">'
           + '<b>' + sgEsc(e.title) + '</b><span>' + sgEsc(e.sub) + '</span></button>';
       }).join('');
     }
