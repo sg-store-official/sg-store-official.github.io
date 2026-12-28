@@ -1741,6 +1741,64 @@
     .sg-hours-in b{color:#fff;font-weight:900;}
     .sg-hours-in .dot{color:#5A7BA6;padding:0 4px;}
 
+    /* ---------- مفتوح دلوقتي ---------- */
+    .sg-open{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;white-space:nowrap;vertical-align:middle;}
+    .sg-open i{width:6px;height:6px;border-radius:50%;display:inline-block;}
+    .sg-open.is-open{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;}
+    .sg-open.is-open i{background:#34D399;box-shadow:0 0 0 2px rgba(52,211,153,.25);}
+    .sg-open.is-closed{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.35);color:#CBD5E1;}
+    .sg-open.is-closed i{background:#94A3B8;}
+
+    /* ---------- زرار واتساب العائم ---------- */
+    .sg-wa-fab{position:fixed;inset-inline-start:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:44;width:44px;height:44px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;background:#1FA855;border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 8px 20px -8px rgba(0,0,0,.65);text-decoration:none;}
+    .sg-wa-fab:active{transform:scale(.96);}
+    body.sg-cta-open .sg-wa-fab{bottom:calc(92px + env(safe-area-inset-bottom,0px));}
+    @media (min-width:720px){ .sg-wa-fab{width:48px;height:48px;bottom:24px;inset-inline-start:24px;} }
+
+    /* ---------- جيب صاحبك ---------- */
+    .sg-ref{background:linear-gradient(135deg,rgba(255,194,75,.13),rgba(47,123,255,.12));border:1px solid rgba(255,194,75,.32);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
+    .sg-ref-txt b{display:block;font-size:13px;font-weight:900;color:#fff;line-height:1.25;}
+    .sg-ref-txt span{display:block;font-size:10.5px;font-weight:700;color:#D9C8A6;margin-top:2px;line-height:1.4;}
+    .sg-ref-row{display:flex;align-items:center;gap:6px;}
+    .sg-ref-code{flex:1 1 auto;min-width:0;text-align:center;background:rgba(0,0,0,.28);border:1px dashed rgba(255,194,75,.55);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:900;color:var(--sg-gold);letter-spacing:2px;}
+    .sg-ref-btn{flex:0 0 auto;border:0;border-radius:10px;padding:9px 12px;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;}
+    .sg-ref-copy{background:rgba(255,255,255,.1);color:#fff;}
+    .sg-ref-share{background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6EE7B7;text-decoration:none;display:inline-block;}
+    .sg-ref-hint{margin:0;font-size:10.5px;font-weight:800;color:#FCD34D;}
+
+    /* ---------- حاسبة الشدات ---------- */
+    .sg-calc{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;}
+    .sg-calc b{font-size:13px;font-weight:900;color:#fff;}
+    .sg-calc span{font-size:10.5px;font-weight:700;color:var(--sg-mut);}
+    .sg-calc-row{display:flex;gap:7px;}
+    .sg-calc-row input{flex:1 1 auto;min-width:0;background:var(--sg-bg2);border:1px solid var(--sg-line);border-radius:10px;padding:9px 11px;font-size:14px;font-weight:900;color:#fff;text-align:center;font-family:inherit;outline:none;}
+    .sg-calc-row input:focus{border-color:var(--sg-blue);}
+    .sg-calc-row button{flex:0 0 auto;border:0;border-radius:10px;padding:0 16px;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);font-family:inherit;cursor:pointer;}
+    .sg-calc-out{font-size:11.5px;font-weight:900;color:#EAF1FF;line-height:1.6;margin:0;}
+    .sg-calc-out b{color:var(--sg-gold);}
+    .sg-calc-open{margin-top:6px;border:0;border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:900;background:rgba(47,123,255,.16);border:1px solid rgba(47,123,255,.4);color:#8CC0FF;font-family:inherit;cursor:pointer;}
+
+    /* ---------- اسأل عن الباقة ---------- */
+    .sg-ask{width:100%;margin-top:5px;background:none;border:1px solid var(--sg-line);border-radius:9px;padding:6px 4px;font-size:10.5px;font-weight:900;color:#8CC0FF;font-family:inherit;cursor:pointer;}
+    .sg-ask:active{background:rgba(47,123,255,.12);}
+
+    /* ---------- إزاي تجيب الـ ID ---------- */
+    .sg-idg{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:14px;padding:12px;}
+    .sg-idg h3{font-size:13.5px;font-weight:900;color:#fff;margin:0 0 9px;}
+    .sg-idg ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+    .sg-idg li{display:flex;gap:9px;align-items:flex-start;}
+    .sg-idg-ic{flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(47,123,255,.14);border:1px solid rgba(47,123,255,.32);}
+    .sg-idg-tx b{display:block;font-size:12px;font-weight:900;color:#fff;line-height:1.3;}
+    .sg-idg-tx span{display:block;font-size:10.5px;font-weight:700;color:var(--sg-mut);margin-top:1px;line-height:1.4;}
+
+    /* ---------- آخر الطلبات ---------- */
+    .sg-recent.hidden{display:none !important;}
+    .sg-recent-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+    .sg-recent-list::-webkit-scrollbar{display:none;}
+    .sg-recent-item{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#C7D7EA;background:#101D2F;border:1px solid var(--sg-line);border-radius:9px;padding:6px 9px;white-space:nowrap;}
+
     /* ---------- إثباتات الشحن ---------- */
     .sg-proofs.hidden{display:none !important;}
     .sg-proof-track{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;}
@@ -1780,6 +1838,7 @@
     <!-- سطر المواعيد تحت اسم المتجر، جوه الهيدر الثابت -->
     <div class="sg-hours" id="sgHours" aria-label="مواعيد الشغل">
       <div class="sg-hours-in">
+        <span class="sg-open is-closed" id="sgOpen" role="status"><i></i><span id="sgOpenText">…</span></span>
         <b>شغالين من ١٠ صباحًا لحد ١٢ بالليل</b><span class="dot">•</span>الشحن بياخد ٥–١٠ دقايق
       </div>
     </div>
@@ -1886,6 +1945,23 @@
       <div class="sg-idbar"><span class="sg-idbar-ic">ID</span><span>الشحن بالـ ID — بتكتبه في فورم الطلب بعد ما تختار الباقة</span></div>
       <div class="sg-gs-note" id="gsNote"></div>
       <div class="sg-tabs" id="gameTabs" hidden role="tablist" aria-label="أقسام اللعبة"></div>
+      <section class="sg-idg" id="sgIdGuide" aria-label="إزاي تجيب الـ ID">
+        <h3>إزاي تجيب الـ ID بتاعك؟</h3>
+        <ol>
+          <li>
+            <span class="sg-idg-ic"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="3.4" fill="none" stroke="#8CC0FF" stroke-width="1.8"/><path d="M4.8 19.4c.9-3.3 3.7-5 7.2-5s6.3 1.7 7.2 5" fill="none" stroke="#8CC0FF" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="sg-idg-tx"><b>١) افتح اللعبة وادخل على بروفايلك</b><span>من الشاشة الرئيسية دوس على صورتك أو اسمك.</span></div>
+          </li>
+          <li>
+            <span class="sg-idg-ic"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="8" y="8" width="11" height="12" rx="2.2" fill="none" stroke="#8CC0FF" stroke-width="1.8"/><path d="M15 5.6H6.4A1.8 1.8 0 0 0 4.6 7.4V16" fill="none" stroke="#8CC0FF" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="sg-idg-tx"><b>٢) هتلاقي رقم الـ ID تحت اسمك</b><span>دوس عليه وانسخه — أرقام بس.</span></div>
+          </li>
+          <li>
+            <span class="sg-idg-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19V6A1.5 1.5 0 0 1 9 4.5z" fill="none" stroke="#8CC0FF" stroke-width="1.8"/><path d="M10.5 16.5h3" fill="none" stroke="#8CC0FF" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div class="sg-idg-tx"><b>٣) ارجع هنا والصقه في خانة الـ ID</b><span>وقت الطلب، قبل ما تحوّل.</span></div>
+          </li>
+        </ol>
+      </section>
       <div class="sg-durs" id="gameDur" hidden aria-label="المدة"></div>
       <div id="pkgWrap"></div>
     </section>
@@ -2003,6 +2079,29 @@
         <a class="sg-share-btn wa" href="https://wa.me/?text=%D8%B4%D9%88%D9%81+%D9%85%D8%AA%D8%AC%D8%B1+SG+STORE+%D9%84%D8%B4%D8%AD%D9%86+%D8%B4%D8%AF%D8%A7%D8%AA+%D8%A8%D8%A8%D8%AC%D9%8A+%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1+%D9%81%D8%B1%D9%8A+%D9%81%D8%A7%D9%8A%D8%B1+%D9%88%D9%81%D9%8A%D9%81%D8%A7+%D9%88%D8%A8%D9%8A%D8%B3+%D8%A8%D8%A7%D9%84%D9%80+ID+%D9%88%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4%3A+https%3A%2F%2Fsg-store-official.github.io%2F" target="_blank" rel="noopener noreferrer">واتساب</a>
         <a class="sg-share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fsg-store-official.github.io%2F&text=%D8%B4%D9%88%D9%81%20%D9%85%D8%AA%D8%AC%D8%B1%20SG%20STORE%20%D9%84%D8%B4%D8%AD%D9%86%20%D8%B4%D8%AF%D8%A7%D8%AA%20%D8%A8%D8%A8%D8%AC%D9%8A%20%D9%88%D8%AC%D9%88%D8%A7%D9%87%D8%B1%20%D9%81%D8%B1%D9%8A%20%D9%81%D8%A7%D9%8A%D8%B1%20%D9%88%D9%81%D9%8A%D9%81%D8%A7%20%D9%88%D8%A8%D9%8A%D8%B3%20%D8%A8%D8%A7%D9%84%D9%80%20ID%20%D9%88%D8%AF%D9%81%D8%B9%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
+    </section>
+
+    <!-- ===== جيب صاحبك ===== -->
+    <section class="sg-ref" id="sgRef" aria-label="جيب صاحبك">
+      <div class="sg-ref-txt">
+        <b>جيب صاحبك</b>
+        <span>كودك انت: ابعته لصاحبك، وهو يكتبه وقت الطلب — وتاخدوا الاتنين خصم.</span>
+      </div>
+      <div class="sg-ref-row">
+        <span class="sg-ref-code" id="sgRefCode" dir="ltr">—</span>
+        <button type="button" class="sg-ref-btn sg-ref-copy" onclick="sgCopyRef()">انسخ</button>
+        <a class="sg-ref-btn sg-ref-share" id="sgRefShare" href="#" target="_blank" rel="noopener noreferrer">ابعته</a>
+      </div>
+      <p class="sg-ref-hint hidden" id="sgRefHint"></p>
+    </section>
+
+    <!-- ===== آخر الشحنات (بيتغذى من ملف حقيقي، مخفي لو فاضي) ===== -->
+    <section class="sg-recent hidden" id="sgRecent" aria-label="آخر الشحنات">
+      <div class="sg-sec-head">
+        <h2>آخر الشحنات</h2>
+        <span class="sg-sec-sub">من غير أسماء</span>
+      </div>
+      <div class="sg-recent-list" id="sgRecentList"></div>
     </section>
 
     <!-- Direct Official Contact & Channels Section -->
@@ -2316,6 +2415,10 @@
   <!-- Interactive Checkout / Order Modal -->
   <button type="button" class="sg-cta" id="sgCta" onclick="sgGoPackages()" aria-label="اطلب دلوقتي">اطلب دلوقتي</button>
 
+  <a class="sg-wa-fab" id="sgWaFab" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.2a8.6 8.6 0 0 0-7.4 13l-1.2 4.4 4.5-1.2A8.6 8.6 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.6 1.4c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .5.4.7 1.1 1.5 1.9 1.9.2.1.4.1.5 0l.6-.6c.1-.1.3-.2.5-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.4.2-1 .4-1.7.3-1.9-.3-3.8-1.9-4.7-3.6-.3-.6-.5-1.2-.5-1.8 0-.5.2-1 .4-1.4z" fill="#fff"/></svg>
+  </a>
+
   <div id="orderModalBackdrop" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div
       id="orderModalBox"
@@ -2446,6 +2549,12 @@
             class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base font-black text-white placeholder-slate-500 text-right"
           />
           <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبته، هنقدر نكلمك على تيليجرام كمان. مش إلزامي.</p>
+        </div>
+
+        <div>
+          <label for="modalRefInput" class="sg-disc-lbl">كود صاحبك (لو حد قالك عليه)</label>
+          <input id="modalRefInput" type="text" dir="ltr" autocomplete="off" maxlength="8" placeholder="SGXXXX" class="sg-disc-in" />
+          <p class="sg-disc-hint">لو صاحبك بعتلك كود «جيب صاحبك»، اكتبه هنا — بيوصل مع الطلب وتاخدوا الاتنين خصم.</p>
         </div>
 
         <div>
@@ -2768,6 +2877,8 @@
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
           sgTelegramLine('كود الخصم', d.code),
+          sgTelegramLine('كود صاحبك', d.ref),
+          sgTelegramLine('كود العميل', d.myRef),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
@@ -2787,6 +2898,8 @@
         fd.set('name', customerName || '');
         fd.set('tg', d.tg || '');
         fd.set('code', d.code || '');
+        fd.set('ref', d.ref || '');
+        fd.set('myRef', d.myRef || '');
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4216,6 +4329,16 @@
       const modalTgInput = document.getElementById('modalTelegramInput');
       const modalDiscountInput = document.getElementById('modalDiscountInput');
       const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
+      const modalRefInput = document.getElementById('modalRefInput');
+      let friendCode = modalRefInput ? modalRefInput.value.trim().toUpperCase() : '';
+      if (!friendCode) friendCode = sgRefBy();
+      const myRefCode = sgRefCode();
+      if (friendCode && (!/^SG[0-9A-Z]{4}$/.test(friendCode) || friendCode === myRefCode)) {
+        if (friendCode && friendCode === myRefCode) { showToast('دا كودك انت — ابعته لصاحبك بدل ما تكتبه.'); }
+        else { showToast('كود صاحبك مش مظبوط — شكله SG و٤ حروف/أرقام.'); }
+        if (modalRefInput) modalRefInput.focus();
+        return;
+      }
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
       let customerTg = modalTgInput ? modalTgInput.value.trim() : '';
       customerTg = customerTg
@@ -4319,6 +4442,8 @@
         lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
         if (discountCode) lines.push(`• كود الخصم: ${discountCode}`);
+        if (friendCode) lines.push(`• كود صاحبك: ${friendCode}`);
+        lines.push(`• كود العميل (جيب صاحبك): ${myRefCode}`);
         lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
       }
@@ -4338,6 +4463,8 @@
         customerName: customerName,
         tg: customerTg,
         code: discountCode,
+        ref: friendCode,
+        myRef: myRefCode,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -4404,6 +4531,111 @@
       } catch (e) {}
       window.open('https://t.me/SG_STORE_1', '_blank', 'noopener,noreferrer');
       showToast('الطلب اتنسخ — ابعته وهنستلمه على طول.');
+    }
+
+    // ===== مفتوح دلوقتي؟ من ١٠ صباحًا لحد ١٢ بالليل بتوقيت القاهرة =====
+    function sgOpenNow() {
+      var el = document.getElementById('sgOpen');
+      var txt = document.getElementById('sgOpenText');
+      if (!el || !txt) return;
+      var hour = null;
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(new Date());
+        hour = parseInt(parts, 10);
+      } catch (e) {
+        hour = new Date().getHours();
+      }
+      if (isNaN(hour)) hour = new Date().getHours();
+      var open = hour >= 10; // ١٠ صباحًا لحد ١٢ بالليل
+      el.classList.toggle('is-open', open);
+      el.classList.toggle('is-closed', !open);
+      txt.textContent = open ? 'مفتوح دلوقتي' : 'مقفول دلوقتي';
+      el.title = open ? 'بنرد من ١٠ صباحًا لحد ١٢ بالليل' : 'بنفتح ١٠ صباحًا — سيب طلبك وهتلاقينا الصبح';
+    }
+    function sgOpenInit() {
+      sgOpenNow();
+      setInterval(sgOpenNow, 60000);
+    }
+
+    // ===== جيب صاحبك: كود لكل عميل على جهازه، ومفيش حسابات =====
+    function sgRefCode() {
+      var c = null;
+      try { c = localStorage.getItem('sg_ref'); } catch (e) {}
+      if (!c || !/^SG[0-9A-Z]{4}$/.test(c)) {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+        for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+        c = 'SG' + out;
+        try { localStorage.setItem('sg_ref', c); } catch (e) {}
+      }
+      return c;
+    }
+    function sgRefBy() {
+      var v = '';
+      try { v = localStorage.getItem('sg_ref_by') || ''; } catch (e) {}
+      return /^SG[0-9A-Z]{4}$/.test(v) ? v : '';
+    }
+    function sgCopyRef() {
+      var el = document.getElementById('sgRefCode');
+      if (!el) return;
+      var code = el.textContent.trim();
+      var done = function () { try { showToast('اتنسخ كودك ✅'); } catch (e) {} };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done).catch(done); return; }
+      } catch (e) {}
+      done();
+    }
+    function sgRefInit() {
+      var codeEl = document.getElementById('sgRefCode');
+      var share = document.getElementById('sgRefShare');
+      var hint = document.getElementById('sgRefHint');
+      var mine = sgRefCode();
+      if (codeEl) codeEl.textContent = mine;
+      // كود صاحبك من اللينك
+      var q;
+      try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+      var ref = q ? String(q.get('ref') || '').trim().toUpperCase() : '';
+      if (/^SG[0-9A-Z]{4}$/.test(ref) && ref !== mine) {
+        try { localStorage.setItem('sg_ref_by', ref); } catch (e) {}
+      }
+      var from = sgRefBy();
+      if (hint && from) { hint.textContent = 'صاحبك اللي بعتلك اللينك: ' + from + ' — اكتب الكود دا وقت الطلب وتاخدوا الاتنين خصم.'; hint.classList.remove('hidden'); }
+      if (share) {
+        var link = location.origin + '/?ref=' + encodeURIComponent(mine);
+        var msg = 'خد كودي في SG STORE: ' + mine + ' — اكتبه وقت الطلب وتاخد خصم، واشحن من هنا: ' + link;
+        share.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      }
+    }
+
+    // ===== اسأل عن الباقة على واتساب =====
+    function sgAskPkg(btn) {
+      var card = btn && btn.closest ? btn.closest('.sg-pkg') : null;
+      var amt = card && card.querySelector('.sg-pkg-amt') ? card.querySelector('.sg-pkg-amt').innerText.replace(/\s+/g, ' ').trim() : '';
+      var price = card && card.querySelector('.sg-pkg-price') ? card.querySelector('.sg-pkg-price').innerText.replace(/\s+/g, ' ').trim() : '';
+      var gsTitle = document.querySelector('#gameScreen .sg-gs-title b');
+      var tab = document.querySelector('.sg-tab.on');
+      var game = gsTitle ? gsTitle.textContent.trim() : (tab ? tab.textContent.trim() : '');
+      var msg = 'السلام عليكم SG STORE 👋\nعايز أستفسر عن باقة '
+        + (amt || '') + (game ? ' في ' + game : '') + (price ? ' — ' + price : '') + '\nممكن تفاصيلها؟';
+      window.open('https://wa.me/SG_STORE_X?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+
+    // ===== آخر الشحنات: من ملف حقيقي، ومخفي لو فاضي =====
+    function sgRecentInit() {
+      var box = document.getElementById('sgRecent');
+      var list = document.getElementById('sgRecentList');
+      if (!box || !list) return;
+      fetch('/assets/recent.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (items) {
+          if (!items || !items.length) return;
+          list.innerHTML = items.slice(0, 8).map(function (it) {
+            var g = String((it && it.game) || '').replace(/[<>]/g, '');
+            var a = String((it && it.amount) || '').replace(/[<>]/g, '');
+            return '<span class="sg-recent-item">' + g + (a ? ' — ' + a : '') + '</span>';
+          }).join('');
+          box.classList.remove('hidden');
+        })
+        .catch(function () {});
     }
 
     // ===== لينك مباشر للباقة: ?g=pubg&p=uc-4 =====
@@ -4517,7 +4749,7 @@
             var src = typeof it === 'string' ? it : (it && it.src) || '';
             var cap = typeof it === 'string' ? '' : (it && it.caption) || '';
             if (!src) return '';
-            return '<figure class="sg-proof"><img src="' + src + '" alt="إثبات شحن من SG STORE" loading="lazy" />'
+            return '<figure class="sg-proof"><img src="' + src + '" alt="إثبات شحن من SG STORE" loading="lazy" decoding="async" />'
               + (cap ? '<figcaption>' + String(cap).replace(/[<>]/g, '') + '</figcaption>' : '') + '</figure>';
           }).join('');
           if (dots) dots.innerHTML = list.map(function (_, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '></span>'; }).join('');
@@ -4598,6 +4830,9 @@
       sgCtaInit();
       sgHoursInit();
       sgHandlePkgLink();
+      sgRefInit();
+      sgRecentInit();
+      sgOpenInit();
       renderPopularitySections();
       renderGrowthPackages();
       renderFreeFirePackages();
@@ -4746,6 +4981,7 @@
       + sub + (o.totalHtml || '')
       + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
       + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
+      + '<button type="button" class="sg-ask" onclick="sgAskPkg(this)">اسأل عن الباقة</button>'
       + sgDescBlock(o.desc)
       + '</article>';
   }
@@ -4823,7 +5059,41 @@
           : '<div class="sg-pkg-total">شحن بالـ ID</div>',
         price: p.price, open: 'openPubgOrderModal', desc: desc
       });
-    }).join('') + '</div>';
+    }).join('') + '</div>' + sgCalcBlock();
+  }
+
+  function sgCalcBlock() {
+    return '<div class="sg-calc" id="sgCalc" aria-label="حاسبة الشدات">'
+      + '<div><b>عايز كام شدة؟</b> <span>اكتب الرقم ونقولك أرخص باقة تغطيه</span></div>'
+      + '<div class="sg-calc-row">'
+      + '<input id="sgCalcInput" type="tel" inputmode="numeric" placeholder="مثال: 500" aria-label="عدد الشدات" />'
+      + '<button type="button" onclick="sgCalcRun()">احسب</button>'
+      + '</div>'
+      + '<p class="sg-calc-out hidden" id="sgCalcOut"></p>'
+      + '</div>';
+  }
+
+  function sgCalcRun() {
+    var inp = document.getElementById('sgCalcInput');
+    var out = document.getElementById('sgCalcOut');
+    if (!out) return;
+    var n = parseInt(String((inp && inp.value) || '').replace(/[^0-9]/g, ''), 10);
+    if (!n || n <= 0) { out.classList.remove('hidden'); out.innerHTML = 'اكتب عدد الشدات الأول.'; return; }
+    var best = null;
+    for (var i = 0; i < PUBG_UC_PACKAGES.length; i++) {
+      var p = PUBG_UC_PACKAGES[i];
+      var total = p.base + sgBonusFor(p);
+      if (total >= n && (!best || p.price < best.price)) best = { p: p, total: total };
+    }
+    out.classList.remove('hidden');
+    if (!best) {
+      out.innerHTML = 'أكبر باقة عندنا ' + sgU(sgNum(PUBG_UC_PACKAGES[PUBG_UC_PACKAGES.length - 1].base) + ' UC') + ' — كلمنا على واتساب لو محتاج أكتر.';
+      return;
+    }
+    var p = best.p;
+    out.innerHTML = 'أرخص باقة تغطي ' + sgU(sgNum(n) + ' شدة') + ': <b>' + sgU(sgNum(p.base) + (best.total > p.base ? ' + ' + sgNum(best.total - p.base) : '') + ' UC') + '</b>'
+      + ' = ' + sgU(sgNum(best.total) + ' شدة') + ' بـ <b>' + sgU(sgNum(p.price) + ' ج.م') + '</b>'
+      + '<br><button type="button" class="sg-calc-open" onclick="openPubgOrderModal(' + JSON.stringify(String(p.id)) + ')">اطلب الباقة دي</button>';
   }
 
   function sgSubCards(list, planLabel) {
