@@ -56,6 +56,19 @@
       <p id="orderMeta" class="hidden text-xs font-black text-slate-300 leading-relaxed"></p>
     </div>
 
+    <!-- المبلغ النهائي بعد خصم النقاط (من رد الووركر) -->
+    <section id="orderPay" hidden class="rounded-3xl bg-slateDark border border-emerald-400/30 p-5 space-y-2">
+      <div id="orderPayOrigRow" class="flex items-center justify-between gap-2 text-xs font-black text-slate-300">
+        <span>سعر الباقة</span><span id="orderPayOrig" class="num-tabular">—</span>
+      </div>
+      <div id="orderPayDiscRow" hidden class="flex items-center justify-between gap-2 text-xs font-black text-amber-300">
+        <span>خصم نقاطك</span><span id="orderPayDisc" class="num-tabular">—</span>
+      </div>
+      <div class="flex items-center justify-between gap-2 text-sm font-black text-emerald-300 border-t border-slate-700 pt-2">
+        <span>المطلوب تدفعه</span><span id="orderPayTotal" class="num-tabular">—</span>
+      </div>
+    </section>
+
     <!-- نسخة من الطلب على واتساب -->
     <a id="waCopyBtn" hidden href="#" target="_blank" rel="noopener noreferrer"
        class="flex items-center justify-center gap-2 w-full rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-4 py-3 text-xs font-black text-emerald-300 hover:bg-emerald-500/15 transition">
@@ -281,9 +294,39 @@
         return 'index.html?' + q.join('&');
       }
 
+      const payBlock = document.getElementById('orderPay');
+      function sgPayNum(v) {
+        const n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+        return isFinite(n) ? n : null;
+      }
+      function paintPay(data) {
+        if (!payBlock) return;
+        let orig = sgPayNum(data.price_orig);
+        if (orig === null) orig = sgPayNum(data.price);
+        const disc = sgPayNum(data.discount) || 0;
+        let total = sgPayNum(data.total);
+        if (total === null && orig !== null) total = Math.max(0, orig - disc);
+        if (total === null) { payBlock.hidden = true; return; }
+        const fmt = (n) => n.toLocaleString('en-US') + ' L.E';
+        const origRow = document.getElementById('orderPayOrigRow');
+        const discRow = document.getElementById('orderPayDiscRow');
+        if (disc > 0 && orig !== null) {
+          document.getElementById('orderPayOrig').textContent = fmt(orig);
+          document.getElementById('orderPayDisc').textContent = '− ' + fmt(disc);
+          if (origRow) origRow.hidden = false;
+          if (discRow) discRow.hidden = false;
+        } else {
+          if (origRow) origRow.hidden = true;
+          if (discRow) discRow.hidden = true;
+        }
+        document.getElementById('orderPayTotal').textContent = fmt(total);
+        payBlock.hidden = false;
+      }
+
       const tgNotifyBtn = document.getElementById('tgNotifyBtn');
       const waCopyBtn = document.getElementById('waCopyBtn');
       function paint(data) {
+        try { paintPay(data); } catch (e) {}
         if (waCopyBtn) {
           var waLines = ['SG STORE — نسخة من طلبي', '• رقم الطلب: ' + id];
           if (data.game) waLines.push('• اللعبة: ' + data.game);

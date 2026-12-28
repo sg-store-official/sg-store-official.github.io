@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.7" />
+  <meta name="sg-build" content="2026-12-29.8" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2789,6 +2789,17 @@
           <p id="modalDoneTitle" class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
           <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
+          <div id="modalPaySummary" class="hidden rounded-xl border border-emerald-400/30 bg-black/30 p-3 space-y-1.5">
+            <div id="modalPayOrigRow" class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-slate-300">
+              <span>سعر الباقة</span><span id="modalPayOrig" class="num-tabular">—</span>
+            </div>
+            <div id="modalPayDiscRow" class="hidden flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-amber-300">
+              <span>خصم نقاطك</span><span id="modalPayDisc" class="num-tabular">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-black text-emerald-300 border-t border-emerald-400/20 pt-1.5">
+              <span>المطلوب تدفعه</span><span id="modalPayTotal" class="num-tabular">—</span>
+            </div>
+          </div>
           <div id="modalOrderLinkBox" class="hidden space-y-2 rounded-xl border border-emerald-400/30 bg-black/30 p-3">
             <p class="text-[11px] sm:text-xs font-black text-emerald-200 leading-relaxed">احفظ اللينك دا — بتفتح منه حالة طلبك وتشوف لما يتم شحنه:</p>
             <div class="flex items-center gap-2">
@@ -2945,6 +2956,42 @@
     }
 
     // بوكس لينك الطلب في شاشة التأكيد
+    // ===== ملخص الدفع بعد الطلب: بياخد الأرقام من رد الووركر (price / price_orig / discount / total) =====
+    function sgPayNum(v) {
+      var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+      return isFinite(n) ? n : null;
+    }
+    function sgShowPaySummary(resp, fallbackPrice) {
+      var box = document.getElementById('modalPaySummary');
+      if (!box) return;
+      var j = resp || {};
+      var orig = sgPayNum(j.price_orig);
+      if (orig === null) orig = sgPayNum(j.price);
+      var disc = sgPayNum(j.discount) || 0;
+      var total = sgPayNum(j.total);
+      if (total === null && orig !== null) total = Math.max(0, orig - disc);
+      if (total === null) { box.classList.add('hidden'); return; }
+
+      var fmt = function (n) { return sgNum(n) + ' L.E'; };
+      var origRow = document.getElementById('modalPayOrigRow');
+      var discRow = document.getElementById('modalPayDiscRow');
+      var origEl = document.getElementById('modalPayOrig');
+      var discEl = document.getElementById('modalPayDisc');
+      var totalEl = document.getElementById('modalPayTotal');
+
+      if (disc > 0 && orig !== null) {
+        if (origEl) origEl.textContent = fmt(orig);
+        if (discEl) discEl.textContent = '− ' + fmt(disc);
+        if (origRow) origRow.classList.remove('hidden');
+        if (discRow) discRow.classList.remove('hidden');
+      } else {
+        if (origRow) origRow.classList.add('hidden');
+        if (discRow) discRow.classList.add('hidden');
+      }
+      if (totalEl) totalEl.textContent = fmt(total);
+      box.classList.remove('hidden');
+    }
+
     function sgShowOrderLink(id, link) {
       const box = document.getElementById('modalOrderLinkBox');
       const input = document.getElementById('modalOrderLink');
@@ -3029,7 +3076,7 @@
         sgClearOrderFallback();
         sgBotPostForm(fd)
           .then(function (j) {
-            if (j && j.ok) { sgShowOrderLink(j.id, j.link); sgLastOrderSetId(j.id); report('ok'); return; }
+            if (j && j.ok) { sgShowOrderLink(j.id, j.link); sgShowPaySummary(j, d.price); sgLastOrderSetId(j.id); report('ok'); return; }
             sgShowOrderLink(null, null);
             sgShowOrderFallback(text);
             report('fail');
@@ -4249,6 +4296,8 @@
       if (doneReset) doneReset.classList.add('hidden');
       const linkReset = document.getElementById('modalOrderLinkBox');
       if (linkReset) linkReset.classList.add('hidden');
+      const payReset = document.getElementById('modalPaySummary');
+      if (payReset) payReset.classList.add('hidden');
       sgClearOrderFallback();
       const idInput = document.getElementById('modalPlayerIdInput');
       const receiverInput = document.getElementById('modalReceiverInput');
