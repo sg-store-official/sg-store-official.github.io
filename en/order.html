@@ -6,7 +6,7 @@
   <title>Your order status — SG STORE</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
-  <meta name="sg-build" content="2026-12-29.23" />
+  <meta name="sg-build" content="2026-12-29.24" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -102,7 +102,9 @@
   var $ = function (x) { return document.getElementById(x); };
   function money(n) { return Number(n).toLocaleString('en-US') + ' L.E'; }
   function num(v) {
-    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+    if (s === '' || s === '-' || s === '.' || s === '-.') return null;
+    var n = Number(s);
     return isFinite(n) ? n : null;
   }
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 1800); }
@@ -121,6 +123,7 @@
     var first = num(d.first_discount) || 0;
     var dealOff = num(d.deal_off) || 0;
     var total = num(d.total);
+    if (total === null) total = num(d.price);
     if (total === null && orig !== null) total = Math.max(0, orig - disc - first - dealOff);
     if (total === null) { box.classList.remove('on'); return; }
     var html = '';
@@ -159,20 +162,23 @@
     $('upd').textContent = 'Last checked ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   }
 
+  var hadData = false;
   function load() {
     if (stopped || !id) return;
     fetch(API + '/order?id=' + encodeURIComponent(id), { cache: 'no-store' })
       .then(function (r) { return r.json().then(function (j) { return j; }); })
       .then(function (j) {
-        if (j && j.ok) { paint(j); return; }
+        if (j && j.ok) { hadData = true; paint(j); return; }
         if (j && j.error === 'not-found') {
           setState('wait', 'Order not found', 'Check the link or the order number. If you just ordered, give it a minute and refresh.');
           stopped = true;
           return;
         }
+        if (hadData) return;
         setState('wait', 'Could not load the order', 'The status service did not answer. Try Refresh, or message us on Telegram with your order number.');
       })
       .catch(function () {
+        if (hadData) return;
         setState('wait', 'Could not load the order', 'The status service did not answer. Try Refresh, or message us on Telegram with your order number.');
       });
   }
