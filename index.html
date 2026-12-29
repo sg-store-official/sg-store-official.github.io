@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.10" />
+  <meta name="sg-build" content="2026-12-29.11" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1549,16 +1549,18 @@
     /* ---------- top bar ---------- */
     .sg-top{position:sticky;top:0;z-index:40;background:rgba(10,18,32,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--sg-line);}
     .sg-top-in{max-width:720px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-    .sg-brand{display:flex;align-items:center;gap:9px;text-decoration:none;}
+    .sg-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;white-space:nowrap;}
     .sg-logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:14px;letter-spacing:-.5px;color:#04101f;background:linear-gradient(135deg,#5AA2FF,#2F7BFF);box-shadow:0 6px 16px -6px rgba(47,123,255,.8);}
-    .sg-brand-txt{display:flex;flex-direction:column;line-height:1.05;}
-    .sg-brand-txt b{font-size:15px;font-weight:900;color:#fff;letter-spacing:.2px;}
-    .sg-brand-txt i{font-style:normal;font-size:10px;font-weight:700;color:var(--sg-mut);margin-top:3px;}
-    .sg-top-actions{display:flex;align-items:center;gap:6px;}
+    .sg-brand-txt{display:flex;flex-direction:column;line-height:1.05;min-width:0;}
+    .sg-brand-txt b{font-size:15px;font-weight:900;color:#fff;letter-spacing:.2px;white-space:nowrap;}
+    .sg-brand-txt i{font-style:normal;font-size:10px;font-weight:700;color:var(--sg-mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .sg-top-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
     .sg-pill{font-size:11.5px;font-weight:900;padding:7px 11px;border-radius:10px;text-decoration:none;border:1px solid transparent;white-space:nowrap;}
     .sg-pill-wa{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.35);color:#6EE7B7;}
     .sg-pill-tg{background:rgba(41,158,217,.14);border-color:rgba(41,158,217,.38);color:#7DD3FC;}
     .sg-pill-acc{background:rgba(47,123,255,.14);border-color:rgba(47,123,255,.38);color:#8CC0FF;}
+    .sg-pill-pts{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.42);color:#FCD34D;padding:7px 8px;}
+    .sg-pill-pts b{font-weight:900;}
 
     /* ---------- shell ---------- */
     .sg-main{max-width:720px;margin:0 auto;padding:10px 12px 28px;display:flex;flex-direction:column;gap:14px;}
@@ -1760,7 +1762,10 @@
     .sg-open.is-closed i{background:#94A3B8;}
 
     /* ---------- ثبّت المتجر ---------- */
-    .sg-install{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(47,123,255,.16),rgba(0,212,255,.08));border:1px solid rgba(47,123,255,.34);border-radius:14px;padding:11px 12px;}
+    .sg-install-steps{list-style:none;margin:6px 0 0;padding:0;flex:1 0 100%;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#CBD5E1;line-height:1.7;}
+    .sg-install-steps li{display:flex;gap:6px;}
+    .sg-install-steps b{color:#00D4FF;}
+    .sg-install{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(47,123,255,.16),rgba(0,212,255,.08));border:1px solid rgba(47,123,255,.34);border-radius:14px;padding:11px 12px;}
     .sg-install-tx{flex:1 1 auto;min-width:0;}
     .sg-install-tx b{display:block;font-size:13px;font-weight:900;color:#fff;line-height:1.2;}
     .sg-install-tx span{display:block;font-size:10.5px;font-weight:700;color:#BBD3F2;margin-top:2px;line-height:1.35;}
@@ -1895,6 +1900,7 @@
       </a>
       <div class="sg-top-actions">
         <a class="sg-pill sg-pill-acc" href="https://sg-store-relay.sgstore.workers.dev/account" target="_blank" rel="noopener noreferrer">حسابي</a>
+        <a class="sg-pill sg-pill-pts hidden" id="sgPtsChip" href="https://sg-store-relay.sgstore.workers.dev/account" target="_blank" rel="noopener noreferrer" aria-label="نقاطك في حسابك"><span aria-hidden="true">⭐</span> <b id="sgPtsNum">0</b></a>
         <a class="sg-pill sg-pill-wa" href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">استفسار</a>
         <a class="sg-pill sg-pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">تيليجرام</a>
       </div>
@@ -2171,6 +2177,10 @@
         <span>يفتح زي التطبيق بضغطة، من غير ما تدور على اللينك تاني.</span>
       </div>
       <button type="button" class="sg-install-btn" id="sgInstallBtn">ثبّت</button>
+      <ol class="sg-install-steps hidden" id="sgInstallSteps">
+        <li>دوس على أيقونة المشاركة <b aria-hidden="true">⤴</b> اللي تحت في سفاري.</li>
+        <li>اختار «إضافة إلى الشاشة الرئيسية» وبعدها «إضافة».</li>
+      </ol>
     </section>
 
     <!-- ===== قريبًا + اطلب لعبتك ===== -->
@@ -3131,7 +3141,7 @@
       try { if (hit.tab) switchTab(hit.tab, false); } catch (e) {}
       try { hit.open(hit.id); } catch (e) {}
       // كرر الطلب: بنحط الـ ID اللي اتحفظ على الجهاز دا
-      var pid = String(q.get('pid') || '').trim();
+      var pid = String(q.get('pid') || q.get('playerId') || '').trim();
       if (!pid) { var lo = sgLastOrderGet(); pid = (lo && lo.pid) ? String(lo.pid) : ''; }
       if (pid) {
         setTimeout(function () {
@@ -4257,12 +4267,39 @@
     (function () {
       var btn = document.getElementById('sgInstallBtn');
       if (btn) btn.addEventListener('click', sgInstallClick);
+      var box = document.getElementById('sgInstall');
+      if (!box) return;
+      var standalone = false;
       try {
-        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-          var box = document.getElementById('sgInstall');
-          if (box) box.classList.add('hidden');
-        }
+        standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
       } catch (e) {}
+      if (standalone) { box.classList.add('hidden'); return; }   // متثبت خلاص — مش بنوريه
+      // آيفون: مفيش زرار تثبيت من المتصفح، فبنوري الخطوتين
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        var steps = document.getElementById('sgInstallSteps');
+        if (btn) btn.classList.add('hidden');
+        if (steps) steps.classList.remove('hidden');
+        box.classList.remove('hidden');
+      }
+    })();
+
+    // ===== نقاط العميل في الهيدر — من نفس /account/me اللي صفحة «حسابي» بتقراه =====
+    (function () {
+      var chip = document.getElementById('sgPtsChip');
+      var num = document.getElementById('sgPtsNum');
+      if (!chip || !num || typeof fetch !== 'function') return;
+      fetch('https://sg-store-relay.sgstore.workers.dev/account/me', { credentials: 'include', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.ok !== true) return;      // مش مسجل دخول — الشيب بيفضل مخفي
+          var n = Number(j.points);
+          if (!isFinite(n) || n < 0) return;
+          num.textContent = String(Math.round(n));
+          chip.classList.remove('hidden');
+        })
+        .catch(function () {});
     })();
 
     // ===== شحن هدية =====
