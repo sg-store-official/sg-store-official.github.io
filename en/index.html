@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2026-12-29.21" />
+  <meta name="sg-build" content="2026-12-29.22" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -85,6 +85,8 @@
     .pkg-amt b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.3px; }
     .pkg-amt b em { font-style: normal; font-size: 12px; color: var(--electric); }
     .pkg-amt small { display: block; font-size: 10px; color: #93A4BC; font-weight: 800; margin-top: 2px; }
+    .deal-badge { display:inline-block; background:linear-gradient(90deg,#F59E0B,#EF4444); color:#fff; font-size:10px; font-weight:900; border-radius:8px; padding:2px 7px; margin-right:4px; }
+    .deal-old { text-decoration: line-through; color:#94A3B8; font-weight:800; font-size:11px; margin-right:5px; }
     .pkg-foot { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
     .pkg-price small { display: block; font-size: 9.5px; color: #8FA3BC; font-weight: 800; }
     .pkg-price b { font-size: 17px; font-weight: 900; color: var(--electric); }
@@ -501,6 +503,32 @@
     return p.coins + ' Coins';
   }
 
+  var sgDeal = null;
+  function dealApply() {
+    if (!sgDeal) return;
+    var panel = document.getElementById('gamePanel');
+    if (!panel) return;
+    var id = String(sgDeal.pkgId);
+    var btns = panel.querySelectorAll('.btn-order');
+    for (var i = 0; i < btns.length; i++) {
+      var oc = btns[i].getAttribute('onclick') || '';
+      if (oc.indexOf("'" + id + "'") === -1) continue;
+      var card = btns[i].closest('.pkg');
+      if (!card || card.getAttribute('data-sg-deal') === '1') continue;
+      card.setAttribute('data-sg-deal', '1');
+      var head = card.querySelector('.pkg-amt');
+      if (head) head.insertAdjacentHTML('beforebegin', '<span class="deal-badge">Today&#39;s deal</span>');
+      var priceEl = card.querySelector('.pkg-price');
+      if (priceEl) priceEl.innerHTML = '<small>Today only</small><span class="deal-old">' + sgDeal.price + ' EGP</span><b class="num">' + sgDeal.deal_price + '</b> <i>EGP</i>';
+    }
+  }
+  function dealLoad() {
+    fetch(API + '/deal', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.pkgId) { sgDeal = j; dealApply(); } })
+      .catch(function () {});
+  }
+
   function openOrder(key, pkgId) {
     var g = GAMES.filter(function (x) { return x.key === key; })[0];
     var p = pkgs(key).filter(function (x) { return x.id === pkgId; })[0];
@@ -509,6 +537,7 @@
     payMethod = 'vodafone';
     shotFile = null;
 
+    var isDeal = !!(sgDeal && String(sgDeal.pkgId) === String(p.id));
     var b = bonusFor(p);
     var sub = '';
     if (g.key === 'pubg' && b > 0) sub = (p.base + b) + ' UC in your account, including the ' + b + ' UC purchase-gift bonus';
@@ -517,7 +546,8 @@
       '<div class="sum-row"><span>Game</span><b>' + esc(g.label) + '</b></div>' +
       '<div class="sum-row"><span>Package</span><b>' + esc(pkgLabel(g, p)) + '</b></div>' +
       (sub ? '<div class="sum-row"><span>You get</span><b>' + esc(sub) + '</b></div>' : '') +
-      '<div class="sum-row sum-total"><span>Total to pay</span><b class="num">' + money(p.price) + '</b></div>';
+      (isDeal ? '<div class="sum-row" style="color:#FCD34D"><span>Today\'s deal</span><b class="num">− ' + money(sgDeal.price - sgDeal.deal_price) + '</b></div>' : '') +
+      '<div class="sum-row sum-total"><span>Total to pay</span><b class="num">' + money(isDeal ? sgDeal.deal_price : p.price) + '</b></div>';
 
     document.getElementById('idLabel').innerHTML = esc(g.idLabel) + ' <em>*</em>';
     document.getElementById('idHint').textContent = g.idHint;
@@ -784,12 +814,13 @@
     var orig = num(j.price_orig); if (orig === null) orig = num(j.price);
     var disc = num(j.discount) || 0;
     var first = num(j.first_discount) || 0;
+    var dealOff = num(j.deal_off) || 0;
     var total = num(j.total);
-    if (total === null && orig !== null) total = Math.max(0, orig - disc - first);
+    if (total === null && orig !== null) total = Math.max(0, orig - disc - first - dealOff);
     var box = document.getElementById('paySum');
     if (total !== null) {
       var rows = '';
-      if ((disc > 0 || first > 0) && orig !== null) {
+      if ((disc > 0 || first > 0 || dealOff > 0) && orig !== null) {
         rows += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
       }
       if (disc > 0) {
@@ -797,6 +828,9 @@
       }
       if (first > 0) {
         rows += '<div class="r"><span>First order discount</span><b>− ' + money(first) + '</b></div>';
+      }
+      if (dealOff > 0) {
+        rows += '<div class="r"><span>Today&#39;s deal</span><b>− ' + money(dealOff) + '</b></div>';
       }
       rows += '<div class="r"><span>Total</span><b>' + money(total) + '</b></div>';
       box.innerHTML = rows;
@@ -844,6 +878,11 @@
     if (chip) chip.style.display = 'none';
   }
   renderGame('pubg');
+  dealLoad();
+  (function () {
+    var panel = document.getElementById('gamePanel');
+    if (panel && window.MutationObserver) new MutationObserver(function () { dealApply(); }).observe(panel, { childList: true, subtree: true });
+  })();
 
   document.getElementById('overlay').addEventListener('click', function (e) {
     if (e.target === this) closeOrder();

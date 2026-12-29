@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2026-12-29.21" />
+  <meta name="sg-build" content="2026-12-29.22" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1633,6 +1633,8 @@
     .sg-pkg-amt small{font-size:10px;font-weight:900;color:#9CC6FF;letter-spacing:0;}
     .sg-amt-txt{font-size:13px;font-weight:900;display:inline-block;line-height:1.25;}
     .sg-pkg-sub{font-size:9.5px;font-weight:700;color:#A9BCD6;text-align:right;line-height:1.35;}
+    .sg-deal-badge{display:inline-block;background:linear-gradient(90deg,#F59E0B,#EF4444);color:#fff;font-size:10px;font-weight:900;border-radius:8px;padding:2px 7px;margin-left:4px;white-space:nowrap;}
+    .sg-deal-old{display:inline-block;text-decoration:line-through;color:#94A3B8;font-weight:800;font-size:11px;margin-left:6px;}
     .sg-pkg-total{font-size:9.5px;font-weight:700;color:#9FB3CC;text-align:right;}
     .sg-pkg-total b{color:#fff;font-weight:900;}
     .sg-pkg-price{font-size:16px;font-weight:900;color:var(--sg-gold);line-height:1.1;text-align:right;margin-top:auto;}
@@ -2821,6 +2823,9 @@
             <div id="modalPayFirstRow" class="hidden flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-amber-300">
               <span>خصم أول طلب</span><span id="modalPayFirst" class="num-tabular">—</span>
             </div>
+            <div id="modalPayDealRow" class="hidden flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-amber-300">
+              <span>خصم عرض اليوم</span><span id="modalPayDeal" class="num-tabular">—</span>
+            </div>
             <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-black text-emerald-300 border-t border-emerald-400/20 pt-1.5">
               <span>المطلوب تدفعه</span><span id="modalPayTotal" class="num-tabular">—</span>
             </div>
@@ -2919,6 +2924,9 @@
     // كل الإرسال بيعدي على وركر Cloudflare — مفيش توكنات في الصفحة خلاص.
     const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
 
+    // ===== عرض اليوم: بيجي من الووركر، باقة واحدة بس في اليوم =====
+    var sgDeal = null;
+
     // بوت التقييمات (منفصل عن بوت الأوردر)
     const SG_REVIEWS_TG = { enabled: true, kind: 'review' };
 
@@ -3014,20 +3022,23 @@
       if (orig === null) orig = sgPayNum(j.price);
       var disc = sgPayNum(j.discount) || 0;
       var first = sgPayNum(j.first_discount) || 0;
+      var dealOff = sgPayNum(j.deal_off) || 0;
       var total = sgPayNum(j.total);
-      if (total === null && orig !== null) total = Math.max(0, orig - disc - first);
+      if (total === null && orig !== null) total = Math.max(0, orig - disc - first - dealOff);
       if (total === null) { box.classList.add('hidden'); return; }
 
       var fmt = function (n) { return sgNum(n) + ' L.E'; };
       var origRow = document.getElementById('modalPayOrigRow');
       var discRow = document.getElementById('modalPayDiscRow');
       var firstRow = document.getElementById('modalPayFirstRow');
+      var dealRow = document.getElementById('modalPayDealRow');
+      var dealEl = document.getElementById('modalPayDeal');
       var origEl = document.getElementById('modalPayOrig');
       var discEl = document.getElementById('modalPayDisc');
       var firstEl = document.getElementById('modalPayFirst');
       var totalEl = document.getElementById('modalPayTotal');
 
-      if ((disc > 0 || first > 0) && orig !== null) {
+      if ((disc > 0 || first > 0 || dealOff > 0) && orig !== null) {
         if (origEl) origEl.textContent = fmt(orig);
         if (origRow) origRow.classList.remove('hidden');
       } else {
@@ -3041,6 +3052,18 @@
         if (firstEl) firstEl.textContent = '− ' + fmt(first);
         if (firstRow) firstRow.classList.remove('hidden');
       } else if (firstRow) { firstRow.classList.add('hidden'); }
+      if (dealOff > 0) {
+        if (dealEl) dealEl.textContent = '− ' + fmt(dealOff);
+        if (dealRow) dealRow.classList.remove('hidden');
+      } else if (dealRow) { dealRow.classList.add('hidden'); }
+
+      // الشريط الثابت تحت ما يفضلش بيعرض رقم مختلف عن اللي هيدفعه
+      if (disc > 0 || first > 0 || dealOff > 0) {
+        var barTotal = document.getElementById('sgBarTotal');
+        var barLabel = document.getElementById('sgBarLabel');
+        if (barTotal) barTotal.textContent = sgNum(total) + ' L.E';
+        if (barLabel) barLabel.textContent = 'المطلوب تدفعه';
+      }
       if (totalEl) totalEl.textContent = fmt(total);
       box.classList.remove('hidden');
     }
@@ -4398,6 +4421,15 @@
       if (item.customDisplay && checkoutState.quantity === 1) {
         displayTotal = item.customDisplay;
       }
+      // عرض اليوم: لو الباقة المفتوحة هي عرض النهارده، النافذة تعرض سعر العرض
+      let sgDealOn = false;
+      if (!isSell && sgDeal && SG_CURRENT_PKG && String(SG_CURRENT_PKG.id) === String(sgDeal.pkgId) && checkoutState.quantity === 1) {
+        sgDealOn = true;
+        displayTotal = sgDeal.deal_price + ' ' + item.unitSuffix;
+        document.getElementById('modalTotalLabel').textContent = 'الإجمالي بعد عرض اليوم';
+        const sgBarLbl2 = document.getElementById('sgBarLabel');
+        if (sgBarLbl2) sgBarLbl2.textContent = 'الإجمالي بعد عرض اليوم';
+      }
       document.getElementById('modalTotalPrice').textContent = displayTotal;
       const sgBarTotal = document.getElementById('sgBarTotal');
       if (sgBarTotal) sgBarTotal.textContent = displayTotal;
@@ -5295,6 +5327,50 @@
     });
     return best;
   }
+
+  // ===== عرض اليوم: بادج على كارت الباقة + السعر القديم مشطوب =====
+  function sgDealApply() {
+    if (!sgDeal) return;
+    var wrap = document.getElementById('pkgWrap');
+    if (!wrap) return;
+    var id = String(sgDeal.pkgId);
+    var btns = wrap.querySelectorAll('.sg-buy');
+    for (var i = 0; i < btns.length; i++) {
+      var oc = btns[i].getAttribute('onclick') || '';
+      if (oc.indexOf('"' + id + '"') === -1) continue;
+      var card = btns[i].closest('.sg-pkg');
+      if (!card || card.getAttribute('data-sg-deal') === '1') continue;
+      card.setAttribute('data-sg-deal', '1');
+      var corners = card.querySelector('.sg-pkg-corners');
+      if (corners) corners.insertAdjacentHTML('afterbegin', '<span class="sg-deal-badge">عرض اليوم</span>');
+      var priceEl = card.querySelector('.sg-pkg-price');
+      if (priceEl) {
+        priceEl.innerHTML = '<span class="sg-deal-old">' + sgU(sgNum(sgDeal.price) + ' ج.م') + '</span> '
+          + sgU('<b>' + sgNum(sgDeal.deal_price) + '</b> <small>ج.م</small>');
+      }
+    }
+  }
+  function sgDealLoad() {
+    fetch(SG_BOT_API + '/deal', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.pkgId) return;
+        sgDeal = j;
+        sgDealApply();
+      })
+      .catch(function () {});
+  }
+  (function () {
+    var wrap = document.getElementById('pkgWrap');
+    if (wrap && window.MutationObserver) {
+      new MutationObserver(function () { sgDealApply(); }).observe(wrap, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', sgDealLoad);
+    } else {
+      sgDealLoad();
+    }
+  })();
 
   function sgPkgCard(o) {
     var fav = '';
