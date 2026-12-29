@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2026-12-29.19" />
+  <meta name="sg-build" content="2026-12-29.20" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2844,6 +2844,9 @@
             <div id="modalPayDiscRow" class="hidden flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-amber-300">
               <span>خصم نقاطك</span><span id="modalPayDisc" class="num-tabular">—</span>
             </div>
+            <div id="modalPayFirstRow" class="hidden flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-amber-300">
+              <span>خصم أول طلب</span><span id="modalPayFirst" class="num-tabular">—</span>
+            </div>
             <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-black text-emerald-300 border-t border-emerald-400/20 pt-1.5">
               <span>المطلوب تدفعه</span><span id="modalPayTotal" class="num-tabular">—</span>
             </div>
@@ -3036,26 +3039,34 @@
       var orig = sgPayNum(j.price_orig);
       if (orig === null) orig = sgPayNum(j.price);
       var disc = sgPayNum(j.discount) || 0;
+      var first = sgPayNum(j.first_discount) || 0;
       var total = sgPayNum(j.total);
-      if (total === null && orig !== null) total = Math.max(0, orig - disc);
+      if (total === null && orig !== null) total = Math.max(0, orig - disc - first);
       if (total === null) { box.classList.add('hidden'); return; }
 
       var fmt = function (n) { return sgNum(n) + ' L.E'; };
       var origRow = document.getElementById('modalPayOrigRow');
       var discRow = document.getElementById('modalPayDiscRow');
+      var firstRow = document.getElementById('modalPayFirstRow');
       var origEl = document.getElementById('modalPayOrig');
       var discEl = document.getElementById('modalPayDisc');
+      var firstEl = document.getElementById('modalPayFirst');
       var totalEl = document.getElementById('modalPayTotal');
 
-      if (disc > 0 && orig !== null) {
+      if ((disc > 0 || first > 0) && orig !== null) {
         if (origEl) origEl.textContent = fmt(orig);
-        if (discEl) discEl.textContent = '− ' + fmt(disc);
         if (origRow) origRow.classList.remove('hidden');
-        if (discRow) discRow.classList.remove('hidden');
       } else {
         if (origRow) origRow.classList.add('hidden');
-        if (discRow) discRow.classList.add('hidden');
       }
+      if (disc > 0) {
+        if (discEl) discEl.textContent = '− ' + fmt(disc);
+        if (discRow) discRow.classList.remove('hidden');
+      } else if (discRow) { discRow.classList.add('hidden'); }
+      if (first > 0) {
+        if (firstEl) firstEl.textContent = '− ' + fmt(first);
+        if (firstRow) firstRow.classList.remove('hidden');
+      } else if (firstRow) { firstRow.classList.add('hidden'); }
       if (totalEl) totalEl.textContent = fmt(total);
       box.classList.remove('hidden');
     }

@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2026-12-29.18" />
+  <meta name="sg-build" content="2026-12-29.20" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -803,14 +803,20 @@
 
     var orig = num(j.price_orig); if (orig === null) orig = num(j.price);
     var disc = num(j.discount) || 0;
+    var first = num(j.first_discount) || 0;
     var total = num(j.total);
-    if (total === null && orig !== null) total = Math.max(0, orig - disc);
+    if (total === null && orig !== null) total = Math.max(0, orig - disc - first);
     var box = document.getElementById('paySum');
     if (total !== null) {
       var rows = '';
-      if (disc > 0 && orig !== null) {
+      if ((disc > 0 || first > 0) && orig !== null) {
         rows += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
-        rows += '<div class="r"><span>Discount</span><b>− ' + money(disc) + '</b></div>';
+      }
+      if (disc > 0) {
+        rows += '<div class="r"><span>Points discount</span><b>− ' + money(disc) + '</b></div>';
+      }
+      if (first > 0) {
+        rows += '<div class="r"><span>First order discount</span><b>− ' + money(first) + '</b></div>';
       }
       rows += '<div class="r"><span>Total</span><b>' + money(total) + '</b></div>';
       box.innerHTML = rows;

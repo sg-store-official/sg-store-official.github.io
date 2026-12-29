@@ -6,7 +6,7 @@
   <title>Your order status — SG STORE</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
-  <meta name="sg-build" content="2026-12-29.18" />
+  <meta name="sg-build" content="2026-12-29.20" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -118,13 +118,19 @@
     var box = $('payBox');
     var orig = num(d.price_orig); if (orig === null) orig = num(d.price);
     var disc = num(d.discount) || 0;
+    var first = num(d.first_discount) || 0;
     var total = num(d.total);
-    if (total === null && orig !== null) total = Math.max(0, orig - disc);
+    if (total === null && orig !== null) total = Math.max(0, orig - disc - first);
     if (total === null) { box.classList.remove('on'); return; }
     var html = '';
-    if (disc > 0 && orig !== null) {
+    if ((disc > 0 || first > 0) && orig !== null) {
       html += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
-      html += '<div class="r"><span>Discount</span><b>− ' + money(disc) + '</b></div>';
+    }
+    if (disc > 0) {
+      html += '<div class="r"><span>Points discount</span><b>− ' + money(disc) + '</b></div>';
+    }
+    if (first > 0) {
+      html += '<div class="r"><span>First order discount</span><b>− ' + money(first) + '</b></div>';
     }
     html += '<div class="r tot"><span>Total</span><b>' + money(total) + '</b></div>';
     box.innerHTML = html;
