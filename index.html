@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2026-12-29.18" />
+  <meta name="sg-build" content="2026-12-29.19" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1884,6 +1884,11 @@
     /* ---------- لينك مين احنا ---------- */
     .sg-about-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#8CC0FF;text-decoration:none;background:rgba(47,123,255,.12);border:1px solid rgba(47,123,255,.32);border-radius:10px;padding:8px 12px;}
     .sg-idwarn{color:#FCD34D !important;}
+    /* ---------- أدلة الألعاب ---------- */
+    .sg-gd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .sg-gd{display:block;background:var(--sg-card);border:1px solid var(--sg-line);border-radius:12px;padding:11px 12px;text-decoration:none;}
+    .sg-gd b{display:block;font-size:12.5px;font-weight:900;color:#fff;line-height:1.3;}
+    .sg-gd span{display:block;font-size:10.5px;font-weight:700;color:var(--sg-mut);margin-top:3px;}
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
@@ -2475,6 +2480,17 @@
         <p id="sgSupErr" class="hidden text-[11px] font-black text-rose-400"></p>
         <button id="sgSupSubmit" type="button" class="w-full sm:w-auto rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm px-6 py-3 transition cursor-pointer">ابعت للدعم</button>
         <p id="sgSupStatus" class="hidden text-xs font-black"></p>
+      </div>
+    </section>
+
+    <!-- أدلة الألعاب: صفحة لكل لعبة عشان تظهر في جوجل -->
+    <section class="sg-sec" id="sgGuides" aria-label="أدلة الألعاب">
+      <div class="sg-sec-head"><h2>إزاي تشحن؟ دليل لكل لعبة</h2></div>
+      <div class="sg-gd-grid">
+        <a class="sg-gd" href="/guides/pubg.html"><b>ببجي موبايل UC</b><span>الـ ID، والشحن بياخد قد إيه</span></a>
+        <a class="sg-gd" href="/guides/free-fire.html"><b>فري فاير جواهر</b><span>الـ ID، والشحن بياخد قد إيه</span></a>
+        <a class="sg-gd" href="/guides/fifa.html"><b>فيفا FC Points</b><span>بيانات الحساب والدفع</span></a>
+        <a class="sg-gd" href="/guides/pes.html"><b>بيس كوينز</b><span>بيانات الحساب والدفع</span></a>
       </div>
     </section>
 
