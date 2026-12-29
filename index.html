@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2026-12-29.22" />
+  <meta name="sg-build" content="2026-12-29.23" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5350,15 +5350,24 @@
       }
     }
   }
+  // عرض اليوم مقبول بس لو فيه خصم حقيقي: لو الووركر رجّع مفيش عرض، أو خصم صفر، أو سعر مش أقل، منعرضش حاجة
+  function sgDealOk(j) {
+    if (!j || j.ok !== true || !j.pkgId) return null;
+    var p = sgPayNum(j.price);
+    var d = sgPayNum(j.deal_price);
+    var off = sgPayNum(j.off);
+    if (off === null || off <= 0) return null;
+    if (p !== null && d !== null && d >= p) return null;
+    return j;
+  }
   function sgDealLoad() {
     fetch(SG_BOT_API + '/deal', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j || !j.ok || !j.pkgId) return;
-        sgDeal = j;
+        sgDeal = sgDealOk(j);
         sgDealApply();
       })
-      .catch(function () {});
+      .catch(function () { sgDeal = null; });
   }
   (function () {
     var wrap = document.getElementById('pkgWrap');

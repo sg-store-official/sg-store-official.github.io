@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2026-12-29.22" />
+  <meta name="sg-build" content="2026-12-29.23" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -522,11 +522,18 @@
       if (priceEl) priceEl.innerHTML = '<small>Today only</small><span class="deal-old">' + sgDeal.price + ' EGP</span><b class="num">' + sgDeal.deal_price + '</b> <i>EGP</i>';
     }
   }
+  function dealOk(j) {
+    if (!j || j.ok !== true || !j.pkgId) return null;
+    var p = num(j.price), d = num(j.deal_price), off = num(j.off);
+    if (off === null || off <= 0) return null;
+    if (p !== null && d !== null && d >= p) return null;
+    return j;
+  }
   function dealLoad() {
     fetch(API + '/deal', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.ok && j.pkgId) { sgDeal = j; dealApply(); } })
-      .catch(function () {});
+      .then(function (j) { sgDeal = dealOk(j); dealApply(); })
+      .catch(function () { sgDeal = null; });
   }
 
   function openOrder(key, pkgId) {
