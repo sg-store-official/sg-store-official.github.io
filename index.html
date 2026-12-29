@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.12" />
+  <meta name="sg-build" content="2026-12-29.13" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1728,6 +1728,8 @@
     /* ---------- ليه تشتري مننا ---------- */
     .sg-why{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:16px;padding:13px 13px 5px;}
     .sg-why h2{font-size:15px;font-weight:900;color:#fff;margin:0 0 10px;}
+    .sg-orders-count{margin:-4px 0 10px;font-size:11.5px;font-weight:900;color:#9FE7C2;display:flex;align-items:center;gap:6px;}
+    .sg-orders-count b{color:#22C55E;font-weight:900;}
     .sg-why ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
     .sg-why li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--sg-line);}
     .sg-why li:first-child{border-top:0;}
@@ -2070,6 +2072,7 @@
     <!-- ===== ليه تشتري مننا ===== -->
     <section id="sgWhy" class="sg-why" aria-label="ليه تشتري مننا">
       <h2>ليه تشتري مننا؟</h2>
+      <p class="sg-orders-count hidden" id="sgOrdersCount"><b id="sgOrdersNum">0</b> طلب اتشحن من المتجر</p>
       <ul>
         <li>
           <span class="sg-why-ic green" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M13 3 5.5 13.2h5L10 21l8-10.6h-5.2L13 3z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
@@ -3080,6 +3083,8 @@
         fd.set('code', d.code || '');
         fd.set('gift', d.gift || '');
         fd.set('giftName', d.giftName || '');
+        fd.set('pkgId', d.pkgId || '');
+        fd.set('qty', String(d.qty || 1));
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4174,6 +4179,7 @@
     function openGrowthOrderModal(packId) {
       const pack = GROWTH_PACKAGES.find((p) => p.id === packId);
       if (!pack) return;
+      SG_CURRENT_PKG = { g: 'growth', id: pack.id };
 
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
@@ -4205,6 +4211,7 @@
       const allPop = [...POP_CASH_ITEMS, ...POP_JAHFALA_ITEMS, ...POP_UC_ITEMS];
       const found = allPop.find((x) => x.id === itemId);
       if (!found) return;
+      SG_CURRENT_PKG = { g: 'pop', id: found.id };
 
       const isUcMode = defaultPayoutType === 'uc';
       checkoutState.mode = 'sell';
@@ -4298,6 +4305,23 @@
           if (!isFinite(n) || n <= 0) return;   // صفر = مش بنوري رقم، سايبين لينك «حسابي» بس
           num.textContent = String(Math.round(n));
           chip.classList.remove('hidden');
+        })
+        .catch(function () {});
+    })();
+
+    // ===== عدد الطلبات اللي اتشحنت فعلاً (من الووركر) — مخفي لو صفر أو مش معروف =====
+    (function () {
+      var box = document.getElementById('sgOrdersCount');
+      var num = document.getElementById('sgOrdersNum');
+      if (!box || !num || typeof fetch !== 'function') return;
+      fetch(SG_BOT_API + '/stats', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.ok !== true) return;
+          var n = Number(j.orders);
+          if (!isFinite(n) || n <= 0) return;   // صفر أو مجهول = مخفي تمامًا
+          num.textContent = n.toLocaleString('en-US');
+          box.classList.remove('hidden');
         })
         .catch(function () {});
     })();
@@ -4743,6 +4767,8 @@
         code: discountCode,
         gift: giftOn ? '1' : '',
         giftName: giftName,
+        pkgId: (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '',
+        qty: item.repeatable ? (Number(checkoutState.quantity) || 1) : 1,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
       });
@@ -5183,6 +5209,7 @@
     var p = null;
     for (var i = 0; i < all.length; i++) if (all[i].id === pkgId) { p = all[i]; break; }
     if (!p) return;
+    SG_CURRENT_PKG = { g: 'prime', id: p.id };
     checkoutState.mode = 'buy';
     checkoutState.paymentMethod = 'vodafone';
     checkoutState.item = {
