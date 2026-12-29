@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.11" />
+  <meta name="sg-build" content="2026-12-29.12" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4293,9 +4293,9 @@
       fetch('https://sg-store-relay.sgstore.workers.dev/account/me', { credentials: 'include', cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          if (!j || j.ok !== true) return;      // مش مسجل دخول — الشيب بيفضل مخفي
+          if (!j || j.ok !== true) return;      // مش مسجل دخول (401) — الشيب بيفضل مخفي، ولا رسالة خطأ
           var n = Number(j.points);
-          if (!isFinite(n) || n < 0) return;
+          if (!isFinite(n) || n <= 0) return;   // صفر = مش بنوري رقم، سايبين لينك «حسابي» بس
           num.textContent = String(Math.round(n));
           chip.classList.remove('hidden');
         })
