@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your order status — SG STORE</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#090A0F" />
+  <meta name="sg-build" content="2026-12-29.18" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --obsidian:#090A0F; --card:#131823; --line:#1E293B; --electric:#00D4FF; --ok:#34D399; --warn:#FBBF24; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--obsidian); color:#E7EDF6; font-family: Cairo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 0 14px 40px; }
+    header { border-bottom:1px solid var(--line); background:rgba(13,17,23,.92); position:sticky; top:0; }
+    .hrow { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; }
+    .brand { display:flex; align-items:center; gap:9px; }
+    .logo { width:34px; height:34px; border-radius:11px; background:var(--electric); color:var(--obsidian); font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; }
+    .brand b { font-size:13.5px; font-weight:900; }
+    .pill { border:1px solid var(--line); border-radius:999px; padding:7px 11px; font-size:11px; font-weight:900; color:#CBD9EA; }
+    main { padding-top:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px; margin-bottom:10px; }
+    .lbl { font-size:10.5px; font-weight:900; color:#8FA3BC; margin:0 0 4px; }
+    .oid { font-size:24px; font-weight:900; color:var(--electric); letter-spacing:1px; font-variant-numeric: tabular-nums; }
+    .meta { font-size:12px; font-weight:800; color:#B9C9DC; margin-top:6px; line-height:1.6; }
+    .state { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:900; }
+    .dot { width:9px; height:9px; border-radius:50%; background:var(--warn); }
+    .dot.ok { background:var(--ok); }
+    .state.ok { color:#A7F3D0; }
+    .note { font-size:11.5px; color:#A9BCD3; font-weight:700; margin:7px 0 0; line-height:1.6; }
+    .pay { display:none; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.08); border-radius:16px; padding:13px; margin-bottom:10px; }
+    .pay.on { display:block; }
+    .pay .r { display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#CBE7DA; margin-bottom:4px; }
+    .pay .r:last-child { margin-bottom:0; }
+    .pay .r b { color:#fff; }
+    .pay .r.tot b { color:var(--ok); font-size:15px; }
+    .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .acts a, .acts button { flex:1 1 44%; text-align:center; border:1px solid rgba(0,212,255,.4); background:rgba(0,212,255,.12); color:var(--electric); border-radius:12px; padding:11px; font-size:12px; font-weight:900; font-family:inherit; cursor:pointer; }
+    .steps { margin-top:4px; }
+    .step { display:flex; gap:9px; align-items:flex-start; font-size:11.5px; color:#A9BCD3; font-weight:700; margin-bottom:8px; }
+    .step i { flex:0 0 auto; width:18px; height:18px; border-radius:50%; background:rgba(0,212,255,.14); color:var(--electric); font-style:normal; font-size:10px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+    .step.on { color:#E7EDF6; }
+    .step.on i { background:var(--ok); color:#04120C; }
+    .upd { font-size:10.5px; color:#7C8FA8; font-weight:800; text-align:center; margin-top:10px; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#111B2B; border:1px solid rgba(0,212,255,.45); color:#fff; font-size:12px; font-weight:900; padding:10px 16px; border-radius:999px; opacity:0; transition:.2s; }
+    .toast.on { opacity:1; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <a class="brand" href="./"><span class="logo">SG</span><b>SG STORE</b></a>
+      <a class="pill" href="./">Order something else</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <p class="lbl">Order number</p>
+    <p class="oid" id="orderId">—</p>
+    <p class="meta" id="orderMeta"></p>
+  </div>
+
+  <div class="pay" id="payBox"></div>
+
+  <div class="card">
+    <div class="state" id="stateRow"><span class="dot" id="stateDot"></span><span id="stateTxt">Loading…</span></div>
+    <p class="note" id="stateNote"></p>
+    <div class="steps">
+      <div class="step" id="st1"><i>1</i><span>Order received</span></div>
+      <div class="step" id="st2"><i>2</i><span>We check your transfer</span></div>
+      <div class="step" id="st3"><i>3</i><span>Top-up sent to your Player ID</span></div>
+    </div>
+    <div class="acts">
+      <button type="button" id="refreshBtn">Refresh</button>
+      <a href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">Message us</a>
+      <button type="button" id="copyId">Copy order number</button>
+      <a href="../" lang="ar" hreflang="ar">العربية</a>
+    </div>
+    <p class="upd" id="upd"></p>
+  </div>
+</main>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://sg-store-relay.sgstore.workers.dev';
+  var id = '';
+  try { id = (new URLSearchParams(location.search).get('id') || '').trim(); } catch (e) {}
+  var stopped = false;
+  var timer = null;
+
+  var $ = function (x) { return document.getElementById(x); };
+  function money(n) { return Number(n).toLocaleString('en-US') + ' L.E'; }
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 1800); }
+
+  function setState(kind, text, note) {
+    $('stateDot').className = 'dot' + (kind === 'ok' ? ' ok' : '');
+    $('stateRow').className = 'state' + (kind === 'ok' ? ' ok' : '');
+    $('stateTxt').textContent = text;
+    $('stateNote').textContent = note || '';
+  }
+
+  function paintPay(d) {
+    var box = $('payBox');
+    var orig = num(d.price_orig); if (orig === null) orig = num(d.price);
+    var disc = num(d.discount) || 0;
+    var total = num(d.total);
+    if (total === null && orig !== null) total = Math.max(0, orig - disc);
+    if (total === null) { box.classList.remove('on'); return; }
+    var html = '';
+    if (disc > 0 && orig !== null) {
+      html += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
+      html += '<div class="r"><span>Discount</span><b>− ' + money(disc) + '</b></div>';
+    }
+    html += '<div class="r tot"><span>Total</span><b>' + money(total) + '</b></div>';
+    box.innerHTML = html;
+    box.classList.add('on');
+  }
+
+  function paint(d) {
+    $('orderId').textContent = id || '—';
+    var bits = [d.game, d.pkg, d.price].filter(Boolean);
+    $('orderMeta').textContent = bits.join(' · ');
+    try { paintPay(d); } catch (e) {}
+
+    if (d.status === 'done') {
+      setState('ok', 'Delivered', 'Your top-up was sent to your Player ID. If it is not showing in the game yet, reopen the game and check again. Anything wrong, message us on Telegram with this order number.');
+      $('st1').className = 'step on'; $('st2').className = 'step on'; $('st3').className = 'step on';
+      stopped = true;
+    } else {
+      var label = d.status === 'pending' || !d.status ? 'Being prepared' : ('Status: ' + d.status);
+      setState('wait', label, 'We have your order. Delivery starts within 5–10 minutes of us confirming your transfer. This page updates by itself.');
+      $('st1').className = 'step on';
+    }
+    $('upd').textContent = 'Last checked ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function load() {
+    if (stopped || !id) return;
+    fetch(API + '/order?id=' + encodeURIComponent(id), { cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { return j; }); })
+      .then(function (j) {
+        if (j && j.ok) { paint(j); return; }
+        if (j && j.error === 'not-found') {
+          setState('wait', 'Order not found', 'Check the link or the order number. If you just ordered, give it a minute and refresh.');
+          stopped = true;
+          return;
+        }
+        setState('wait', 'Could not load the order', 'The status service did not answer. Try Refresh, or message us on Telegram with your order number.');
+      })
+      .catch(function () {
+        setState('wait', 'Could not load the order', 'The status service did not answer. Try Refresh, or message us on Telegram with your order number.');
+      });
+  }
+
+  $('refreshBtn').addEventListener('click', function () { stopped = false; load(); });
+  $('copyId').addEventListener('click', function () {
+    var v = location.origin + location.pathname + '?id=' + encodeURIComponent(id);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v); toast('Link copied'); return; }
+    } catch (e) {}
+    toast('Link copied');
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { stopped = false; load(); } });
+
+  if (!id) {
+    setState('wait', 'No order number', 'Open this page from the link you got after ordering, or type the order number in the link.');
+  } else {
+    $('orderId').textContent = id;
+    load();
+    timer = setInterval(function () { if (stopped) { clearInterval(timer); return; } load(); }, 12000);
+  }
+})();
+</script>
+</body>
+</html>

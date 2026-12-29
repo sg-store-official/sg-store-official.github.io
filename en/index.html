@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
+  <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
+  <meta name="theme-color" content="#0A1220" />
+  <meta name="sg-build" content="2026-12-29.18" />
+  <link rel="canonical" href="https://sg-store-official.github.io/en/" />
+  <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <!-- prices and packages: same file the Arabic site loads, so there is only one place a price can live -->
+  <script src="../assets/sg-data.js"></script>
+  <style>
+    :root {
+      --obsidian: #090A0F;
+      --slate: #0D1117;
+      --card: #131823;
+      --line: #1E293B;
+      --electric: #00D4FF;
+      --gold: #FBBF24;
+      --ok: #34D399;
+      --bad: #F87171;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian);
+      color: #E7EDF6;
+      font-family: Cairo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .num { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+
+    /* header */
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(13, 17, 23, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo { width: 36px; height: 36px; border-radius: 12px; background: var(--electric); color: var(--obsidian); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .brand b { display: block; font-size: 14px; font-weight: 900; letter-spacing: .2px; }
+    .brand i { display: block; font-size: 10.5px; font-style: normal; color: #93A4BC; font-weight: 700; }
+    .actions { display: flex; align-items: center; gap: 6px; }
+    .pill { border: 1px solid var(--line); background: #111826; color: #D6E2F2; border-radius: 999px; padding: 7px 11px; font-size: 11.5px; font-weight: 900; }
+    .pill-tg { border-color: rgba(56, 189, 248, .45); background: rgba(56, 189, 248, .12); color: #7DD3FC; }
+    .pill-ar { border-color: rgba(0, 212, 255, .45); background: rgba(0, 212, 255, .10); color: var(--electric); }
+    .hours { border-top: 1px solid rgba(30, 41, 59, .7); font-size: 10.5px; font-weight: 800; color: #9DB0C8; padding: 6px 0 7px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .dot-open { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .dot-closed { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); display: inline-block; }
+
+    /* hero */
+    .hero { padding: 18px 0 6px; }
+    .hero h1 { font-size: 25px; line-height: 1.25; margin: 0 0 8px; font-weight: 900; letter-spacing: -.2px; }
+    .hero h1 span { color: var(--electric); }
+    .hero p { margin: 0 0 12px; font-size: 13.5px; color: #A9BCD3; font-weight: 700; }
+    .hero-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 11px; font-weight: 900; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(0, 212, 255, .28); background: rgba(0, 212, 255, .08); color: #8FE7FF; }
+    .chip.gold { border-color: rgba(251, 191, 36, .32); background: rgba(251, 191, 36, .10); color: var(--gold); }
+
+    /* game tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; border: 1px solid var(--line); background: #111826; color: #B7C7DB; border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 900; white-space: nowrap; }
+    .tab.on { background: var(--electric); border-color: var(--electric); color: var(--obsidian); }
+
+    .game-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 0 8px; }
+    .game-head h2 { margin: 0; font-size: 17px; font-weight: 900; }
+    .game-head small { font-size: 11px; color: #8FA3BC; font-weight: 800; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding-bottom: 14px; }
+    @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .pkg { border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; position: relative; }
+    .pkg.vip { border-color: rgba(251, 191, 36, .42); background: linear-gradient(180deg, #17130D, #131823); }
+    .pkg-tag { font-size: 9.5px; font-weight: 900; padding: 3px 7px; border-radius: 7px; background: rgba(0, 212, 255, .13); color: #7FE3FF; border: 1px solid rgba(0, 212, 255, .28); display: inline-block; }
+    .pkg.vip .pkg-tag { background: rgba(251, 191, 36, .16); color: var(--gold); border-color: rgba(251, 191, 36, .34); }
+    .pkg-amt { text-align: center; border-radius: 13px; background: #0A0F18; border: 1px solid #1B2536; padding: 9px 6px; }
+    .pkg-amt b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.3px; }
+    .pkg-amt b em { font-style: normal; font-size: 12px; color: var(--electric); }
+    .pkg-amt small { display: block; font-size: 10px; color: #93A4BC; font-weight: 800; margin-top: 2px; }
+    .pkg-foot { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+    .pkg-price small { display: block; font-size: 9.5px; color: #8FA3BC; font-weight: 800; }
+    .pkg-price b { font-size: 17px; font-weight: 900; color: var(--electric); }
+    .pkg.vip .pkg-price b { color: var(--gold); }
+    .pkg-price i { font-style: normal; font-size: 10px; color: #C6D4E6; font-weight: 900; }
+    .btn-order { border: 0; border-radius: 12px; background: var(--electric); color: var(--obsidian); font-weight: 900; font-size: 12px; padding: 9px 12px; }
+    .pkg.vip .btn-order { background: linear-gradient(90deg, var(--gold), #FDE68A); }
+    .btn-order:active { transform: scale(.97); }
+
+    /* steps */
+    .steps { padding: 6px 0 14px; }
+    .steps h2 { font-size: 17px; margin: 6px 0 10px; font-weight: 900; }
+    .step { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); background: #0F1520; border-radius: 14px; padding: 11px; margin-bottom: 8px; }
+    .step b.n { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; background: rgba(0, 212, 255, .14); color: var(--electric); font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .step p { margin: 0; font-size: 12.5px; color: #B9C9DC; font-weight: 700; }
+    .step p strong { color: #fff; }
+
+    /* faq */
+    .faq { padding: 4px 0 18px; }
+    .faq h2 { font-size: 17px; margin: 6px 0 10px; font-weight: 900; }
+    details { border: 1px solid var(--line); background: #0F1520; border-radius: 13px; padding: 11px 12px; margin-bottom: 7px; }
+    details summary { font-size: 12.5px; font-weight: 900; cursor: pointer; color: #E7EDF6; }
+    details p { margin: 8px 0 0; font-size: 12px; color: #AFC1D6; font-weight: 700; }
+
+    footer { border-top: 1px solid var(--line); padding: 16px 0 30px; color: #8FA3BC; font-size: 11.5px; font-weight: 700; }
+    footer .frow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    footer a { border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; font-weight: 900; color: #D6E2F2; }
+
+    /* modal */
+    .overlay { position: fixed; inset: 0; z-index: 90; background: rgba(3, 6, 12, .78); backdrop-filter: blur(3px); display: none; align-items: flex-end; justify-content: center; }
+    .overlay.on { display: flex; }
+    @media (min-width: 640px) { .overlay { align-items: center; } }
+    .sheet { width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto; background: #0D1320; border: 1px solid rgba(0, 212, 255, .35); border-radius: 20px 20px 0 0; padding: 14px; }
+    @media (min-width: 640px) { .sheet { border-radius: 20px; } }
+    .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .sheet-top small { font-size: 10px; font-weight: 900; color: var(--electric); display: block; }
+    .sheet-top b { font-size: 15px; font-weight: 900; }
+    .x { border: 1px solid var(--line); background: #111826; color: #CBD9EA; width: 30px; height: 30px; border-radius: 10px; font-size: 15px; font-weight: 900; line-height: 1; }
+    .sum { border: 1px solid var(--line); background: #101826; border-radius: 14px; padding: 11px; margin-bottom: 10px; }
+    .sum-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: #9DB0C8; margin-bottom: 4px; }
+    .sum-row:last-child { margin-bottom: 0; }
+    .sum-row b { color: #fff; font-size: 12.5px; }
+    .sum-total { border-top: 1px dashed #23324A; margin-top: 7px; padding-top: 7px; }
+    .sum-total b { color: var(--electric); font-size: 16px; }
+
+    label.f { display: block; font-size: 11.5px; font-weight: 900; margin: 0 0 5px; color: #E7EDF6; }
+    label.f em { font-style: normal; color: #7C8FA8; font-weight: 800; }
+    .inp { width: 100%; border: 1px solid #24334A; background: #0A1018; color: #fff; border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 800; font-family: inherit; }
+    .inp:focus { outline: none; border-color: var(--electric); box-shadow: 0 0 0 3px rgba(0, 212, 255, .12); }
+    .inp.bad { border-color: #F87171; }
+    .field { margin-bottom: 11px; }
+    .hint { font-size: 10.5px; color: #7C8FA8; font-weight: 700; margin-top: 4px; }
+    .err { font-size: 11px; color: #FCA5A5; font-weight: 900; margin-top: 4px; display: none; }
+    .err.on { display: block; }
+
+    .pay { display: flex; gap: 8px; }
+    .pay-opt { flex: 1; border: 1px solid #24334A; background: #0A1018; border-radius: 12px; padding: 9px; text-align: center; font-size: 11.5px; font-weight: 900; color: #B7C7DB; }
+    .pay-opt.on { border-color: var(--electric); background: rgba(0, 212, 255, .10); color: #fff; }
+    .pay-box { margin-top: 8px; border: 1px solid rgba(239, 68, 68, .5); background: rgba(239, 68, 68, .10); border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pay-box small { display: block; font-size: 10px; color: #FFC9C9; font-weight: 800; }
+    .pay-box b { font-size: 15px; font-weight: 900; letter-spacing: .5px; }
+    .pay-copy { border: 1px solid rgba(0, 212, 255, .4); background: rgba(0, 212, 255, .12); color: var(--electric); border-radius: 9px; padding: 7px 10px; font-size: 10.5px; font-weight: 900; }
+    .pay-note { font-size: 10.5px; color: #93A4BC; font-weight: 700; margin-top: 6px; }
+
+    .drop { display: block; border: 1px dashed #3A4A62; background: #0A1018; border-radius: 12px; padding: 13px; text-align: center; cursor: pointer; }
+    .drop.bad { border-color: #F87171; }
+    .drop b { display: block; font-size: 12px; font-weight: 900; }
+    .drop small { display: block; font-size: 10.5px; color: #7C8FA8; font-weight: 700; margin-top: 3px; }
+    .drop input { display: none; }
+    .shot-prev { display: none; margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid #24334A; }
+    .shot-prev img { width: 100%; display: block; }
+    .shot-prev.on { display: block; }
+
+    .gift { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #24334A; background: #0A1018; border-radius: 12px; padding: 10px; margin-bottom: 11px; }
+    .gift p { margin: 0; font-size: 11.5px; font-weight: 800; color: #D6E2F2; }
+    .gift p small { display: block; font-size: 10px; color: #7C8FA8; font-weight: 700; margin-top: 2px; }
+    .sw { position: relative; width: 42px; height: 24px; flex: 0 0 auto; }
+    .sw input { opacity: 0; width: 0; height: 0; }
+    .sw span { position: absolute; inset: 0; border-radius: 999px; background: #26364C; transition: .15s; }
+    .sw span::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: .15s; }
+    .sw input:checked + span { background: var(--electric); }
+    .sw input:checked + span::after { transform: translateX(18px); }
+
+    .submit { width: 100%; border: 0; border-radius: 14px; background: var(--electric); color: var(--obsidian); font-weight: 900; font-size: 15px; padding: 14px; margin-top: 4px; }
+    .submit:disabled { opacity: .6; }
+    .submit-note { text-align: center; font-size: 10.5px; color: var(--ok); font-weight: 900; margin-top: 7px; }
+
+    .done { display: none; border: 1px solid rgba(52, 211, 153, .45); background: rgba(52, 211, 153, .10); border-radius: 14px; padding: 13px; margin-top: 12px; }
+    .done.on { display: block; }
+    .done h3 { margin: 0 0 6px; font-size: 14px; font-weight: 900; color: #A7F3D0; }
+    .done p { margin: 0 0 8px; font-size: 11.5px; color: #CBE7DA; font-weight: 700; }
+    .done .oid { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: #fff; background: #0A1018; border: 1px dashed #2A4058; border-radius: 10px; padding: 8px; text-align: center; }
+    .done .acts { display: flex; gap: 7px; margin-top: 9px; }
+    .done .acts a, .done .acts button { flex: 1; text-align: center; border: 1px solid rgba(0, 212, 255, .4); background: rgba(0, 212, 255, .12); color: var(--electric); border-radius: 10px; padding: 9px; font-size: 11.5px; font-weight: 900; }
+    .pay-sum { display: none; border: 1px solid rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .08); border-radius: 12px; padding: 10px; margin-top: 9px; }
+    .pay-sum.on { display: block; }
+    .pay-sum .r { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: #CBE7DA; }
+    .pay-sum .r b { color: #fff; }
+    .fallback { display: none; margin-top: 10px; }
+    .fallback.on { display: block; }
+    .fallback textarea { width: 100%; height: 130px; background: #0A1018; border: 1px solid #24334A; border-radius: 10px; color: #D6E2F2; font-size: 11px; font-weight: 700; padding: 9px; font-family: inherit; }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: #111B2B; border: 1px solid rgba(0, 212, 255, .45); color: #fff; font-size: 12px; font-weight: 900; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .2s; z-index: 120; max-width: 90vw; text-align: center; }
+    .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <a href="#top" class="brand">
+        <span class="logo">SG</span>
+        <span class="brand-txt"><b>SG STORE</b><i>Game top-ups by Player ID</i></span>
+      </a>
+      <div class="actions">
+        <a class="pill pill-ar" href="../" hreflang="ar" lang="ar">العربية</a>
+        <a class="pill pill-tg" href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+    <div class="hours">
+      <span><i id="openDot" class="dot-open"></i> <span id="openTxt">Open 10:00–24:00</span></span>
+      <span>·</span>
+      <span>Delivery 5–10 minutes after we confirm your transfer</span>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Top up your game by <span>Player ID</span>. Delivered in 5–10 minutes.</h1>
+    <p>PUBG UC, Free Fire diamonds, FIFA points and PES coins. Pay in Egyptian pounds with Vodafone Cash or InstaPay, send your Player ID with the transfer screenshot, and we start the moment we confirm it.</p>
+    <div class="hero-chips">
+      <span class="chip">From 25 EGP</span>
+      <span class="chip">No account needed</span>
+      <span class="chip gold" id="giftChip">Purchase-gift bonus running</span>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Games"></nav>
+
+  <section id="gamePanel" aria-live="polite"></section>
+
+  <section class="steps">
+    <h2>How it works</h2>
+    <div class="step"><b class="n">1</b><p><strong>Pick a package.</strong> Tap Order and the order window opens with the price already on it.</p></div>
+    <div class="step"><b class="n">2</b><p><strong>Pay by Vodafone Cash or InstaPay</strong> to the number shown in the order window, then take a screenshot of the transfer.</p></div>
+    <div class="step"><b class="n">3</b><p><strong>Send your Player ID and the screenshot.</strong> The order goes straight to our Telegram and we start topping up within 5–10 minutes of confirming the transfer.</p></div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>How long does delivery take?</summary><p>5 to 10 minutes after we confirm your transfer. The order window says it right under the order button.</p></details>
+    <details><summary>How do I pay?</summary><p>Vodafone Cash or InstaPay to the number in the order window. Upload a screenshot of the transfer with your order and we check it and start.</p></details>
+    <details><summary>Where do I find my Player ID?</summary><p>Open the game, tap your profile picture, and your ID is under your name. For PUBG Mobile it is a number, usually 8 to 12 digits. For FIFA and PES you can paste your account ID or account details instead.</p></details>
+    <details><summary>I typed my ID wrong. What now?</summary><p>Message us on Telegram straight away with your order number. If the top-up has not been sent yet we fix the ID. If it has already gone to the wrong ID we cannot pull it back, so please check it before you send the order.</p></details>
+    <details><summary>I paid and nothing arrived. What now?</summary><p>Send us the transfer screenshot and your order number on Telegram. If the top-up did not reach you, you get your money back or we send it again.</p></details>
+    <details><summary>Can I order for a friend?</summary><p>Yes. Turn on the gift switch in the order window and type your friend's Player ID, and we send the top-up to their account.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">Telegram @SG_STORE_1</a>
+      <a href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="../" hreflang="ar" lang="ar">العربية</a>
+    </div>
+    <p style="margin:0">SG STORE · Egypt · Open daily 10:00–24:00 Cairo time · Prices in Egyptian pounds (EGP).</p>
+  </div>
+</footer>
+
+<!-- ============ order window ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet">
+    <div class="sheet-top">
+      <div>
+        <small>ORDER WINDOW</small>
+        <b id="sheetTitle">Your order</b>
+      </div>
+      <button class="x" type="button" onclick="closeOrder()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="sum" id="sumBox"></div>
+
+    <div class="field">
+      <label class="f" for="playerId" id="idLabel">Your Player ID <em>*</em></label>
+      <input class="inp" id="playerId" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5123456789" />
+      <div class="hint" id="idHint">Check it carefully before you send the order.</div>
+      <div class="err" id="idErr"></div>
+    </div>
+
+    <div class="field">
+      <label class="f" for="custName">Your name <em>(optional)</em></label>
+      <input class="inp" id="custName" type="text" autocomplete="name" placeholder="Type your name" />
+    </div>
+
+    <div class="field">
+      <label class="f" for="custWa">WhatsApp number <em>(optional)</em></label>
+      <input class="inp" id="custWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +201234567890" />
+      <div class="hint">If you type it, we can reach you there if we need to.</div>
+      <div class="err" id="waErr"></div>
+    </div>
+
+    <div class="field">
+      <label class="f" for="custTg">Telegram username <em>(optional)</em></label>
+      <input class="inp" id="custTg" type="text" autocomplete="off" placeholder="e.g. @username" />
+      <div class="err" id="tgErr"></div>
+    </div>
+
+    <div class="field">
+      <label class="f">How you paid <em>*</em></label>
+      <div class="pay">
+        <button class="pay-opt on" type="button" data-pay="vodafone" onclick="pickPay('vodafone')">Vodafone Cash</button>
+        <button class="pay-opt" type="button" data-pay="instapay" onclick="pickPay('instapay')">InstaPay</button>
+      </div>
+      <div class="pay-box">
+        <div>
+          <small id="payLabel">Send to this Vodafone Cash number</small>
+          <b class="num" id="payNum">01033511989</b>
+        </div>
+        <button class="pay-copy" type="button" onclick="copyPay()">Copy</button>
+      </div>
+      <div class="pay-note" id="payNote">From your phone: *9*7*01033511989*125# then call to confirm.</div>
+    </div>
+
+    <div class="field">
+      <label class="f">Transfer screenshot <em>*</em></label>
+      <label class="drop" id="dropBox" for="shotInput">
+        <b id="dropTitle">Tap to upload the transfer screenshot</b>
+        <small id="dropSub">A clear photo or screenshot, up to 10 MB</small>
+        <input id="shotInput" type="file" accept="image/*" onchange="shotChosen(this)" />
+      </label>
+      <div class="shot-prev" id="shotPrev"><img id="shotImg" alt="Your transfer screenshot" /></div>
+      <div class="err" id="shotErr"></div>
+    </div>
+
+    <div class="field">
+      <label class="f" for="discount">Discount code <em>(optional)</em></label>
+      <input class="inp" id="discount" type="text" autocomplete="off" placeholder="If you have a code, type it here" />
+    </div>
+
+    <div class="gift">
+      <p>Sending as a gift<small>We top up your friend's Player ID instead of yours.</small></p>
+      <label class="sw"><input type="checkbox" id="giftSwitch" onchange="giftToggle(this.checked)" /><span></span></label>
+    </div>
+    <div class="field" id="giftNameWrap" style="display:none">
+      <label class="f" for="giftName">Your friend's name <em>(optional)</em></label>
+      <input class="inp" id="giftName" type="text" placeholder="Their name, so we know whose ID it is" />
+    </div>
+
+    <button class="submit" type="button" id="submitBtn" onclick="sendOrder()">Send order</button>
+    <div class="submit-note" id="shotStatus"></div>
+
+    <div class="done" id="doneBox">
+      <h3>Order received</h3>
+      <p>We have your order. Delivery starts within 5–10 minutes of us confirming your transfer.</p>
+      <div class="oid num" id="doneId">—</div>
+      <div class="pay-sum" id="paySum"></div>
+      <div class="acts">
+        <a id="statusLink" href="#" target="_blank" rel="noopener noreferrer">Track your order</a>
+        <button type="button" onclick="copyStatusLink()">Copy link</button>
+      </div>
+    </div>
+
+    <div class="fallback" id="fallback">
+      <p style="font-size:11.5px;color:#FCA5A5;font-weight:900;margin:0 0 6px">The order did not go through automatically. Copy the message below and send it to us on Telegram @SG_STORE_1 with the screenshot.</p>
+      <textarea id="fallbackText" readonly></textarea>
+      <button class="pay-copy" style="margin-top:7px" type="button" onclick="copyFallback()">Copy message</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://sg-store-relay.sgstore.workers.dev';
+  var PAY_NUMBER = '01033511989';
+
+  var GAMES = [
+    { key: 'pubg', label: 'PUBG Mobile', badge: 'شحن ببجي العالمية 🆔', unit: 'UC', idKind: 'digits',
+      idLabel: 'Your PUBG Player ID', idPlaceholder: 'e.g. 5123456789',
+      idHint: 'Open PUBG, tap your profile picture, and the number under your name is your ID.' },
+    { key: 'ff', label: 'Free Fire', badge: 'فري فاير (Free Fire) 💎', unit: 'diamonds', idKind: 'digits',
+      idLabel: 'Your Free Fire Player ID', idPlaceholder: 'e.g. 1234567890',
+      idHint: 'Open Free Fire, tap your profile picture, and copy the number under your name.' },
+    { key: 'fifa', label: 'FIFA / FC', badge: 'فيفا (FIFA / FC) ⚽', unit: 'FC Points', idKind: 'text',
+      idLabel: 'Your FIFA / FC ID or account details', idPlaceholder: 'Type your ID or account details',
+      idHint: 'Type the ID or account details we need to top up.' },
+    { key: 'pes', label: 'PES / eFootball', badge: 'بيس (eFootball PES) 🏆', unit: 'Coins', idKind: 'text',
+      idLabel: 'Your PES / Konami ID or account details', idPlaceholder: 'Type your ID or account details',
+      idHint: 'Type the account details we need to top up.' }
+  ];
+
+  // package tags live in the shared data file in Arabic; the English page shows them in English
+  var TAG_EN = {
+    'بداية سريعة': 'Starter',
+    'الأكثر طلباً 🔥': 'Most ordered 🔥',
+    'الرويال باس 👑': 'Royal Pass 👑',
+    'بونص ضخم ⚡': 'Big bonus ⚡',
+    'الباقة الملكية': 'Royal package',
+    'الباقة الملكية + 🎁': 'Royal package + 🎁',
+    'باقة مميزة ⚽': 'Best value ⚽',
+    'باقة مميزة 🏆': 'Best value 🏆',
+    'باقة مميزة 💎': 'Best value 💎',
+    'VIP ⭐': 'VIP ⭐',
+    'VIP 👑': 'VIP 👑',
+    'VIP MAX 👑': 'VIP MAX 👑',
+    'VIP MAX 💎': 'VIP MAX 💎',
+    'VIP PRO 🔥': 'VIP PRO 🔥'
+  };
+  function tagEn(t) { return TAG_EN[t] || t; }
+
+  var current = null;   // { game, pkg }
+  var payMethod = 'vodafone';
+  var shotFile = null;
+
+  function pkgs(key) {
+    var d = (window.SG_PKGS || {})[key];
+    return Array.isArray(d) ? d : [];
+  }
+  function bonusCfg() { return window.SG_BONUS_EVENT || {}; }
+  function giftActive() {
+    var cfg = bonusCfg();
+    if (cfg.enabled === false) return false;
+    var t = cfg.endsAt ? new Date(cfg.endsAt).getTime() : NaN;
+    return isFinite(t) ? Date.now() < t : false;
+  }
+  function bonusFor(p) {
+    if (!p || !giftActive()) return 0;
+    var v = (bonusCfg().bonusByPackage || {})[p.id];
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function money(n) { return Number(n).toLocaleString('en-US') + ' EGP'; }
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  /* ---------- hours ---------- */
+  function paintHours() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).formatToParts(new Date());
+      var h = Number(parts.filter(function (p) { return p.type === 'hour'; })[0].value) % 24;
+      var open = h >= 10;
+      document.getElementById('openDot').className = open ? 'dot-open' : 'dot-closed';
+      document.getElementById('openTxt').textContent = (open ? 'Open now' : 'Closed now') + ' · 10:00–24:00 Cairo time';
+    } catch (e) {}
+  }
+
+  /* ---------- rendering ---------- */
+  function amountHtml(g, p) {
+    var b = bonusFor(p);
+    if (g.key === 'pubg') {
+      var total = p.base + b;
+      if (b > 0) {
+        return '<b class="num">' + p.base + ' <em>+ ' + b + (p.extraGift ? ' + 🎁' : '') + ' UC</em></b>' +
+               '<small>Total ' + total + ' UC in your account</small>';
+      }
+      return '<b class="num">' + p.base + ' <em>UC</em></b>';
+    }
+    if (g.key === 'ff') return '<b class="num">' + p.gems + ' <em>💎</em></b>';
+    if (g.key === 'fifa') return '<b class="num">' + p.points + ' <em>FC Points</em></b>';
+    return '<b class="num">' + p.coins + ' <em>Coins</em></b>';
+  }
+
+  function renderGame(key) {
+    var g = GAMES.filter(function (x) { return x.key === key; })[0];
+    if (!g) return;
+    var list = pkgs(key);
+    var html = '<div class="game-head"><h2>' + esc(g.label) + '</h2><small>Prices in EGP</small></div>';
+    if (!list.length) {
+      html += '<p style="font-size:12px;color:#FCA5A5;font-weight:800">Packages did not load. Refresh the page.</p>';
+    } else {
+      html += '<div class="grid">' + list.map(function (p) {
+        var tag = tagEn(p.tag || '');
+        return '<article class="pkg' + (p.vip ? ' vip' : '') + '">' +
+          '<div>' + (tag ? '<span class="pkg-tag">' + esc(tag) + '</span>' : '') +
+          '<div class="pkg-amt" style="margin-top:' + (tag ? '7px' : '0') + '">' + amountHtml(g, p) + '</div></div>' +
+          '<div class="pkg-foot"><div class="pkg-price"><small>Price</small><b class="num">' + p.price + '</b> <i>EGP</i></div>' +
+          '<button class="btn-order" type="button" onclick="SG_openOrder(\'' + g.key + '\',\'' + p.id + '\')">Order</button></div>' +
+        '</article>';
+      }).join('') + '</div>';
+    }
+    document.getElementById('gamePanel').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-game') === key);
+    });
+  }
+
+  function buildTabs() {
+    document.getElementById('tabs').innerHTML = GAMES.map(function (g) {
+      return '<button class="tab" type="button" data-game="' + g.key + '" onclick="SG_pickGame(\'' + g.key + '\')">' + esc(g.label) + '</button>';
+    }).join('');
+  }
+
+  /* ---------- order window ---------- */
+  function orderPayloadPkg(g, p) {
+    // the exact strings the Arabic site sends to Telegram, so an order looks the same whoever placed it
+    if (g.key === 'pubg') {
+      var b = bonusFor(p);
+      var total = p.base + b;
+      if (p.noBonusSplit && b > 0) return total + ' UC';
+      return b > 0 ? (p.base + ' + ' + b + (p.extraGift ? ' + 🎁' : '') + ' UC') : (p.base + ' UC');
+    }
+    if (g.key === 'ff') return p.gems + ' جوهرة 💎';
+    if (g.key === 'fifa') return p.points + ' FC Points';
+    return p.coins + ' Coins';
+  }
+
+  function pkgLabel(g, p) {
+    var b = bonusFor(p);
+    if (g.key === 'pubg') return p.base + (b > 0 ? ' + ' + b : '') + ' UC';
+    if (g.key === 'ff') return p.gems + ' diamonds 💎';
+    if (g.key === 'fifa') return p.points + ' FC Points';
+    return p.coins + ' Coins';
+  }
+
+  function openOrder(key, pkgId) {
+    var g = GAMES.filter(function (x) { return x.key === key; })[0];
+    var p = pkgs(key).filter(function (x) { return x.id === pkgId; })[0];
+    if (!g || !p) return;
+    current = { game: g, pkg: p };
+    payMethod = 'vodafone';
+    shotFile = null;
+
+    var b = bonusFor(p);
+    var sub = '';
+    if (g.key === 'pubg' && b > 0) sub = (p.base + b) + ' UC in your account, including the ' + b + ' UC purchase-gift bonus';
+    document.getElementById('sheetTitle').textContent = g.label;
+    document.getElementById('sumBox').innerHTML =
+      '<div class="sum-row"><span>Game</span><b>' + esc(g.label) + '</b></div>' +
+      '<div class="sum-row"><span>Package</span><b>' + esc(pkgLabel(g, p)) + '</b></div>' +
+      (sub ? '<div class="sum-row"><span>You get</span><b>' + esc(sub) + '</b></div>' : '') +
+      '<div class="sum-row sum-total"><span>Total to pay</span><b class="num">' + money(p.price) + '</b></div>';
+
+    document.getElementById('idLabel').innerHTML = esc(g.idLabel) + ' <em>*</em>';
+    document.getElementById('idHint').textContent = g.idHint;
+    var idEl = document.getElementById('playerId');
+    idEl.value = '';
+    idEl.placeholder = g.idPlaceholder;
+    idEl.inputMode = g.idKind === 'digits' ? 'numeric' : 'text';
+    idEl.classList.remove('bad');
+    ['idErr', 'waErr', 'tgErr', 'shotErr'].forEach(function (id) {
+      var e = document.getElementById(id); e.classList.remove('on'); e.textContent = '';
+    });
+    document.getElementById('custName').value = '';
+    document.getElementById('custWa').value = '';
+    document.getElementById('custTg').value = '';
+    document.getElementById('discount').value = '';
+    document.getElementById('giftSwitch').checked = false;
+    document.getElementById('giftNameWrap').style.display = 'none';
+    document.getElementById('giftName').value = '';
+    document.getElementById('shotInput').value = '';
+    document.getElementById('shotPrev').classList.remove('on');
+    document.getElementById('dropBox').classList.remove('bad');
+    document.getElementById('dropTitle').textContent = 'Tap to upload the transfer screenshot';
+    document.getElementById('dropSub').textContent = 'A clear photo or screenshot, up to 10 MB';
+    document.getElementById('doneBox').classList.remove('on');
+    document.getElementById('paySum').classList.remove('on');
+    document.getElementById('fallback').classList.remove('on');
+    document.getElementById('shotStatus').textContent = '';
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').textContent = 'Send order';
+    pickPay('vodafone');
+    document.getElementById('overlay').classList.add('on');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { idEl.focus(); } catch (e) {} }, 250);
+  }
+
+  function closeOrder() {
+    document.getElementById('overlay').classList.remove('on');
+    document.body.style.overflow = '';
+  }
+
+  function pickPay(m) {
+    payMethod = m;
+    Array.prototype.forEach.call(document.querySelectorAll('.pay-opt'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-pay') === m);
+    });
+    document.getElementById('payLabel').textContent = m === 'instapay' ? 'Send to this InstaPay number' : 'Send to this Vodafone Cash number';
+    var total = current ? current.pkg.price : 0;
+    document.getElementById('payNote').textContent = m === 'instapay'
+      ? 'Open your bank app or InstaPay and send ' + money(total) + ' to this number, then screenshot the confirmation.'
+      : 'From your phone: *9*7*' + PAY_NUMBER + '*' + total + '# then call to confirm, or send from the Vodafone Cash app.';
+  }
+
+  function copyPay() {
+    copyText(PAY_NUMBER, 'Number copied');
+  }
+
+  function giftToggle(on) {
+    document.getElementById('giftNameWrap').style.display = on ? 'block' : 'none';
+  }
+
+  function shotChosen(input) {
+    var f = input.files && input.files[0] ? input.files[0] : null;
+    var err = document.getElementById('shotErr');
+    err.classList.remove('on');
+    document.getElementById('dropBox').classList.remove('bad');
+    if (!f) {
+      shotFile = null;
+      document.getElementById('shotPrev').classList.remove('on');
+      return;
+    }
+    if (f.size > 10 * 1024 * 1024) {
+      shotFile = null;
+      input.value = '';
+      err.textContent = 'That image is over 10 MB. Take it at a lower quality and try again.';
+      err.classList.add('on');
+      document.getElementById('dropBox').classList.add('bad');
+      return;
+    }
+    shotFile = f;
+    document.getElementById('dropTitle').textContent = 'Screenshot added ✓';
+    document.getElementById('dropSub').textContent = (f.name || 'image') + ' · tap to change it';
+    var prev = document.getElementById('shotPrev');
+    document.getElementById('shotImg').src = URL.createObjectURL(f);
+    prev.classList.add('on');
+  }
+
+  /* ---------- validation (same rules as the Arabic site) ---------- */
+  function normDigits(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[\s\-_.,]/g, '');
+  }
+  function checkId(raw, kind) {
+    var v = String(raw == null ? '' : raw).trim();
+    if (!v) return { ok: false, message: 'Type your Player ID first.' };
+    if (kind === 'digits') {
+      var d = normDigits(v);
+      if (!/^[0-9]+$/.test(d)) return { ok: false, message: 'The Player ID is numbers only. Remove the letters and symbols and type it again.' };
+      if (d.length < 6 || d.length > 12) return { ok: true, value: d, warn: 'A Player ID is usually 8 to 12 digits. Check it, but the order will still go through.' };
+      return { ok: true, value: d };
+    }
+    if (v.length < 3) return { ok: false, message: 'Type your ID or account details in full.' };
+    return { ok: true, value: v };
+  }
+  function checkPhone(raw) {
+    var c = normDigits(String(raw == null ? '' : raw)).replace(/[\s\-().\u2010-\u2015]/g, '');
+    if (!c) return { ok: true, value: '' };
+    if (!/^\+?[0-9]+$/.test(c)) return { ok: false, message: 'The WhatsApp number must be digits only (it can start with +). Type it again without letters.' };
+    var d = c.replace(/[^0-9]/g, '');
+    if (d.length < 7 || d.length > 15) return { ok: false, message: 'The WhatsApp number needs 7 to 15 digits. Type it with the country code, for example +201234567890.' };
+    return { ok: true, value: c };
+  }
+
+  /* ---------- sending ---------- */
+  function tgLine(label, value) {
+    var v = String(value == null ? '' : value).trim();
+    if (!v) return null;
+    return label + ': ' + v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function tgTime() {
+    try {
+      return new Date().toLocaleString('ar-EG-u-nu-latn', {
+        timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+    } catch (e) { return new Date().toISOString(); }
+  }
+
+  function sendOrder() {
+    if (!current) return;
+    var g = current.game, p = current.pkg;
+
+    var idEl = document.getElementById('playerId');
+    var idCheck = checkId(idEl.value, g.idKind);
+    var idErr = document.getElementById('idErr');
+    if (!idCheck.ok) {
+      idEl.classList.add('bad');
+      idErr.textContent = idCheck.message;
+      idErr.classList.add('on');
+      idEl.focus();
+      return;
+    }
+    idEl.classList.remove('bad');
+    idErr.classList.remove('on');
+    if (idCheck.warn) toast(idCheck.warn);
+    idEl.value = idCheck.value;
+
+    var waEl = document.getElementById('custWa');
+    var waCheck = checkPhone(waEl.value);
+    var waErr = document.getElementById('waErr');
+    if (!waCheck.ok) {
+      waEl.classList.add('bad');
+      waErr.textContent = waCheck.message;
+      waErr.classList.add('on');
+      waEl.focus();
+      return;
+    }
+    waEl.classList.remove('bad');
+    waErr.classList.remove('on');
+    waEl.value = waCheck.value;
+
+    var tgEl = document.getElementById('custTg');
+    var tg = String(tgEl.value || '').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '').replace(/^@/, '').trim();
+    var tgErr = document.getElementById('tgErr');
+    if (tg && !/^[A-Za-z0-9_]{4,32}$/.test(tg)) {
+      tgErr.textContent = 'That Telegram username does not look right. Type it like @username.';
+      tgErr.classList.add('on');
+      tgEl.focus();
+      return;
+    }
+    tgErr.classList.remove('on');
+    if (tg) tgEl.value = '@' + tg;
+
+    var shotErr = document.getElementById('shotErr');
+    if (!shotFile) {
+      shotErr.textContent = 'Upload the transfer screenshot first. The order is not sent without it.';
+      shotErr.classList.add('on');
+      document.getElementById('dropBox').classList.add('bad');
+      document.getElementById('dropBox').scrollIntoView({ block: 'center' });
+      return;
+    }
+    shotErr.classList.remove('on');
+
+    var name = String(document.getElementById('custName').value || '').trim();
+    var code = String(document.getElementById('discount').value || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+    var giftOn = document.getElementById('giftSwitch').checked;
+    var giftName = giftOn ? String(document.getElementById('giftName').value || '').trim().slice(0, 40) : '';
+    var payLabel = payMethod === 'vodafone' ? 'فودافون كاش' : 'انستاباي';
+    var priceStr = p.price + ' L.E';
+    var pkgStr = orderPayloadPkg(g, p);
+
+    // the Telegram message: same template and same Arabic labels the Arabic site sends
+    var rows = [
+      '🛒 <b>طلب جديد - SG STORE</b>',
+      tgLine('النوع', 'طلب شحن'),
+      tgLine('اللعبة', g.badge),
+      tgLine('الباقة', pkgStr),
+      tgLine('السعر', priceStr),
+      tgLine('طريقة الدفع', payLabel),
+      tgLine(giftOn ? '🎁 ID الهدية' : 'ID اللاعب', idCheck.value),
+      tgLine('هدية', giftOn ? ('أيوه — على آي دي صاحب العميل' + (giftName ? ' / اسمه: ' + giftName : '')) : ''),
+      tgLine('اسم العميل', name),
+      tgLine('واتساب العميل', waCheck.value),
+      tgLine('تيليجرام العميل', tg ? '@' + tg : ''),
+      tgLine('كود الخصم', code),
+      tgLine('الوقت', tgTime())
+    ].filter(Boolean);
+    var text = rows.join('\n');
+
+    var fd = new FormData();
+    fd.set('kind', 'order');
+    fd.set('text', text);
+    fd.set('parse_mode', 'HTML');
+    fd.set('type', 'طلب شحن');
+    fd.set('game', g.badge);
+    fd.set('pkg', pkgStr);
+    fd.set('price', priceStr);
+    fd.set('payment', payLabel);
+    fd.set('playerId', idCheck.value);
+    fd.set('contact', waCheck.value);
+    fd.set('name', name);
+    fd.set('tg', tg);
+    fd.set('code', code);
+    fd.set('gift', giftOn ? '1' : '');
+    fd.set('giftName', giftName);
+    fd.set('pkgId', String(p.id));
+    fd.set('qty', '1');
+    if (shotFile) fd.set('photo', shotFile, shotFile.name || 'receipt.jpg');
+
+    var btn = document.getElementById('submitBtn');
+    var status = document.getElementById('shotStatus');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.textContent = 'Sending your order…';
+
+    fetch(API + '/', { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        btn.disabled = false;
+        btn.textContent = 'Send order';
+        if (!j || !j.ok) { fail(text, status); return; }
+        status.textContent = '';
+        showDone(j, p.price);
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send order';
+        fail(text, status);
+      });
+  }
+
+  function fail(text, status) {
+    status.textContent = 'Could not send automatically.';
+    document.getElementById('fallbackText').value = text;
+    document.getElementById('fallback').classList.add('on');
+    document.getElementById('fallback').scrollIntoView({ block: 'center' });
+  }
+
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+
+  function showDone(j, fallbackPrice) {
+    var id = String(j.id || '');
+    document.getElementById('doneId').textContent = id || '—';
+    var link = 'order.html?id=' + encodeURIComponent(id);
+    var a = document.getElementById('statusLink');
+    a.setAttribute('href', link);
+    document.getElementById('doneBox').classList.add('on');
+
+    var orig = num(j.price_orig); if (orig === null) orig = num(j.price);
+    var disc = num(j.discount) || 0;
+    var total = num(j.total);
+    if (total === null && orig !== null) total = Math.max(0, orig - disc);
+    var box = document.getElementById('paySum');
+    if (total !== null) {
+      var rows = '';
+      if (disc > 0 && orig !== null) {
+        rows += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
+        rows += '<div class="r"><span>Discount</span><b>− ' + money(disc) + '</b></div>';
+      }
+      rows += '<div class="r"><span>Total</span><b>' + money(total) + '</b></div>';
+      box.innerHTML = rows;
+      box.classList.add('on');
+    } else {
+      box.classList.remove('on');
+    }
+    document.getElementById('doneBox').scrollIntoView({ block: 'center' });
+  }
+
+  function copyStatusLink() {
+    var a = document.getElementById('statusLink');
+    copyText(a.href, 'Link copied');
+  }
+  function copyFallback() {
+    var t = document.getElementById('fallbackText');
+    try { t.select(); document.execCommand('copy'); toast('Message copied'); } catch (e) {}
+  }
+  function copyText(v, msg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(function () { toast(msg); }, function () { toast(msg); });
+        return;
+      }
+    } catch (e) {}
+    toast(msg);
+  }
+
+  /* ---------- boot ---------- */
+  window.SG_openOrder = openOrder;
+  window.SG_pickGame = renderGame;
+  window.closeOrder = closeOrder;
+  window.pickPay = pickPay;
+  window.copyPay = copyPay;
+  window.giftToggle = giftToggle;
+  window.shotChosen = shotChosen;
+  window.sendOrder = sendOrder;
+  window.copyStatusLink = copyStatusLink;
+  window.copyFallback = copyFallback;
+
+  buildTabs();
+  paintHours();
+  setInterval(paintHours, 60000);
+  if (!giftActive()) {
+    var chip = document.getElementById('giftChip');
+    if (chip) chip.style.display = 'none';
+  }
+  renderGame('pubg');
+
+  document.getElementById('overlay').addEventListener('click', function (e) {
+    if (e.target === this) closeOrder();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeOrder();
+  });
+  // deep link from a shared package link: en/?game=pubg&pkg=uc-4
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('game') && q.get('pkg')) {
+      var gk = q.get('game');
+      if (GAMES.some(function (x) { return x.key === gk; })) { renderGame(gk); openOrder(gk, q.get('pkg')); }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
