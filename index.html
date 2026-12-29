@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2026-12-29.14" />
+  <meta name="sg-build" content="2026-12-29.15" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4845,16 +4845,26 @@
       if (!el || !txt) return;
       var hour = null;
       try {
-        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(new Date());
+        // بتوقيت القاهرة دايمًا، مهما كان توقيت جهاز العميل
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
         hour = parseInt(parts, 10);
       } catch (e) {
-        hour = new Date().getHours();
+        hour = null;
       }
-      if (isNaN(hour)) hour = new Date().getHours();
-      var open = hour >= 10; // ١٠ صباحًا لحد ١٢ بالليل
+      if (hour === null || isNaN(hour)) {
+        // لو المتصفح قديم ومش عارف Africa/Cairo: بنحسب فرق القاهرة عن UTC (+2، أو +3 في التوقيت الصيفي)
+        try {
+          var now = new Date();
+          var cairo = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+          hour = cairo.getHours();
+        } catch (e2) {
+          hour = new Date().getHours();
+        }
+      }
+      var open = hour >= 10 && hour <= 23; // من ١٠ صباحًا لحد ١٢ بالليل
       el.classList.toggle('is-open', open);
       el.classList.toggle('is-closed', !open);
-      txt.textContent = open ? 'مفتوح' : 'مقفول';
+      txt.textContent = open ? 'مفتوح دلوقتي' : 'مقفول';
       el.title = open ? 'بنرد من ١٠ صباحًا لحد ١٢ بالليل' : 'بنفتح ١٠ صباحًا — سيب طلبك وهتلاقينا الصبح';
     }
     function sgOpenInit() {
