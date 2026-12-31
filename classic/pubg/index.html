@@ -216,7 +216,11 @@
 
   function pad(n){ return n<10 ? '0'+n : ''+n; }
   function isoDate(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-  function today(){ return isoDate(new Date()); }
+  // اليوم بيبدأ الساعة ٢ الفجر مش نص الليل: أي تسجيل قبل ٢ الفجر بيتحسب على اليوم اللي فات،
+  // عشان جلسات الرانكد اللي بعد نص الليل تفضل مع يومها.
+  var DAY_START_HOURS = 2;
+  function logicalNow(){ return new Date(Date.now() - DAY_START_HOURS*3600000); }
+  function today(){ return isoDate(logicalNow()); }
   function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 
   function daysLeft(g){
@@ -349,7 +353,7 @@
   }
   function renderSched(){
     var box=document.getElementById('sched'); if(!box) return;
-    var now=new Date(), td=now.getDay(), tm=now.getHours()*60+now.getMinutes();
+    var now=logicalNow(), td=now.getDay(), tm=now.getHours()*60+now.getMinutes();
     var html='<h2>امتى تلعب</h2>'+
       '<p class="open-line">التمت ساعاته محددة، والكلاسيك من 12 الضهر لـ 3 بالليل ناقص الدروس.<br>المستطيلات الذهبية = وقتك الفاضي للتمت، والزرقا = وقتك الفاضي لكلاسيك.<br>وفيه نص ساعة فاصل قبل وبعد كل درس.</p>'+
       nowLine(td,tm);
