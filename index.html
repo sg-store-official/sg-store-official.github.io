@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2026-12-29.24" />
+  <meta name="sg-build" content="2026-12-31.25" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1525,6 +1525,12 @@
     .num-tabular{font-variant-numeric:tabular-nums;}
 
     /* ---------- top bar ---------- */
+    /* شريط الافتتاح: بيتشال بالضغط على × أو لوحده بعد التاريخ اللي تحت */
+    .sg-launch{display:flex;align-items:center;gap:8px;justify-content:center;background:linear-gradient(90deg,#F59E0B,#EF4444);color:#0A1220;padding:9px 12px;font-size:12.5px;font-weight:900;line-height:1.35;}
+    .sg-launch.hidden{display:none;}
+    .sg-launch b{font-weight:900;}
+    .sg-launch-x{margin-inline-start:auto;flex:0 0 auto;background:rgba(10,18,32,.18);border:0;color:#0A1220;font-weight:900;width:26px;height:26px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1;}
+    @media (max-width:430px){ .sg-launch{font-size:11.5px;padding:8px 10px;} }
     .sg-top{position:sticky;top:0;z-index:40;background:rgba(10,18,32,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--sg-line);}
     .sg-top-in{max-width:720px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
     .sg-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;white-space:nowrap;}
@@ -1884,6 +1890,13 @@
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
 
+  <!-- ===== شريط الافتتاح: خصم حتى ١٠٪ على أول طلب — بيتشال بالضغط أو بعد ٤ يناير ===== -->
+  <div class="sg-launch hidden" id="sgLaunchBar" role="status">
+    <span aria-hidden="true">🎉</span>
+    <span><b>خصم الافتتاح حتى ١٠٪</b> على أول طلب ليك — بيتحسب لوحده وقت الطلب.</span>
+    <button type="button" class="sg-launch-x" id="sgLaunchX" aria-label="إغلاق الشريط">×</button>
+  </div>
+
   <!-- Toast Notification Banner -->
   <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none">
     <div id="toastBox" class="hidden pointer-events-auto rounded-2xl border border-electric/50 bg-slateDark/95 backdrop-blur-md px-4 py-3.5 shadow-2xl shadow-electric/20 flex items-center justify-between gap-3">
@@ -2070,6 +2083,14 @@
           <h3 class="text-sm sm:text-base font-black text-white">ارفع صورة التحويل مع الطلب</h3>
           <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">خد اسكرين شوت لرسالة التأكيد وارفعها مع الطلب — بتروح للمتجر على طول، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
         </div>
+      </div>
+      <div id="sgHowVid" class="hidden">
+        <p class="text-xs sm:text-sm font-black text-white mb-2">أو شوفها في ٢٣ ثانية 🎬</p>
+        <video id="sgHowVidEl" preload="none" playsinline muted controls
+               poster="/assets/howto-poster.jpg"
+               src="/assets/howto.mp4"
+               class="w-full max-w-[300px] mx-auto rounded-2xl border border-slate-700 bg-obsidian"></video>
+        <p class="text-[11px] font-bold text-slate-400 text-center mt-2">من غير صوت لحد ما تدوس تشغيل.</p>
       </div>
       <p class="text-xs sm:text-sm font-black text-emerald-300">بنشحن أول ما نتأكد إن التحويل وصل.</p>
     </section>
@@ -2923,6 +2944,34 @@
     // التوكن والـ chat id في مكان واحد بس، عشان يتغيروا بسهولة.
     // كل الإرسال بيعدي على وركر Cloudflare — مفيش توكنات في الصفحة خلاص.
     const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
+
+    // ===== شريط الافتتاح =====
+    (function () {
+      var LAUNCH_END = new Date('2027-01-04T23:59:59+02:00').getTime();   // التاريخ اللي الشريط بيقف عنده لوحده
+      var bar = document.getElementById('sgLaunchBar');
+      var x = document.getElementById('sgLaunchX');
+      if (!bar) return;
+      var gone = false;
+      try { gone = localStorage.getItem('sg_launch_x') === '1'; } catch (e) {}
+      if (gone || Date.now() > LAUNCH_END) return;
+      bar.classList.remove('hidden');
+      if (x) x.addEventListener('click', function () {
+        bar.classList.add('hidden');
+        try { localStorage.setItem('sg_launch_x', '1'); } catch (e) {}
+      });
+    })();
+
+    // ===== فيديو «إزاي تشحن»: بيظهر بس لو الملف موجود، وبيتحمل وقت الضغط بس =====
+    (function () {
+      var box = document.getElementById('sgHowVid');
+      var v = document.getElementById('sgHowVidEl');
+      if (!box || !v) return;
+      var ok = false;
+      v.addEventListener('loadedmetadata', function () { ok = true; box.classList.remove('hidden'); });
+      v.addEventListener('error', function () { box.classList.add('hidden'); });
+      try { v.preload = 'metadata'; v.load(); } catch (e) {}
+      setTimeout(function () { if (!ok) box.classList.add('hidden'); }, 6000);
+    })();
 
     // ===== عرض اليوم: بيجي من الووركر، باقة واحدة بس في اليوم =====
     var sgDeal = null;
