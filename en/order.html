@@ -6,7 +6,7 @@
   <title>Your order status — SG STORE</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#090A0F" />
-  <meta name="sg-build" content="2026-12-31.27" />
+  <meta name="sg-build" content="2026-12-31.28" />
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,7 +127,7 @@
     if (total === null && orig !== null) total = Math.max(0, orig - disc - first - dealOff);
     if (total === null) { box.classList.remove('on'); return; }
     var html = '';
-    if ((disc > 0 || first > 0 || dealOff > 0) && orig !== null) {
+    if ((disc > 0 || dealOff > 0) && orig !== null) {
       html += '<div class="r"><span>Package</span><b>' + money(orig) + '</b></div>';
     }
     if (disc > 0) {
