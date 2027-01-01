@@ -12,7 +12,7 @@
   <link rel="manifest" href="app.webmanifest" />
   <link rel="apple-touch-icon" href="https://sg-store-official.github.io/icons/apple-touch-icon-180.png" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="sg-build" content="2027-01-01.32" />
+  <meta name="sg-build" content="2027-01-01.33" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -420,16 +420,18 @@
         const msg = document.getElementById('pricesMsg');
         if (msg) msg.classList.add('hidden');
         if (box) box.innerHTML = '<p class="text-xs font-black text-slate-400 p-3">بنجيب الأسعار من السيرفر...</p>';
-        fetch(API + '/catalog', { credentials: 'include', cache: 'no-store' })
+        apiFetch('/catalog')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (j) {
             const arr = pricesArray(j);
             if (!arr.length) throw new Error('empty');
             pricesRowsData = arr.map(function (p) {
+              const id = (p.pkgId != null ? p.pkgId : p.id);
               return {
-                id: String(p.id),
-                game: String(p.game_key || p.game || p.group || ''),
-                title: String(p.title || p.name || p.id),
+                id: String(id),
+                game: String(p.group || p.game_key || p.game || ''),
+                gameName: String(p.game || p.game_name || ''),
+                title: String(p.title || p.name || id),
                 price: num(p.price),
                 pts: num(p.pts_price)
               };
@@ -476,7 +478,7 @@
         let html = '';
         Object.keys(groups).forEach(function (g) {
           html += '<div class="rounded-2xl border border-slate-800 bg-slateDark p-3 space-y-2">'
-            + '<p class="text-xs font-black text-electric">' + esc(GAME_NAMES[g] || g) + '</p>'
+            + '<p class="text-xs font-black text-electric">' + esc((groups[g][0] && groups[g][0].gameName) || GAME_NAMES[g] || g) + '</p>'
             + '<div class="flex items-center gap-2 text-[10px] font-black text-slate-500 px-1"><span class="flex-1">الباقة</span><span class="w-[74px] text-center">سعر البيع</span><span class="w-[74px] text-center">سعر النقاط</span></div>';
           groups[g].forEach(function (r) {
             html += '<div class="flex items-center gap-2" data-row="' + esc(r.id) + '">'
@@ -505,14 +507,16 @@
           const tIn = row.querySelector('[data-f=pts]');
           const pv = pIn ? num(pIn.value) : null;
           const tv = tIn ? num(tIn.value) : null;
-          if (pv != null && pv !== base.price) changed.push({ id: id, price: pv });
-          if (tv != null && tv !== base.pts) changed.push({ id: id, pts_price: tv });
+          const row2 = { id: id };
+          let touched = false;
+          if (pv != null && pv !== base.price) { row2.price = pv; touched = true; }
+          if (tv != null && tv !== base.pts) { row2.pts_price = tv; touched = true; }
+          if (touched) changed.push(row2);
         });
         if (!changed.length) { showPricesMsg('مفيش أي رقم اتغير.', 'amber'); return; }
         if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ...'; }
-        fetch(API + '/admin/prices', {
+        apiFetch('/admin/prices', {
           method: 'POST',
-          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prices: changed })
         })
@@ -520,15 +524,16 @@
           .then(function (res) {
             const j = res.body || {};
             const rej = j.rejected || j.errors || [];
-            if (j.ok === false && !rej.length) throw new Error(j.error || ('HTTP ' + res.status));
-            const savedN = (typeof j.saved === 'number') ? j.saved : (changed.length - rej.length);
+            if (j.ok === false && !rej.length) throw new Error(j.error === 'unauthorized' ? 'الجلسة انتهت — سجّل دخول تاني' : (j.error || ('HTTP ' + res.status)));
+            const savedArr = Array.isArray(j.saved_rows) ? j.saved_rows : (Array.isArray(j.saved) ? j.saved : []);
+            const savedN = savedArr.length || (typeof j.saved === 'number' ? j.saved : (changed.length - rej.length));
             let text = 'اتحفظ ' + savedN + ' سعر.';
             if (rej.length) {
               text += ' اترفض ' + rej.length + ': ' + rej.map(function (x) {
-                const id = x.id || x.pkgId || x.key || '؟';
-                const why = x.reason || x.error || x.message || 'مرفوض';
-                return id + ' (' + why + ')';
-              }).join('، ');
+                const id = x.id || x.pkgId || '؟';
+                const why = x.message || x.reason || 'مرفوض';
+                return id + ' — ' + why;
+              }).join(' · ');
             }
             showPricesMsg(text, rej.length ? 'amber' : 'ok');
             pricesLoaded = false;
