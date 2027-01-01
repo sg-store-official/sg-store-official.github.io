@@ -3,7 +3,7 @@
    so a price can only ever live in one place. Change it here and both pages change. */
 
     window.SG_BONUS_EVENT = {
-      enabled: true,
+      enabled: false,
       endsAt: '2027-01-01T23:59:59+02:00',
       bonusByPackage: {
         'uc-1': 60,
@@ -39,12 +39,12 @@ window.SG_PKGS = {
       { id: 'uc-9', base: 985, extraGift: false, price: 840, tag: '' },
       { id: 'uc-10', base: 1045, extraGift: false, price: 900, tag: '' },
       { id: 'uc-11', base: 1320, extraGift: false, price: 1120, tag: '' },
-      { id: 'uc-12', base: 1800, extraGift: false, price: 1400, tag: 'بونص ضخم ⚡', baseTag: '' },
+      { id: 'uc-12', base: 1800, extraGift: false, price: 1400, tag: 'أفضل قيمة ⚡', baseTag: '' },
       { id: 'uc-13', base: 1920, extraGift: false, price: 1520, tag: '' },
       { id: 'uc-14', base: 3850, extraGift: false, price: 2800, tag: 'VIP ⭐', vip: true },
       { id: 'uc-15', base: 4175, extraGift: false, price: 3080, tag: 'VIP ⭐', vip: true },
       { id: 'uc-16', base: 8100, extraGift: false, price: 5600, tag: 'VIP MAX 💎', vip: true },
-      { id: 'uc-17', base: 16200, extraGift: true, price: 11200, tag: 'الباقة الملكية + 🎁', baseTag: 'الباقة الملكية', vip: true },
+      { id: 'uc-17', base: 16200, extraGift: true, price: 11200, tag: 'الباقة الملكية', baseTag: 'الباقة الملكية', vip: true },
     ],
   pes: [
       { id: 'pes-1', coins: 105, price: 60, tag: 'بداية سريعة' },
