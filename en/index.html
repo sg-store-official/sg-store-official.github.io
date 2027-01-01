@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2027-01-01.33" />
+  <meta name="sg-build" content="2027-01-01.34" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -517,7 +517,7 @@
       return Object.keys(raw).map(function (k) {
         var v = raw[k];
         if (!v || typeof v !== 'object') return null;
-        if (v.id == null) v.id = k;
+        if (v.id == null && v.pkgId == null) v.id = k;
         return v;
       }).filter(Boolean);
     }
@@ -528,9 +528,11 @@
     if (!arr.length) return 0;
     var map = {};
     arr.forEach(function (p) {
-      if (!p || p.id == null) return;
+      if (!p) return;
+      var pid = (p.pkgId != null ? p.pkgId : p.id);
+      if (pid == null) return;
       var pr = Number(p.price);
-      if (isFinite(pr) && pr > 0) map[String(p.id)] = Math.round(pr);
+      if (isFinite(pr) && pr > 0) map[String(pid)] = Math.round(pr);
     });
     if (!Object.keys(map).length) return 0;
     var changed = 0;
