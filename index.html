@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.50" />
+  <meta name="sg-build" content="2027-01-01.51" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4389,13 +4389,8 @@
       const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
       const isPubg = SG_CURRENT_PKG && SG_CURRENT_PKG.g === 'pubg';
 
-      // باقة تحت الحد: مفيش نقاط خالص
-      if (isPubg && typeof base === 'number' && base < 325) {
-        setLabel('الإجمالي');
-        if (priceEl) priceEl.textContent = plain;
-        if (barEl) barEl.textContent = plain;
-        return;
-      }
+      // القاعدة عامة: أي باقة بيرجع لها الووركر سعر نقاط (pts_price) بتاخد السويتش — مفيش حد أدنى ثابت هنا
+      // الباقات اللي ملهاش pts_price (شدات صغيرة، فيفا، فري فاير، بيس، شعبية) مفيش عندها كلام عن نقاط.
       const info = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
       const ptsPrice = info && info.price ? info.price : null;
       const bal = sgPts.balance;
