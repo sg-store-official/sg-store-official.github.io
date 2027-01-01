@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.48" />
+  <meta name="sg-build" content="2027-01-01.49" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4383,7 +4383,9 @@
       const base = SG_CURRENT_PKG && SG_CURRENT_PKG.base;
       const info0 = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
       // سعر الووركر هو اللي بيتدفع فعلاً — لو اختلف عن اللي في الصفحة، النافذة تعرض سعره هو
-      if (info0 && info0.list > 0 && Number(item.unitPrice) !== info0.list) item.unitPrice = info0.list;
+      // للباقات UC بس بناخد سعر الووركر. البرايم سعره على الموقع لسه 55/165/335/670 لحد ما يتحدد
+      const isUcPkg = !SG_CURRENT_PKG || SG_CURRENT_PKG.g === 'pubg';
+      if (isUcPkg && info0 && info0.list > 0 && Number(item.unitPrice) !== info0.list) item.unitPrice = info0.list;
       const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
       const isPubg = SG_CURRENT_PKG && SG_CURRENT_PKG.g === 'pubg';
 
@@ -5409,6 +5411,8 @@
     };
     checkoutState.quantity = 1;
     openModalUI();
+    // سعر النقاط للبرايم/برايم بلس بيجي من الووركر — بنقراه بعد فتح النافذة
+    try { sgPtsLoad(p.id, function () { try { sgPtsPaint(); } catch (e) {} }); } catch (e) {}
   }
 
   function sgCleanTag(v) {
