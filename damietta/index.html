@@ -234,14 +234,26 @@ function onRoad(x,z){
   if(gx<0||gz<0||gx>=MW||gz>=MH) return false;
   return mask[gz*MW+gx]===1;
 }
-function blocked(x,z){
-  var list=bgrid[bkey(Math.floor(x/CELL),Math.floor(z/CELL))];
-  if(!list) return false;
-  for(var i=0;i<list.length;i++){
-    var b=list[i];
-    if(x>b[0]-0.8&&x<b[2]+0.8&&z>b[1]-0.8&&z<b[3]+0.8) return true;
+function resolve(x,z){
+  var M2=0.9;
+  for(var it=0;it<3;it++){
+    var cx=Math.floor(x/CELL), cz=Math.floor(z/CELL), hit=false;
+    for(var ox=-1;ox<=1;ox++)for(var oz=-1;oz<=1;oz++){
+      var list=bgrid[bkey(cx+ox,cz+oz)];
+      if(!list) continue;
+      for(var i=0;i<list.length;i++){
+        var b=list[i];
+        if(x>b[0]-M2&&x<b[2]+M2&&z>b[1]-M2&&z<b[3]+M2){
+          var dl=x-(b[0]-M2), dr=(b[2]+M2)-x, dt=z-(b[1]-M2), db=(b[3]+M2)-z;
+          var mn=Math.min(dl,dr,dt,db);
+          if(mn===dl) x=b[0]-M2; else if(mn===dr) x=b[2]+M2; else if(mn===dt) z=b[1]-M2; else z=b[3]+M2;
+          hit=true;
+        }
+      }
+    }
+    if(!hit) break;
   }
-  return false;
+  return [x,z];
 }
 
 /* ---------- bike ---------- */
@@ -463,10 +475,9 @@ function tick(now){
     var nx=P.x+Math.sin(P.h)*P.speed*dt;
     var nz=P.z+Math.cos(P.h)*P.speed*dt;
     if(nx<20||nz<20||nx>W-20||nz>H-20){P.speed*=0.2;nx=P.x;nz=P.z;}
-    if(!blocked(nx,nz)){P.x=nx;P.z=nz;}
-    else if(!blocked(nx,P.z)){P.x=nx;P.speed*=0.7;}
-    else if(!blocked(P.x,nz)){P.z=nz;P.speed*=0.7;}
-    else {P.speed=-P.speed*0.15;}
+    var res=resolve(nx,nz);
+    if(res[0]!==nx||res[1]!==nz) P.speed*=0.55;
+    P.x=res[0]; P.z=res[1];
 
     timeLeft-=dt;
     if(timeLeft<=0){timeLeft=0;endGame();}
