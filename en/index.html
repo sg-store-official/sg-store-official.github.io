@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2027-01-01.34" />
+  <meta name="sg-build" content="2027-01-01.35" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -547,6 +547,67 @@
     });
     return changed;
   }
+  // The order window asks the Worker for this package's live price and points price,
+  // the same way the Arabic page does, so both languages show the same number.
+  var ptsState = { balance: null, cache: {} };
+  function priceNum(v) {
+    var x = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(x) ? x : null;
+  }
+  function priceLoad(pkgId, done) {
+    if (!pkgId) { if (done) done(); return; }
+    if (ptsState.cache[pkgId] !== undefined) { if (done) done(); return; }
+    ptsState.cache[pkgId] = null;
+    fetch(API + '/price?pkgId=' + encodeURIComponent(pkgId), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        ptsState.cache[pkgId] = {
+          list: j && j.ok !== false ? priceNum(j.price) : null,
+          pts: j && j.ok !== false ? priceNum(j.pts_price) : null
+        };
+        if (done) done();
+      })
+      .catch(function () { if (done) done(); });
+  }
+  function priceBalanceLoad() {
+    if (ptsState.balance !== null) return Promise.resolve();
+    return fetch(API + '/account/me', { credentials: 'include', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { ptsState.balance = (j && j.ok === true) ? (priceNum(j.points) || 0) : 0; })
+      .catch(function () { ptsState.balance = 0; });
+  }
+  function paintOrderPrice() {
+    if (!current || !current.pkg) return;
+    var p = current.pkg;
+    var info = ptsState.cache[p.id];
+    var listPrice = (info && info.list > 0) ? info.list : Number(p.price);
+    var ptsPrice = (info && info.pts > 0) ? info.pts : null;
+    var bal = ptsState.balance;
+    var usePts = !!(ptsPrice && bal !== null && bal >= 100);
+    var box = document.getElementById('sumBox');
+    if (!box) return;
+    var total = usePts ? ptsPrice : listPrice;
+    var rows = box.querySelectorAll('.sum-row');
+    var totalRow = box.querySelector('.sum-total b');
+    if (totalRow) totalRow.textContent = money(total);
+    var extra = box.querySelector('[data-pts-row]');
+    if (usePts) {
+      if (!extra) {
+        var div = document.createElement('div');
+        div.className = 'sum-row';
+        div.setAttribute('data-pts-row', '1');
+        div.style.color = '#FCD34D';
+        div.innerHTML = '<span>With your points</span><b class="num">' + money(ptsPrice) + '</b>';
+        var tr = box.querySelector('.sum-total');
+        if (tr && tr.parentNode) tr.parentNode.insertBefore(div, tr);
+      } else {
+        extra.querySelector('b').textContent = money(ptsPrice);
+      }
+    } else if (extra && extra.parentNode) {
+      extra.parentNode.removeChild(extra);
+    }
+  }
+
   function catalogLoad() {
     if (typeof fetch !== 'function') return;
     fetch(API + '/catalog', { cache: 'no-store' })
@@ -610,6 +671,10 @@
       (sub ? '<div class="sum-row"><span>You get</span><b>' + esc(sub) + '</b></div>' : '') +
       (isDeal ? '<div class="sum-row" style="color:#FCD34D"><span>Today\'s deal</span><b class="num">− ' + money(sgDeal.price - sgDeal.deal_price) + '</b></div>' : '') +
       '<div class="sum-row sum-total"><span>Total to pay</span><b class="num">' + money(isDeal ? sgDeal.deal_price : p.price) + '</b></div>';
+
+    priceBalanceLoad().then(function () {
+      priceLoad(p.id, function () { try { paintOrderPrice(); } catch (e) {} });
+    });
 
     document.getElementById('idLabel').innerHTML = esc(g.idLabel) + ' <em>*</em>';
     document.getElementById('idHint').textContent = g.idHint;
