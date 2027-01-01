@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.40" />
+  <meta name="sg-build" content="2027-01-01.41" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4275,7 +4275,7 @@
 
     function openPopularitySellModal(itemId, defaultPayoutType) {
       // مقفولة مؤقتًا — أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
-      try { showToast('شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات لسه باينة بس الطلب مقفول دلوقتي.'); } catch (e) {}
+      try { showToast('شراء الشعبية والجحفلة مقفول — الباقات باينة بس الطلب مش متاح.'); } catch (e) {}
       try { sgTab = 'popularity'; } catch (e) {}
       return;
       // eslint-disable-next-line no-unreachable
@@ -5241,7 +5241,7 @@
       }
       // لينكات صفحات الألعاب بتفتح على التاب بتاعها مباشرة (?tab=freefire)
       try {
-        const tabParam = new URLSearchParams(location.search).get('tab');
+        const tabParam = new URLSearchParams(location.search).get('tab') || (location.hash || '').replace('#', '');
         const tabMap = { pubg: 'pubg', freefire: 'freefire', 'free-fire': 'freefire', fifa: 'fifa', pes: 'pes', growth: 'growth', popularity: 'popularity', 'other': 'other' };
         const wantedTab = tabMap[(tabParam || '').toLowerCase()];
         if (wantedTab && wantedTab !== 'pubg') switchTab(wantedTab, true);
@@ -5539,7 +5539,7 @@
       + sub + (o.totalHtml || '')
       + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
       + (o.closed
-        ? '<button type="button" class="sg-buy" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed;filter:grayscale(.4)">' + sgEsc(o.cta || 'مقفولة مؤقتًا') + '</button>'
+        ? '<button type="button" class="sg-buy" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed;filter:grayscale(.4)">' + sgEsc(o.cta || 'مقفول') + '</button>'
         : '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>')
       + '<button type="button" class="sg-ask" onclick="sgAskPkg(this)">اسأل عن الباقة</button>'
       + sgDescBlock(o.desc)
@@ -5584,7 +5584,7 @@
   function sgPopularityGroups() {
     // الشعبية والجحفلة مقفولة مؤقتًا: الباقات باينة زي ما هي، بس مفيش زرار طلب عليها
     var closedBanner = '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
-      + '⏸️ شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات باينة تحت، والطلب هيرجع أول ما نستقبلها تاني.'
+      + '⏸️ شراء الشعبية والجحفلة مقفول — الباقات باينة تحت، والطلب مش متاح.'
       + '</div>';
     var group = function (title, list, payout) {
       return '<div class="sg-pkg-group">' + sgEsc(title) + '</div><div class="sg-pkg-grid">' + list.map(function (p) {
@@ -5593,7 +5593,7 @@
           id: p.id, tag: sgCleanTag(p.badge),
           amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
           sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
-          cta: 'مقفولة مؤقتًا',
+          cta: 'مقفول',
           closed: true,
           desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.'
         });
