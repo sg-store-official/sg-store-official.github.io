@@ -194,7 +194,7 @@ ground.rotation.x=-Math.PI/2; ground.position.set(W/2,0,H/2); scene.add(ground);
 })();
 
 /* ---------- buildings ---------- */
-var bgrid={}, CELL=24;
+var bgrid={}, POLY=[], CELL=24;
 function bkey(cx,cz){return cx+'_'+cz;}
 (function(){
   var pos=[],col=[],idx=[],v=0;
@@ -202,6 +202,8 @@ function bkey(cx,cz){return cx+'_'+cz;}
   for(var i=0;i<M.bld.length;i++){
     var b=M.bld[i], h=b[0], n=(b.length-1)/2;
     if(n<3) continue;
+    var poly=[]; for(j=1;j<b.length;j+=2) poly.push([b[j],b[j+1]]);
+    POLY[i]=poly;
     var base=new THREE.Color(palette[i%palette.length]);
     var tint=0.86+((i*37)%23)/100;
     var cr=base.r*tint, cg=base.g*tint, cb=base.b*tint;
@@ -212,7 +214,7 @@ function bkey(cx,cz){return cx+'_'+cz;}
     }
     var gx0=Math.floor(minx/CELL),gx1=Math.floor(maxx/CELL),gz0=Math.floor(minz/CELL),gz1=Math.floor(maxz/CELL);
     for(var gx=gx0;gx<=gx1;gx++)for(var gz=gz0;gz<=gz1;gz++){
-      var kk=bkey(gx,gz); if(!bgrid[kk]) bgrid[kk]=[]; bgrid[kk].push([minx,minz,maxx,maxz]);
+      var kk=bkey(gx,gz); if(!bgrid[kk]) bgrid[kk]=[]; bgrid[kk].push([i,minx,minz,maxx,maxz]);
     }
     for(var a=1;a<b.length;a+=2){
       var bidx=(a+2>b.length-1)?1:a+2;
@@ -262,21 +264,28 @@ function onRoad(x,z){
   if(gx<0||gz<0||gx>=MW||gz>=MH) return false;
   return mask[gz*MW+gx]===1;
 }
+function pip(poly,px,pz){
+  var n=poly.length, inside=false;
+  for(var i=0,j=n-1;i<n;j=i++){
+    var xi=poly[i][0],zi=poly[i][1],xj=poly[j][0],zj=poly[j][1];
+    if(((zi>pz)!==(zj>pz)) && (px < (xj-xi)*(pz-zi)/(zj-zi)+xi)) inside=!inside;
+  }
+  return inside;
+}
 function resolve(x,z){
-  var M2=0.9;
-  for(var it=0;it<3;it++){
+  for(var it=0;it<4;it++){
     var cx=Math.floor(x/CELL), cz=Math.floor(z/CELL), hit=false;
     for(var ox=-1;ox<=1;ox++)for(var oz=-1;oz<=1;oz++){
       var list=bgrid[bkey(cx+ox,cz+oz)];
       if(!list) continue;
       for(var i=0;i<list.length;i++){
-        var b=list[i];
-        if(x>b[0]-M2&&x<b[2]+M2&&z>b[1]-M2&&z<b[3]+M2){
-          var dl=x-(b[0]-M2), dr=(b[2]+M2)-x, dt=z-(b[1]-M2), db=(b[3]+M2)-z;
-          var mn=Math.min(dl,dr,dt,db);
-          if(mn===dl) x=b[0]-M2; else if(mn===dr) x=b[2]+M2; else if(mn===dt) z=b[1]-M2; else z=b[3]+M2;
-          hit=true;
-        }
+        var e=list[i];
+        if(x<e[1]-1||x>e[3]+1||z<e[2]-1||z>e[4]+1) continue;
+        if(!pip(POLY[e[0]],x,z)) continue;
+        var dl=x-e[1], dr=e[3]-x, dt=z-e[2], db=e[4]-z;
+        var mn=Math.min(dl,dr,dt,db);
+        if(mn===dl) x=e[1]-0.6; else if(mn===dr) x=e[3]+0.6; else if(mn===dt) z=e[2]-0.6; else z=e[4]+0.6;
+        hit=true;
       }
     }
     if(!hit) break;
