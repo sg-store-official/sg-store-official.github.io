@@ -550,6 +550,7 @@
   // The order window asks the Worker for this package's live price and points price,
   // the same way the Arabic page does, so both languages show the same number.
   var ptsState = { balance: null, cache: {} };
+  var usePtsChoice = false;   // the customer picks: use points or not — off by default
   function priceNum(v) {
     var x = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
     return isFinite(x) ? x : null;
@@ -583,7 +584,8 @@
     var listPrice = (info && info.list > 0) ? info.list : Number(p.price);
     var ptsPrice = (info && info.pts > 0) ? info.pts : null;
     var bal = ptsState.balance;
-    var usePts = !!(ptsPrice && bal !== null && bal >= 100);
+    var canUse = !!(ptsPrice && bal !== null && bal >= 100);
+    var usePts = canUse && usePtsChoice;
     var box = document.getElementById('sumBox');
     if (!box) return;
     var total = usePts ? ptsPrice : listPrice;
@@ -605,6 +607,26 @@
       }
     } else if (extra && extra.parentNode) {
       extra.parentNode.removeChild(extra);
+    }
+    // the switch: only when the customer has 100+ points and this package has a points price
+    var row = box.querySelector('[data-pts-switch]');
+    if (canUse) {
+      if (!row) {
+        row = document.createElement('div');
+        row.className = 'sum-row';
+        row.setAttribute('data-pts-switch', '1');
+        row.style.alignItems = 'center';
+        row.innerHTML = '<span>Use your points <small style="opacity:.7">(' + bal + ' pts)</small></span>'
+          + '<input type="checkbox" id="usePtsBox" style="width:18px;height:18px;accent-color:#34D399;cursor:pointer">';
+        var tr2 = box.querySelector('.sum-total');
+        if (tr2 && tr2.parentNode) tr2.parentNode.insertBefore(row, tr2);
+        var cb = row.querySelector('input');
+        if (cb) cb.addEventListener('change', function () { usePtsChoice = !!cb.checked; try { paintOrderPrice(); } catch (e) {} });
+      }
+      var cb2 = row.querySelector('input');
+      if (cb2) cb2.checked = usePtsChoice;
+    } else if (row && row.parentNode) {
+      row.parentNode.removeChild(row);
     }
   }
 
@@ -665,6 +687,7 @@
     var p = pkgs(key).filter(function (x) { return x.id === pkgId; })[0];
     if (!g || !p) return;
     current = { game: g, pkg: p };
+    usePtsChoice = false;
     payMethod = 'vodafone';
     shotFile = null;
 
@@ -864,7 +887,12 @@
     var name = String(document.getElementById('custName').value || '').trim();
     var code = String(document.getElementById('discount').value || '').trim().replace(/\s+/g, ' ').slice(0, 24);
     var payLabel = payMethod === 'vodafone' ? 'فودافون كاش' : 'انستاباي';
-    var priceStr = p.price + ' L.E';
+    var effPrice = p.price;
+    try {
+      var pinfo2 = ptsState.cache[p.id];
+      if (usePtsChoice && pinfo2 && pinfo2.pts > 0 && ptsState.balance !== null && ptsState.balance >= 100) effPrice = pinfo2.pts;
+    } catch (e) {}
+    var priceStr = effPrice + ' L.E';
     var pkgStr = orderPayloadPkg(g, p);
 
     // the Telegram message: same template and same Arabic labels the Arabic site sends
@@ -880,6 +908,7 @@
       tgLine('واتساب العميل', waCheck.value),
       tgLine('تيليجرام العميل', tg ? '@' + tg : ''),
       tgLine('كود الخصم', code),
+      tgLine('نقاط', usePtsChoice ? 'مستخدمة' : 'مش مستخدمة'),
       tgLine('الوقت', tgTime())
     ].filter(Boolean);
     var text = rows.join('\n');
@@ -901,6 +930,7 @@
     fd.set('gift', '');
     fd.set('giftName', '');
     fd.set('pkgId', String(p.id));
+    fd.set('usePoints', usePtsChoice ? '1' : '0');
     fd.set('qty', '1');
     if (shotFile) fd.set('photo', shotFile, shotFile.name || 'receipt.jpg');
 

@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.47" />
+  <meta name="sg-build" content="2027-01-01.48" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2603,6 +2603,14 @@
           </div>
         </div>
 
+        <div id="modalUsePtsRow" class="hidden items-center justify-between gap-3 rounded-xl bg-obsidian/80 border border-electric/35 px-3 py-2.5">
+          <div class="space-y-0.5">
+            <div class="text-[11px] sm:text-xs font-black text-slate-100">استخدم نقاطك</div>
+            <div id="modalUsePtsHint" class="text-[10px] font-bold text-slate-400"></div>
+          </div>
+          <input id="modalUsePts" type="checkbox" class="w-5 h-5 accent-emerald-500 cursor-pointer" onchange="sgUsePtsToggle(this.checked)">
+        </div>
+
         <div id="modalQuantityRow" class="hidden pt-3 border-t border-slate-800 flex items-center justify-between">
           <span id="modalQuantityLabel" class="text-sm font-black text-slate-200">الكمية (متاح التكرار):</span>
           <div class="flex items-center gap-3">
@@ -3198,6 +3206,7 @@
         fd.set('gift', d.gift || '');
         fd.set('giftName', d.giftName || '');
         fd.set('pkgId', d.pkgId || '');
+        fd.set('usePoints', d.usePoints || '0');
         fd.set('qty', String(d.qty || 1));
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
@@ -4388,7 +4397,15 @@
       const info = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
       const ptsPrice = info && info.price ? info.price : null;
       const bal = sgPts.balance;
-      if (ptsPrice && bal !== null && bal >= 100) {
+      const canUse = !!(ptsPrice && bal !== null && bal >= 100);
+      const ptsRow = document.getElementById('modalUsePtsRow');
+      const ptsBox = document.getElementById('modalUsePts');
+      const ptsHint = document.getElementById('modalUsePtsHint');
+      if (ptsRow) { ptsRow.classList.toggle('hidden', !canUse); ptsRow.classList.toggle('flex', canUse); }
+      if (ptsBox) ptsBox.checked = canUse && sgUsePoints;
+      if (ptsHint) ptsHint.textContent = canUse ? ('رصيدك ' + bal + ' نقطة — سعر النقاط ' + ptsPrice + ' ' + item.unitSuffix) : '';
+      const useNow = canUse && sgUsePoints;
+      if (useNow) {
         setLabel('الإجمالي بعد نقاطك');
         if (priceEl) priceEl.textContent = ptsPrice + ' ' + item.unitSuffix;
         if (barEl) barEl.textContent = ptsPrice + ' ' + item.unitSuffix;
@@ -4399,9 +4416,16 @@
       }
     }
 
+    // العميل بيختار يستخدم نقاطه ولا لأ — الافتراضي إنها مش مستخدمة
+    function sgUsePtsToggle(on) {
+      sgUsePoints = !!on;
+      try { sgPtsPaint(); } catch (e) {}
+    }
+
     // ===== سعر النقاط لكل باقة — بيجي من الووركر (/price) مش من خصم ثابت =====
     // لو الووركر مرجّعش سعر نقاط للباقة دي، مفيش أي كلام عن النقاط في النافذة.
     var sgPts = { balance: null, cache: {} };
+    var sgUsePoints = false;   // اختيار العميل: يستخدم نقاطه ولا لأ — الافتراضي لأ
     function sgPtsNum(v) {
       var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
       if (s === '' || s === '-' || s === '.' || s === '-.') return null;
@@ -4469,6 +4493,7 @@
     })();
 
     function openModalUI() {
+      sgUsePoints = false;
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
       if (doneReset) doneReset.classList.add('hidden');
@@ -4823,6 +4848,13 @@
       if (item.customDisplay && checkoutState.quantity === 1) {
         displayTotal = item.customDisplay;
       }
+      // لو العميل معلّم «استخدم نقاطك» السعر اللي بيتبعت هو سعر النقاط
+      if (!isSell && sgUsePoints && SG_CURRENT_PKG) {
+        const ptsInfo = sgPts.cache[SG_CURRENT_PKG.id];
+        if (ptsInfo && ptsInfo.price > 0 && sgPts.balance !== null && sgPts.balance >= 100) {
+          displayTotal = ptsInfo.price + ' ' + item.unitSuffix;
+        }
+      }
 
       let formattedMessage = '';
 
@@ -4865,6 +4897,15 @@
         }
 
         lines.push(`• الإجمالي: ${displayTotal}`);
+        try {
+          var pinfo = (SG_CURRENT_PKG && sgPts.cache[SG_CURRENT_PKG.id]) ? sgPts.cache[SG_CURRENT_PKG.id] : null;
+          if (sgUsePoints && pinfo && pinfo.price) {
+            var ptsDisc = (pinfo.list > 0) ? Math.max(0, pinfo.list - pinfo.price) : 0;
+            lines.push(`• نقاط: مستخدمة — خصم ${ptsDisc} ج`);
+          } else {
+            lines.push('• نقاط: مش مستخدمة');
+          }
+        } catch (e) {}
         const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
         lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
@@ -4891,6 +4932,7 @@
         gift: '',
         giftName: '',
         pkgId: (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '',
+        usePoints: sgUsePoints ? '1' : '0',
         qty: item.repeatable ? (Number(checkoutState.quantity) || 1) : 1,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
