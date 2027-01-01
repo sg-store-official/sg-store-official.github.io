@@ -535,7 +535,7 @@ function tick(now){
 
     if(target&&state==='play'){
       var dist=Math.hypot(target[2]-P.x,target[3]-P.z);
-      if(dist<26){
+      if(dist<40){
         if(leg==='pickup'){
           setTarget(order.drop,'drop');
           toast('استلمت الأوردر ✅ — دلوقتي وصّله');
