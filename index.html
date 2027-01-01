@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.30" />
+  <meta name="sg-build" content="2027-01-01.31" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2922,7 +2922,59 @@
     // كل الإرسال بيعدي على وركر Cloudflare — مفيش توكنات في الصفحة خلاص.
     const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
 
-    // ===== عرض اليوم: بيجي من الووركرsgDeal = null;
+
+    // ===== الأسعار بقت من الووركر: بنقرا /catalog قبل أول رسم، وملف assets/sg-data.js يفضل احتياطي =====
+    // بناخد سعر الباقة بس لو الووركر رجّع id معروف وسعر رقمي أكبر من صفر — أي حاجة تانية بنسيبها زي ما هي.
+    function sgCatalogArray(j) {
+      if (!j || j.ok === false) return [];
+      var raw = j.packages || j.items || j.catalog || j.list;
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw;
+      if (typeof raw === 'object') {
+        return Object.keys(raw).map(function (k) {
+          var v = raw[k];
+          if (!v || typeof v !== 'object') return null;
+          if (v.id == null) v.id = k;
+          return v;
+        }).filter(Boolean);
+      }
+      return [];
+    }
+    function sgCatalogApply(j) {
+      var arr = sgCatalogArray(j);
+      if (!arr.length) return 0;
+      var map = {};
+      arr.forEach(function (p) {
+        if (!p || p.id == null) return;
+        var pr = Number(p.price);
+        if (isFinite(pr) && pr > 0) map[String(p.id)] = Math.round(pr);
+      });
+      if (!Object.keys(map).length) return 0;
+      var changed = 0;
+      [PUBG_UC_PACKAGES, FREE_FIRE_PACKAGES, FIFA_FC_PACKAGES, PES_COIN_PACKAGES, GROWTH_PACKAGES].forEach(function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach(function (p) {
+          if (!p || p.id == null) return;
+          var np = map[String(p.id)];
+          if (np && Number(p.price) !== np) { p.price = np; changed++; }
+        });
+      });
+      return changed;
+    }
+    (function () {
+      if (typeof fetch !== 'function') return;
+      fetch(SG_BOT_API + '/catalog', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var n = sgCatalogApply(j);
+          if (!n) return;
+          try { if (typeof sgCurrentGame !== 'undefined' && sgCurrentGame) sgRenderTab(); } catch (e) {}
+          try { sgDealApply(); } catch (e) {}
+        })
+        .catch(function () {});
+    })();
+    // ===== عرض اليوم: بيجي من الووركر، باقة واحدة بس في اليوم =====
+    var sgDeal = null;
 
     // بوت التقييمات (منفصل عن بوت الأوردر)
     const SG_REVIEWS_TG = { enabled: true, kind: 'review' };

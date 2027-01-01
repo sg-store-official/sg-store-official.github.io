@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2027-01-01.30" />
+  <meta name="sg-build" content="2027-01-01.31" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -452,6 +452,7 @@
   }
 
   function renderGame(key) {
+    window.__sgGameKey = key;
     var g = GAMES.filter(function (x) { return x.key === key; })[0];
     if (!g) return;
     var list = pkgs(key);
@@ -504,6 +505,58 @@
   }
 
   var sgDeal = null;
+
+  // Prices come from the Worker's /catalog, with assets/sg-data.js as the fallback.
+  // A package's price is replaced only when the catalog returns a known id with a positive number.
+  function catalogArray(j) {
+    if (!j || j.ok === false) return [];
+    var raw = j.packages || j.items || j.catalog || j.list;
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    if (typeof raw === 'object') {
+      return Object.keys(raw).map(function (k) {
+        var v = raw[k];
+        if (!v || typeof v !== 'object') return null;
+        if (v.id == null) v.id = k;
+        return v;
+      }).filter(Boolean);
+    }
+    return [];
+  }
+  function catalogApply(j) {
+    var arr = catalogArray(j);
+    if (!arr.length) return 0;
+    var map = {};
+    arr.forEach(function (p) {
+      if (!p || p.id == null) return;
+      var pr = Number(p.price);
+      if (isFinite(pr) && pr > 0) map[String(p.id)] = Math.round(pr);
+    });
+    if (!Object.keys(map).length) return 0;
+    var changed = 0;
+    Object.keys(window.SG_PKGS || {}).forEach(function (k) {
+      var list = window.SG_PKGS[k];
+      if (!Array.isArray(list)) return;
+      list.forEach(function (p) {
+        if (!p || p.id == null) return;
+        var np = map[String(p.id)];
+        if (np && Number(p.price) !== np) { p.price = np; changed++; }
+      });
+    });
+    return changed;
+  }
+  function catalogLoad() {
+    if (typeof fetch !== 'function') return;
+    fetch(API + '/catalog', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var n = catalogApply(j);
+        if (!n) return;
+        try { if (window.__sgGameKey) renderGame(window.__sgGameKey); } catch (e) {}
+        try { dealApply(); } catch (e) {}
+      })
+      .catch(function () {});
+  }
   function dealApply() {
     if (!sgDeal) return;
     var panel = document.getElementById('gamePanel');
@@ -884,6 +937,7 @@
     if (chip) chip.style.display = 'none';
   }
   renderGame('pubg');
+  catalogLoad();
   dealLoad();
   (function () {
     var panel = document.getElementById('gamePanel');
