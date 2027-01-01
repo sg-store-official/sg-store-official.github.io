@@ -183,7 +183,19 @@
       <button type="button" data-tab="all" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">الكل <span class="opacity-70"></span></button>
       <button type="button" data-tab="pending" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">مستني <span class="opacity-70"></span></button>
       <button type="button" data-tab="done" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">تم الشحن <span class="opacity-70"></span></button>
+      <button type="button" data-tab="prices" class="sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer">الأسعار</button>
     </div>
+
+    <!-- الأسعار: كل باقة بسعر البيع وسعر النقاط، وحفظ واحد -->
+    <section id="pricesPanel" hidden class="space-y-3">
+      <div class="rounded-2xl border border-slate-800 bg-slateDark p-3 space-y-1">
+        <p class="text-sm font-black text-white">أسعار الباقات</p>
+        <p class="text-[11px] font-bold text-slate-400 leading-relaxed">عدّل الرقم اللي عايزه واضغط حفظ. السعر ده هو اللي بيظهر على الموقع وعلى السيرفر — من غير ما حد يعمل أي حاجة تانية.</p>
+      </div>
+      <div id="pricesRows" class="space-y-3"></div>
+      <p id="pricesMsg" class="hidden text-[11px] font-black leading-relaxed"></p>
+      <button type="button" id="pricesSave" class="w-full rounded-xl bg-electric text-obsidian font-black text-sm px-4 py-3 cursor-pointer">حفظ الأسعار</button>
+    </section>
 
     <input id="proofFile" type="file" accept="image/*" class="hidden" />
 
@@ -258,6 +270,7 @@
 
       let orders = [];
       let tab = 'all';
+      const pricesPanel = document.getElementById('pricesPanel');
       let source = 'wa';
       let flashLink = '';
 
@@ -364,7 +377,10 @@
       function paintTabs() {
         const counts = { all: orders.length, pending: 0, done: 0 };
         orders.forEach(function (o) { if (o.status === 'done') counts.done++; else counts.pending++; });
-        tabs.forEach(function (b) {
+        const pricesSaveBtn = document.getElementById('pricesSave');
+      if (pricesSaveBtn) pricesSaveBtn.addEventListener('click', savePrices);
+
+      tabs.forEach(function (b) {
           const t = b.getAttribute('data-tab');
           const active = t === tab;
           b.className = 'sg-tab flex-1 rounded-xl px-3 py-2.5 text-xs font-black transition cursor-pointer ' +
@@ -376,7 +392,174 @@
         totalEl.textContent = counts.all;
       }
 
+      // ===== الأسعار =====
+      let pricesRowsData = null;      // [{id, game, title, price, pts}]
+      let pricesLoaded = false;
+      const GAME_NAMES = { pubg: 'ببجي موبايل', freefire: 'فري فاير', fifa: 'فيفا FC', pes: 'بيس كوينز', growth: 'حزم الازدهار' };
+
+      function pricesArray(j) {
+        if (!j || j.ok === false) return [];
+        var raw = j.packages || j.items || j.catalog || j.list;
+        if (!raw) return [];
+        if (Array.isArray(raw)) return raw;
+        if (typeof raw === 'object') {
+          return Object.keys(raw).map(function (k) {
+            var v = raw[k];
+            if (!v || typeof v !== 'object') return null;
+            if (v.id == null) v.id = k;
+            return v;
+          }).filter(Boolean);
+        }
+        return [];
+      }
+      function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+
+      function loadPrices(force) {
+        if (pricesLoaded && !force) return;
+        const box = document.getElementById('pricesRows');
+        const msg = document.getElementById('pricesMsg');
+        if (msg) msg.classList.add('hidden');
+        if (box) box.innerHTML = '<p class="text-xs font-black text-slate-400 p-3">بنجيب الأسعار من السيرفر...</p>';
+        fetch(API + '/catalog', { credentials: 'include', cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            const arr = pricesArray(j);
+            if (!arr.length) throw new Error('empty');
+            pricesRowsData = arr.map(function (p) {
+              return {
+                id: String(p.id),
+                game: String(p.game_key || p.game || p.group || ''),
+                title: String(p.title || p.name || p.id),
+                price: num(p.price),
+                pts: num(p.pts_price)
+              };
+            });
+            pricesLoaded = true;
+            paintPrices(false);
+          })
+          .catch(function () { loadFallbackPrices(); });
+      }
+
+      // لو السيرفر مش رادّ: بنعرض أسعار ملف الموقع، ومن غير ما ندّعي إنها من السيرفر
+      function loadFallbackPrices() {
+        const box = document.getElementById('pricesRows');
+        if (box) box.innerHTML = '<p class="text-xs font-black text-amber-300 p-3">السيرفر مش رادّ — دي أسعار ملف الموقع، والحفظ مش هيشتغل غير لما السيرفر يرجع.</p>';
+        if (window.SG_PKGS) { paintFromFile(); return; }
+        const sc = document.createElement('script');
+        sc.src = '../assets/sg-data.js';
+        sc.onload = function () { paintFromFile(); };
+        sc.onerror = function () { if (box) box.innerHTML = '<p class="text-xs font-black text-rose-300 p-3">مش قادرين نجيب الأسعار دلوقتي.</p>'; };
+        document.head.appendChild(sc);
+      }
+      function paintFromFile() {
+        const rows = [];
+        Object.keys(window.SG_PKGS || {}).forEach(function (k) {
+          (window.SG_PKGS[k] || []).forEach(function (p) {
+            if (!p || p.id == null) return;
+            rows.push({ id: String(p.id), game: k, title: String(p.base != null ? (p.base + ' ' + (k === 'pubg' ? 'UC' : '')) : (p.title || p.id)), price: num(p.price), pts: null });
+          });
+        });
+        pricesRowsData = rows;
+        pricesLoaded = false;
+        paintPrices(true);
+      }
+
+      function paintPrices(fromFile) {
+        const box = document.getElementById('pricesRows');
+        if (!box) return;
+        const groups = {};
+        (pricesRowsData || []).forEach(function (r) {
+          const g = r.game || 'other';
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(r);
+        });
+        let html = '';
+        Object.keys(groups).forEach(function (g) {
+          html += '<div class="rounded-2xl border border-slate-800 bg-slateDark p-3 space-y-2">'
+            + '<p class="text-xs font-black text-electric">' + esc(GAME_NAMES[g] || g) + '</p>'
+            + '<div class="flex items-center gap-2 text-[10px] font-black text-slate-500 px-1"><span class="flex-1">الباقة</span><span class="w-[74px] text-center">سعر البيع</span><span class="w-[74px] text-center">سعر النقاط</span></div>';
+          groups[g].forEach(function (r) {
+            html += '<div class="flex items-center gap-2" data-row="' + esc(r.id) + '">'
+              + '<span class="flex-1 text-xs font-black text-white truncate">' + esc(r.title) + '</span>'
+              + '<input type="number" inputmode="numeric" min="0" step="1" data-f="price" value="' + (r.price == null ? '' : r.price) + '" class="w-[74px] rounded-lg bg-obsidian border border-slate-700 text-white text-center text-xs font-black px-2 py-2 num-tabular" />'
+              + '<input type="number" inputmode="numeric" min="0" step="1" data-f="pts" value="' + (r.pts == null ? '' : r.pts) + '" class="w-[74px] rounded-lg bg-obsidian border border-slate-700 text-white text-center text-xs font-black px-2 py-2 num-tabular" />'
+              + '</div>';
+          });
+          html += '</div>';
+        });
+        box.innerHTML = html || '<p class="text-xs font-black text-slate-400 p-3">مفيش باقات.</p>';
+        const save = document.getElementById('pricesSave');
+        if (save) save.disabled = fromFile;
+      }
+
+      function savePrices() {
+        const box = document.getElementById('pricesRows');
+        const msg = document.getElementById('pricesMsg');
+        const btn = document.getElementById('pricesSave');
+        if (!box || !pricesRowsData) return;
+        const changed = [];
+        Array.prototype.slice.call(box.querySelectorAll('[data-row]')).forEach(function (row) {
+          const id = row.getAttribute('data-row');
+          const base = pricesRowsData.filter(function (r) { return r.id === id; })[0] || {};
+          const pIn = row.querySelector('[data-f=price]');
+          const tIn = row.querySelector('[data-f=pts]');
+          const pv = pIn ? num(pIn.value) : null;
+          const tv = tIn ? num(tIn.value) : null;
+          if (pv != null && pv !== base.price) changed.push({ id: id, price: pv });
+          if (tv != null && tv !== base.pts) changed.push({ id: id, pts_price: tv });
+        });
+        if (!changed.length) { showPricesMsg('مفيش أي رقم اتغير.', 'amber'); return; }
+        if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ...'; }
+        fetch(API + '/admin/prices', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prices: changed })
+        })
+          .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+          .then(function (res) {
+            const j = res.body || {};
+            const rej = j.rejected || j.errors || [];
+            if (j.ok === false && !rej.length) throw new Error(j.error || ('HTTP ' + res.status));
+            const savedN = (typeof j.saved === 'number') ? j.saved : (changed.length - rej.length);
+            let text = 'اتحفظ ' + savedN + ' سعر.';
+            if (rej.length) {
+              text += ' اترفض ' + rej.length + ': ' + rej.map(function (x) {
+                const id = x.id || x.pkgId || x.key || '؟';
+                const why = x.reason || x.error || x.message || 'مرفوض';
+                return id + ' (' + why + ')';
+              }).join('، ');
+            }
+            showPricesMsg(text, rej.length ? 'amber' : 'ok');
+            pricesLoaded = false;
+            loadPrices(true);
+          })
+          .catch(function (e) {
+            showPricesMsg('مش قادرين نحفظ دلوقتي: ' + (e && e.message ? e.message : 'خطأ') , 'fail');
+          })
+          .then(function () {
+            if (btn) { btn.disabled = false; btn.textContent = 'حفظ الأسعار'; }
+          });
+      }
+
+      function showPricesMsg(text, kind) {
+        const msg = document.getElementById('pricesMsg');
+        if (!msg) return;
+        msg.textContent = text;
+        msg.className = 'text-[11px] font-black leading-relaxed ' + (kind === 'ok' ? 'text-emerald-300' : kind === 'fail' ? 'text-rose-300' : 'text-amber-300');
+      }
+
       function render() {
+        if (tab === 'prices') {
+          if (pricesPanel) pricesPanel.hidden = false;
+          listEl.hidden = true;
+          if (emptyEl) emptyEl.hidden = true;
+          if (errorEl) errorEl.hidden = true;
+          loadPrices();
+          return;
+        }
+        if (pricesPanel) pricesPanel.hidden = true;
+        listEl.hidden = false;
         paintTabs();
         const list = orders.filter(function (o) {
           if (tab === 'all') return true;

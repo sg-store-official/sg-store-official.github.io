@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.31" />
+  <meta name="sg-build" content="2027-01-01.32" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4360,8 +4360,11 @@
       const priceEl = document.getElementById('modalTotalPrice');
       const barEl = document.getElementById('sgBarTotal');
       const setLabel = function (t) { if (lbl) lbl.textContent = t; if (barLbl) barLbl.textContent = t; };
-      const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
       const base = SG_CURRENT_PKG && SG_CURRENT_PKG.base;
+      const info0 = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
+      // سعر الووركر هو اللي بيتدفع فعلاً — لو اختلف عن اللي في الصفحة، النافذة تعرض سعره هو
+      if (info0 && info0.list > 0 && Number(item.unitPrice) !== info0.list) item.unitPrice = info0.list;
+      const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
       const isPubg = SG_CURRENT_PKG && SG_CURRENT_PKG.g === 'pubg';
 
       // باقة تحت الحد: مفيش نقاط خالص
@@ -4371,7 +4374,7 @@
         if (barEl) barEl.textContent = plain;
         return;
       }
-      const info = isPubg && SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
+      const info = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
       const ptsPrice = info && info.price ? info.price : null;
       const bal = sgPts.balance;
       if (ptsPrice && bal !== null && bal >= 100) {
@@ -4413,7 +4416,7 @@
       fetch(SG_BOT_API + '/price?pkgId=' + encodeURIComponent(pkgId), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          sgPts.cache[pkgId] = { price: sgPtsPriceOf(j), min: sgPtsNum(j.pts_min_uc) };
+          sgPts.cache[pkgId] = { price: sgPtsPriceOf(j), min: sgPtsNum(j.pts_min_uc), list: sgPtsNum(j.price) };
           if (done) done();
         })
         .catch(function () { if (done) done(); });
