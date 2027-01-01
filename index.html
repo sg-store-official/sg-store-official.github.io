@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.29" />
+  <meta name="sg-build" content="2027-01-01.30" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4156,7 +4156,7 @@
 
       const bonus = sgBonusFor(pkg);
       const totalUc = pkg.base + bonus;
-      SG_CURRENT_PKG = { g: 'pubg', id: pkgId };
+      SG_CURRENT_PKG = { g: 'pubg', id: pkgId, base: pkg.base };
       checkoutState.mode = 'buy';
       checkoutState.paymentMethod = 'vodafone';
       checkoutState.item = {
@@ -4300,6 +4300,73 @@
       }
     })();
 
+    function sgPtsPaint() {
+      const item = checkoutState.item;
+      if (!item || checkoutState.mode === 'sell') return;
+      const lbl = document.getElementById('modalTotalLabel');
+      const barLbl = document.getElementById('sgBarLabel');
+      const priceEl = document.getElementById('modalTotalPrice');
+      const barEl = document.getElementById('sgBarTotal');
+      const setLabel = function (t) { if (lbl) lbl.textContent = t; if (barLbl) barLbl.textContent = t; };
+      const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
+      const base = SG_CURRENT_PKG && SG_CURRENT_PKG.base;
+      const isPubg = SG_CURRENT_PKG && SG_CURRENT_PKG.g === 'pubg';
+
+      // باقة تحت الحد: مفيش نقاط خالص
+      if (isPubg && typeof base === 'number' && base < 325) {
+        setLabel('الإجمالي');
+        if (priceEl) priceEl.textContent = plain;
+        if (barEl) barEl.textContent = plain;
+        return;
+      }
+      const info = isPubg && SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
+      const ptsPrice = info && info.price ? info.price : null;
+      const bal = sgPts.balance;
+      if (ptsPrice && bal !== null && bal >= 100) {
+        setLabel('الإجمالي بعد نقاطك');
+        if (priceEl) priceEl.textContent = ptsPrice + ' ' + item.unitSuffix;
+        if (barEl) barEl.textContent = ptsPrice + ' ' + item.unitSuffix;
+      } else {
+        setLabel(isPubg && ptsPrice ? 'الإجمالي (أو ادفع بنقاطك)' : 'الإجمالي');
+        if (priceEl) priceEl.textContent = plain;
+        if (barEl) barEl.textContent = plain;
+      }
+    }
+
+    // ===== سعر النقاط لكل باقة — بيجي من الووركر (/price) مش من خصم ثابت =====
+    // لو الووركر مرجّعش سعر نقاط للباقة دي، مفيش أي كلام عن النقاط في النافذة.
+    var sgPts = { balance: null, cache: {} };
+    function sgPtsNum(v) {
+      var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, '');
+      if (s === '' || s === '-' || s === '.' || s === '-.') return null;
+      var n = Number(s);
+      return isFinite(n) ? n : null;
+    }
+    function sgPtsPriceOf(j) {
+      if (!j || j.ok === false) return null;
+      var p = sgPtsNum(j.pts_price);
+      if (p === null) p = sgPtsNum(j.points_price);
+      if (p === null) p = sgPtsNum(j.price_pts);
+      if (p === null) {
+        // الشكل القديم: خصم ثابت على السعر — بنستخدمه لحد ما سعر النقاط الثابت ينزل
+        var d = sgPtsNum(j.pts_discount), pr = sgPtsNum(j.price);
+        if (d !== null && d > 0 && pr !== null) p = pr - d;
+      }
+      return (p !== null && p > 0) ? p : null;
+    }
+    function sgPtsLoad(pkgId, done) {
+      if (!pkgId || typeof fetch !== 'function') { if (done) done(); return; }
+      if (sgPts.cache[pkgId] !== undefined) { if (done) done(); return; }
+      sgPts.cache[pkgId] = null;
+      fetch(SG_BOT_API + '/price?pkgId=' + encodeURIComponent(pkgId), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          sgPts.cache[pkgId] = { price: sgPtsPriceOf(j), min: sgPtsNum(j.pts_min_uc) };
+          if (done) done();
+        })
+        .catch(function () { if (done) done(); });
+    }
+
     // ===== نقاط العميل في الهيدر — من نفس /account/me اللي صفحة «حسابي» بتقراه =====
     (function () {
       var chip = document.getElementById('sgPtsChip');
@@ -4310,6 +4377,7 @@
         .then(function (j) {
           if (!j || j.ok !== true) return;      // مش مسجل دخول (401) — الشيب بيفضل مخفي، ولا رسالة خطأ
           var n = Number(j.points);
+          sgPts.balance = isFinite(n) ? Math.round(n) : null;
           if (!isFinite(n) || n <= 0) return;   // صفر = مش بنوري رقم، سايبين لينك «حسابي» بس
           num.textContent = String(Math.round(n));
           chip.classList.remove('hidden');
@@ -4356,6 +4424,9 @@
       sgIdLiveInit();
 
       updateModalContent();
+      if (SG_CURRENT_PKG && SG_CURRENT_PKG.id) {
+        sgPtsLoad(SG_CURRENT_PKG.id, function () { try { sgPtsPaint(); } catch (e) {} });
+      }
       if (backdrop) {
         backdrop.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -4427,6 +4498,10 @@
       document.getElementById('modalTotalPrice').textContent = displayTotal;
       const sgBarTotal = document.getElementById('sgBarTotal');
       if (sgBarTotal) sgBarTotal.textContent = displayTotal;
+
+      // النقاط: سعر الباقة بالنقاط بيجي من الووركر. مفيش خصم ثابت ومفيش كلام عن نقاط
+      // على باقة ملهاش سعر نقاط (تحت ٣٢٥ شدة).
+      try { sgPtsPaint(); } catch (e) {}
 
       const qtyRow = document.getElementById('modalQuantityRow');
       const qtyLabel = document.getElementById('modalQuantityLabel');
