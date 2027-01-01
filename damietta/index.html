@@ -65,6 +65,28 @@
   .stat .v{font-size:20px;font-weight:700}
   #newBest{color:var(--gold);font-weight:700;font-size:14px}
   #newBest.hidden{display:none}
+  #rotate{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;background:#0A1220;z-index:60;text-align:center;padding:24px}
+  #rotate .ph{width:56px;height:86px;border:3px solid var(--cyan);border-radius:12px;
+    transform:rotate(90deg);box-shadow:0 0 26px rgba(0,212,255,.35)}
+  #rotate .t1{font-size:17px;font-weight:800}
+  #rotate .t2{font-size:13px;color:var(--mut)}
+  @media (orientation:portrait) and (max-width:820px){
+    #rotate{display:flex}
+    #c,#top,#target,#toast,#fps,#stick,#start,#over{display:none !important}
+  }
+  @media (orientation:landscape){
+    #top{padding:calc(6px + env(safe-area-inset-top)) 10px 0}
+    .box{padding:4px 10px;border-radius:12px}
+    .val{font-size:17px}
+    #target{bottom:calc(8px + env(safe-area-inset-bottom))}
+    #tName{font-size:13px;padding:4px 10px}
+    h1{font-size:26px}
+    .sub,.how{max-width:420px}
+    .how{font-size:12px;padding:8px 12px;line-height:1.7}
+    .btn{padding:12px 30px;font-size:16px}
+    .big{font-size:44px}
+  }
   #stick{position:absolute;width:132px;height:132px;border-radius:50%;
     border:2px solid rgba(0,212,255,.35);background:rgba(0,212,255,.07);display:none;pointer-events:none;
     transform:translate(-50%,-50%)}
@@ -91,6 +113,12 @@
 </div>
 
 <div id="stick"><div id="knob"></div></div>
+
+<div id="rotate">
+  <div class="ph"></div>
+  <div class="t1">لف الموبايل بالعرض</div>
+  <div class="t2">اللعبة معمولة للشاشة العريضة</div>
+</div>
 
 <div id="start" class="ov">
   <div class="brand">SG STORE</div>
@@ -129,7 +157,7 @@ renderer.setClearColor(0x0a1220,1);
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0b1526);
 scene.fog=new THREE.Fog(0x0b1526,220,760);
-var camera=new THREE.PerspectiveCamera(55,1,0.4,1200);
+var camera=new THREE.PerspectiveCamera(58,1,0.4,1200);
 
 scene.add(new THREE.HemisphereLight(0xb0dbff,0x33404e,1.6));
 var sun=new THREE.DirectionalLight(0xfff2e0,1.15); sun.position.set(90,160,60); scene.add(sun);
@@ -406,6 +434,19 @@ function readKeys(){
   else if(keyMode){input.steer=0;input.throttle=0;}
 }
 
+function isPortrait(){return innerHeight>innerWidth&&innerWidth<820;}
+function tryLandscape(){
+  try{
+    var el=document.documentElement;
+    var go=function(){
+      if(screen.orientation&&screen.orientation.lock){
+        screen.orientation.lock('landscape').catch(function(){});
+      }
+    };
+    if(el.requestFullscreen){ el.requestFullscreen().then(go).catch(function(){}); }
+    else go();
+  }catch(e){}
+}
 function resize(){
   var w=innerWidth,h=innerHeight;
   renderer.setSize(w,h,false);
@@ -415,6 +456,7 @@ addEventListener('resize',resize); resize();
 
 /* ---------- flow ---------- */
 function startGame(){
+  tryLandscape();
   state='play';
   document.getElementById('start').classList.add('hidden');
   document.getElementById('over').classList.add('hidden');
@@ -428,7 +470,7 @@ function startGame(){
       if(d<bestd){bestd=d;P.x=r[j];P.z=r[j+1];}
     }
   }
-  camPos.set(P.x-Math.sin(P.h)*30,42,P.z-Math.cos(P.h)*30);
+  camPos.set(P.x-Math.sin(P.h)*33,47,P.z-Math.cos(P.h)*33);
   newOrder();
   last=performance.now();
 }
@@ -457,7 +499,7 @@ function tick(now){
   var dt=Math.min(0.05,(now-last)/1000); last=now;
   if(showFps){frames++; if(now-fpsT>500){document.getElementById('fps').textContent=Math.round(frames*1000/(now-fpsT))+' fps';frames=0;fpsT=now;}}
 
-  if(state==='play'){
+  if(state==='play'&&!isPortrait()){
     readKeys();
     var steer=input.steer, thr=input.throttle;
     var road=onRoad(P.x,P.z);
@@ -506,10 +548,10 @@ function tick(now){
   bike.rotation.y=P.h;
   var fx=Math.sin(P.h), fz=Math.cos(P.h);
   if(state==='play'){
-    tmpV.set(P.x-fx*30,42,P.z-fz*30);
+    tmpV.set(P.x-fx*33,47,P.z-fz*33);
     camPos.lerp(tmpV,1-Math.exp(-7*dt));
     camera.position.copy(camPos);
-    camera.lookAt(P.x+fx*14,0,P.z+fz*14);
+    camera.lookAt(P.x+fx*17,0,P.z+fz*17);
   } else {
     camPos.lerp(tmpV.set(W*0.5,130,H*1.02),1-Math.exp(-3*dt));
     camera.position.copy(camPos);
