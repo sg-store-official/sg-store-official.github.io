@@ -159,8 +159,8 @@ scene.background=new THREE.Color(0x0b1526);
 scene.fog=new THREE.Fog(0x0b1526,220,760);
 var camera=new THREE.PerspectiveCamera(58,1,0.4,1200);
 
-scene.add(new THREE.HemisphereLight(0xb0dbff,0x33404e,1.6));
-var sun=new THREE.DirectionalLight(0xfff2e0,1.15); sun.position.set(90,160,60); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xb0dbff,0x33404e,1.15));
+var sun=new THREE.DirectionalLight(0xfff2e0,0.85); sun.position.set(90,160,60); scene.add(sun);
 var fill=new THREE.DirectionalLight(0x2F7BFF,0.35); fill.position.set(-80,60,-90); scene.add(fill);
 
 /* ---------- ground ---------- */
@@ -171,7 +171,7 @@ ground.rotation.x=-Math.PI/2; ground.position.set(W/2,0,H/2); scene.add(ground);
 /* ---------- roads ---------- */
 (function(){
   var RW=[16,14,12,10,8,7,6];
-  var cols=[0x7c8998,0x72808f,0x697684,0x616d7b,0x586371,0x525c69,0x4d5763];
+  var cols=[0x9aa7b6,0x8e9baa,0x83909e,0x798593,0x707c89,0x697481,0x636d79];
   var pos=[],col=[],idx=[],v=0;
   for(var i=0;i<M.roads.length;i++){
     var r=M.roads[i], k=r[0], w=RW[k]/2;
@@ -180,7 +180,7 @@ ground.rotation.x=-Math.PI/2; ground.position.set(W/2,0,H/2); scene.add(ground);
       var x1=r[j],y1=r[j+1],x2=r[j+2],y2=r[j+3];
       var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy); if(L<0.01) continue;
       var nx=-dy/L*w, ny=dx/L*w;
-      pos.push(x1+nx,0.06,y1+ny, x1-nx,0.06,y1-ny, x2+nx,0.06,y2+ny, x2-nx,0.06,y2-ny);
+      pos.push(x1+nx,0.12,y1+ny, x1-nx,0.12,y1-ny, x2+nx,0.12,y2+ny, x2-nx,0.12,y2-ny);
       for(var q=0;q<4;q++) col.push(c.r,c.g,c.b);
       idx.push(v,v+1,v+2, v+1,v+3,v+2); v+=4;
     }
@@ -189,8 +189,8 @@ ground.rotation.x=-Math.PI/2; ground.position.set(W/2,0,H/2); scene.add(ground);
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   g.setIndex(idx); g.computeVertexNormals();
-  var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
-  m.frustumCulled=false; scene.add(m);
+  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true}));
+  m.frustumCulled=false; m.renderOrder=1; scene.add(m);
 })();
 
 /* ---------- buildings ---------- */
@@ -198,7 +198,7 @@ var bgrid={}, CELL=24;
 function bkey(cx,cz){return cx+'_'+cz;}
 (function(){
   var pos=[],col=[],idx=[],v=0;
-  var palette=[0x6d7683,0x616a77,0x79828f,0x5b6470,0x808996,0x666f7c,0x848d9a,0x545d69];
+  var palette=[0x565f6b,0x4c5560,0x616a76,0x47505b,0x6a7380,0x515a66,0x6e7784,0x424b56];
   for(var i=0;i<M.bld.length;i++){
     var b=M.bld[i], h=b[0], n=(b.length-1)/2;
     if(n<3) continue;
@@ -596,6 +596,7 @@ if(showFps) document.getElementById('fps').classList.add('on');
 requestAnimationFrame(function(t){last=t;tick(t);});
 
 /* read-only handle used to verify the build in a browser */
+window.SG_SCENE=scene;
 window.SGGAME={
   state:function(){return {state:state,score:score,deliveries:deliveries,time:timeLeft,
     x:P.x,z:P.z,h:P.h,speed:P.speed,
