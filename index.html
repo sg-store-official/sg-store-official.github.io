@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.37" />
+  <meta name="sg-build" content="2027-01-01.38" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2956,9 +2956,16 @@
       });
       return changed;
     }
+    // علامة الزيارة الشخصية: ?me=1 مرة واحدة بتتخزن في المتصفح، وبعدها كل نداء للكتالوج بيبعتها
+    function sgMeParam() {
+      try {
+        if (/(?:^|[?&])me=1(?:&|$)/.test(location.search)) localStorage.setItem('sg_me', '1');
+        return localStorage.getItem('sg_me') === '1' ? '?me=1' : '';
+      } catch (e) { return ''; }
+    }
     (function () {
       if (typeof fetch !== 'function') return;
-      fetch(SG_BOT_API + '/catalog', { cache: 'no-store' })
+      fetch(SG_BOT_API + '/catalog' + sgMeParam(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var n = sgCatalogApply(j);

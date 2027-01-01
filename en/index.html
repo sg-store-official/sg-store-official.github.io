@@ -6,7 +6,7 @@
   <title>SG STORE — Game top-ups by Player ID in Egypt, from 25 EGP</title>
   <meta name="description" content="Top up PUBG UC, Free Fire diamonds, FIFA points and PES coins by Player ID in Egypt, from 25 EGP. Pay by Vodafone Cash or InstaPay, upload your transfer screenshot with the order, and delivery starts within 5 to 10 minutes of us confirming it." />
   <meta name="theme-color" content="#0A1220" />
-  <meta name="sg-build" content="2027-01-01.37" />
+  <meta name="sg-build" content="2027-01-01.38" />
   <link rel="canonical" href="https://sg-store-official.github.io/en/" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
@@ -608,9 +608,17 @@
     }
   }
 
+  // Marks a personal visit: ?me=1 once, stored in the browser, sent on every catalog call after that
+  function meParam() {
+    try {
+      if (/(?:^|[?&])me=1(?:&|$)/.test(location.search)) localStorage.setItem('sg_me', '1');
+      return localStorage.getItem('sg_me') === '1' ? '?me=1' : '';
+    } catch (e) { return ''; }
+  }
+
   function catalogLoad() {
     if (typeof fetch !== 'function') return;
-    fetch(API + '/catalog', { cache: 'no-store' })
+    fetch(API + '/catalog' + meParam(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var n = catalogApply(j);
