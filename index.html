@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.43" />
+  <meta name="sg-build" content="2027-01-01.44" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5247,7 +5247,10 @@
         if (wantedTab && wantedTab !== 'pubg') switchTab(wantedTab, true);
         // لينكات قديمة على تاب الشعبية (#popularity أو ?tab=popularity) تفتح التاب نفسه بحالته
         if (wantedTab === 'popularity') {
-          try { openGame('pubg'); sgTab = 'popularity'; sgRenderTab(); } catch (e) {}
+          var sgOpenPop = function () { try { sgTab = 'popularity'; sgRenderTab(); } catch (e) {} };
+          try { openGame('pubg'); sgOpenPop(); } catch (e) {}
+          setTimeout(sgOpenPop, 500);
+          setTimeout(sgOpenPop, 1200);
         }
       } catch (e) {}
       sgHandleOrderAgain();
