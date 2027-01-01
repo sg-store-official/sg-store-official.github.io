@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.39" />
+  <meta name="sg-build" content="2027-01-01.40" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4274,6 +4274,11 @@
     }
 
     function openPopularitySellModal(itemId, defaultPayoutType) {
+      // مقفولة مؤقتًا — أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
+      try { showToast('شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات لسه باينة بس الطلب مقفول دلوقتي.'); } catch (e) {}
+      try { sgTab = 'popularity'; } catch (e) {}
+      return;
+      // eslint-disable-next-line no-unreachable
       const allPop = [...POP_CASH_ITEMS, ...POP_JAHFALA_ITEMS, ...POP_UC_ITEMS];
       const found = allPop.find((x) => x.id === itemId);
       if (!found) return;
@@ -5533,7 +5538,9 @@
       + '</div>'
       + sub + (o.totalHtml || '')
       + '<div class="sg-pkg-price">' + sgU(sgEsc(o.price) + ' <small>' + sgEsc(o.priceUnit || 'ج.م') + '</small>') + '</div>'
-      + '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>'
+      + (o.closed
+        ? '<button type="button" class="sg-buy" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed;filter:grayscale(.4)">' + sgEsc(o.cta || 'مقفولة مؤقتًا') + '</button>'
+        : '<button type="button" class="sg-buy" onclick="' + sgEsc(o.onclick || (o.open + '(' + JSON.stringify(String(o.id)) + ')')) + '">' + sgEsc(o.cta || 'اطلب الآن') + '</button>')
       + '<button type="button" class="sg-ask" onclick="sgAskPkg(this)">اسأل عن الباقة</button>'
       + sgDescBlock(o.desc)
       + '</article>';
@@ -5575,6 +5582,10 @@
   }
 
   function sgPopularityGroups() {
+    // الشعبية والجحفلة مقفولة مؤقتًا: الباقات باينة زي ما هي، بس مفيش زرار طلب عليها
+    var closedBanner = '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
+      + '⏸️ شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات باينة تحت، والطلب هيرجع أول ما نستقبلها تاني.'
+      + '</div>';
     var group = function (title, list, payout) {
       return '<div class="sg-pkg-group">' + sgEsc(title) + '</div><div class="sg-pkg-grid">' + list.map(function (p) {
         var isUc = payout === 'uc';
@@ -5582,13 +5593,14 @@
           id: p.id, tag: sgCleanTag(p.badge),
           amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
           sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
-          cta: p.cta,
-          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
-          onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
+          cta: 'مقفولة مؤقتًا',
+          closed: true,
+          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.'
         });
       }).join('') + '</div>';
     };
-    return group('شعبية — استلام كاش', POP_CASH_ITEMS, 'cash')
+    return closedBanner
+      + group('شعبية — استلام كاش', POP_CASH_ITEMS, 'cash')
       + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash')
       + group('استلام شدات UC', POP_UC_ITEMS, 'uc');
   }

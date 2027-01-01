@@ -12,7 +12,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="sg-build" content="2027-01-01.39" />
+  <meta name="sg-build" content="2027-01-01.40" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1966,6 +1966,9 @@
 
       <!-- TAB 2: Popularity & Jahfala Buying -->
       <div id="tabPanel-popularity" class="hidden space-y-6">
+        <div class="rounded-2xl bg-amber-500/10 border border-amber-400/45 p-4 text-amber-300 text-xs sm:text-sm font-black leading-relaxed">
+          ⏸️ شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات باينة تحت، والطلب هيرجع أول ما نستقبلها تاني.
+        </div>
         <div class="rounded-3xl bg-gradient-to-l from-amber-500/15 via-slateDark to-cardDark border border-amber-400/35 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black">
@@ -3575,10 +3578,11 @@
               </div>
               <button
                 type="button"
-                onclick="openPopularitySellModal('${item.id}', 'cash')"
-                class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                disabled
+                aria-disabled="true"
+                class="px-4 py-2.5 rounded-2xl bg-slate-700 text-slate-300 font-black text-xs sm:text-sm cursor-not-allowed opacity-70"
               >
-                ${item.cta}
+                مقفولة مؤقتًا
               </button>
             </div>
           </article>
@@ -3608,10 +3612,11 @@
               </div>
               <button
                 type="button"
-                onclick="openPopularitySellModal('${item.id}', 'cash')"
-                class="px-4 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                disabled
+                aria-disabled="true"
+                class="px-4 py-2.5 rounded-2xl bg-slate-700 text-slate-300 font-black text-xs sm:text-sm cursor-not-allowed opacity-70"
               >
-                ${item.cta}
+                مقفولة مؤقتًا
               </button>
             </div>
           </article>
@@ -3643,10 +3648,11 @@
                 </div>
                 <button
                   type="button"
-                  onclick="openPopularitySellModal('${item.id}', 'uc')"
-                  class="px-4 py-2.5 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                  disabled
+                  aria-disabled="true"
+                  class="px-4 py-2.5 rounded-2xl bg-slate-700 text-slate-300 font-black text-xs sm:text-sm cursor-not-allowed opacity-70"
                 >
-                  ${item.cta}
+                  مقفولة مؤقتًا
                 </button>
               </div>
             </article>
@@ -4046,6 +4052,11 @@
     }
 
     function openPopularitySellModal(itemId, defaultPayoutType) {
+      // مقفولة مؤقتًا — أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
+      try { showToast('شراء الشعبية والجحفلة مقفول مؤقتًا — الباقات لسه باينة بس الطلب مقفول دلوقتي.'); } catch (e) {}
+      try { switchTab('popularity'); } catch (e) {}
+      return;
+
       const allPop = [...POP_CASH_ITEMS, ...POP_JAHFALA_ITEMS, ...POP_UC_ITEMS];
       const found = allPop.find((x) => x.id === itemId);
       if (!found) return;
