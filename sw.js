@@ -1,5 +1,6 @@
 /* SG STORE service worker: makes the shop installable and keeps the last copy
-   of the pages and icons so it opens even on a bad connection. */
+   of the pages and icons so it opens even on a bad connection.
+   + Web push: بيستقبل إشعارات المتجر من الووركر ويفتح الموقع لما حد يدوس عليها. */
 const CACHE = 'sg-store-v74';
 const BUILD = '2026-12-29.1';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
@@ -46,4 +47,35 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
   );
+});
+
+// ===== Web push: الإشعارات اللي بتيجي من الووركر =====
+self.addEventListener('push', function (event) {
+  var d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) {
+    try { d = { body: event.data ? event.data.text() : '' }; } catch (e2) { d = {}; }
+  }
+  var title = d.title || 'SG STORE';
+  var opts = {
+    body: d.body || '',
+    dir: 'rtl',
+    lang: 'ar',
+    icon: d.icon || 'https://sg-store-official.github.io/icons/apple-touch-icon-180.png',
+    badge: d.icon || 'https://sg-store-official.github.io/icons/apple-touch-icon-180.png',
+    tag: d.tag || 'sg-store',
+    renotify: true,
+    data: { url: d.url || 'https://sg-store-official.github.io/' }
+  };
+  event.waitUntil(self.registration.showNotification(title, opts));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var url = (event.notification.data && event.notification.data.url) || 'https://sg-store-official.github.io/';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      try { if (list[i].url === url || list[i].url.indexOf(url) === 0) return list[i].focus(); } catch (e) {}
+    }
+    if (self.clients.openWindow) return self.clients.openWindow(url);
+  }));
 });
