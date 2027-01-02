@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.61" />
+  <meta name="sg-build" content="2027-01-02.62" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5027,6 +5027,9 @@
         var el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', !!on);
       });
+      // .sg-pay معرّفة display:flex فبتتغلب على كلاس hidden — بنخفيها بالستايل المباشر
+      var payPanel = document.getElementById('sgPayPanel');
+      if (payPanel) payPanel.style.display = on ? 'none' : '';
       var note = document.getElementById('modalPaidNote');
       if (note) note.classList.toggle('hidden', !on);
       var shot = document.getElementById('modalReceiptInput');
