@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.65" />
+  <meta name="sg-build" content="2027-01-02.66" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -3028,23 +3028,44 @@
       });
       return changed;
     }
-    // ===== شغالة ولا مقفولة: الحالة بتيجي من الووركر (shopiyaOpen) في /catalog =====
-    // مفيش حالة = زي الأول مقفولة. أي قيمة غير 0/1/true/false بتتجاهل.
+    // ===== شغالة ولا مقفولة: الحالة بتيجي من الووركر في /catalog =====
+    // shopiyaOpen للشعبية، jahfalaOpen للجحفلة، fawriOpen للفوري (هيلي فوري).
+    // مفيش حالة = مقفولة. أي قيمة غير 0/1/true/false بتتجاهل.
     var sgShopiyaOpen = false;
-    function sgShopiyaFlagOf(j) {
+    var sgJahfalaOpen = false;
+    var sgFawriOpen = false;
+    var SG_FLAG_SHOPIYA = ['shopiyaOpen', 'shopiya_open', 'shopOpen'];
+    var SG_FLAG_JAHFALA = ['jahfalaOpen', 'jahfala_open', 'gahflaOpen', 'gahfla_open', 'jahfala'];
+    var SG_FLAG_FAWRI = ['fawriOpen', 'fawri_open', 'instantOpen', 'instant_open', 'fawri'];
+    function sgOpenFlagOf(j, keys) {
       if (!j || typeof j !== 'object') return null;
-      var v = j.shopiyaOpen;
-      if (v === undefined) v = j.shopiya_open;
-      if (v === undefined && j.settings && typeof j.settings === 'object') {
-        v = (j.settings.shopiyaOpen !== undefined) ? j.settings.shopiyaOpen : j.settings.shopiya_open;
-      }
+      var pick = function (src) {
+        if (!src || typeof src !== 'object') return undefined;
+        for (var i = 0; i < keys.length; i++) { if (src[keys[i]] !== undefined) return src[keys[i]]; }
+        return undefined;
+      };
+      var v = pick(j);
+      if (v === undefined) v = pick(j.settings);
       if (v === undefined || v === null) return null;
       if (typeof v === 'boolean') return v;
       if (typeof v === 'number') return v === 1 ? true : (v === 0 ? false : null);
-      var s = String(v).trim().toLowerCase();
-      if (s === '1' || s === 'true' || s === 'on' || s === 'open') return true;
-      if (s === '0' || s === 'false' || s === 'off' || s === 'closed') return false;
+      var str = String(v).trim().toLowerCase();
+      if (str === '1' || str === 'true' || str === 'on' || str === 'open') return true;
+      if (str === '0' || str === 'false' || str === 'off' || str === 'closed') return false;
       return null;
+    }
+    // كل باقة بتمشي على حالة منتجها: باقات الجحفلة (كاش أو UC) على الجحفلة، الهيلي الفوري على الفوري، والباقي شعبية
+    function sgPopItemOpen(itemId) {
+      var id = String(itemId || '');
+      if (id.indexOf('jahfala') >= 0 || id.indexOf('gahfla') >= 0) return !!sgJahfalaOpen;
+      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0) return !!sgFawriOpen;
+      return !!sgShopiyaOpen;
+    }
+    function sgPopClosedLabel(itemId) {
+      var id = String(itemId || '');
+      if (id.indexOf('jahfala') >= 0 || id.indexOf('gahfla') >= 0) return 'الجحفلة';
+      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0) return 'الفوري';
+      return 'شراء الشعبية';
     }
     // علامة الزيارة الشخصية: ?me=1 مرة واحدة بتتخزن في المتصفح، وبعدها كل نداء للكتالوج بيبعتها
     function sgMeParam() {
@@ -3059,9 +3080,13 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var n = sgCatalogApply(j);
-          var flag = sgShopiyaFlagOf(j);
-          var flagChanged = (flag !== null && flag !== sgShopiyaOpen);
-          if (flag !== null) sgShopiyaOpen = flag;
+          var fShop = sgOpenFlagOf(j, SG_FLAG_SHOPIYA);
+          var fJah = sgOpenFlagOf(j, SG_FLAG_JAHFALA);
+          var fFaw = sgOpenFlagOf(j, SG_FLAG_FAWRI);
+          var flagChanged = false;
+          if (fShop !== null && fShop !== sgShopiyaOpen) { sgShopiyaOpen = fShop; flagChanged = true; }
+          if (fJah !== null && fJah !== sgJahfalaOpen) { sgJahfalaOpen = fJah; flagChanged = true; }
+          if (fFaw !== null && fFaw !== sgFawriOpen) { sgFawriOpen = fFaw; flagChanged = true; }
           if (!n && !flagChanged) return;
           try { if (typeof sgCurrentGame !== 'undefined' && sgCurrentGame) sgRenderTab(); } catch (e) {}
           try { sgDealApply(); } catch (e) {}
@@ -4368,9 +4393,9 @@
     }
 
     function openPopularitySellModal(itemId, defaultPayoutType) {
-      // لو الشعبية مقفولة من لوحة المتجر: أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
-      if (!sgShopiyaOpen) {
-        try { showToast('شراء الشعبية والجحفلة — مفيش طلب 🔒'); } catch (e) {}
+      // لو المنتج مقفول من لوحة المتجر: أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
+      if (!sgPopItemOpen(itemId)) {
+        try { showToast(sgPopClosedLabel(itemId) + ' — مفيش طلب 🔒'); } catch (e) {}
         try { sgTab = 'popularity'; } catch (e) {}
         return;
       }
@@ -6150,29 +6175,36 @@
   }
 
   function sgPopularityGroups() {
-    // الحالة بتيجي من الووركر: 0 = مقفولة (الباقات باينة + «مفيش طلب»)، 1 = عادية بزرار طلب
-    var isOpen = !!sgShopiyaOpen;
-    var closedBanner = isOpen ? '' : '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
-      + '🔒 شراء الشعبية والجحفلة — مفيش طلب'
-      + '</div>';
-    var group = function (title, list, payout) {
-      return '<div class="sg-pkg-group">' + sgEsc(title) + '</div><div class="sg-pkg-grid">' + list.map(function (p) {
-        var isUc = payout === 'uc';
-        return sgPkgCard({
-          id: p.id, tag: sgCleanTag(p.badge),
-          amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
-          sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
-          cta: isOpen ? 'اطلب الآن' : 'مفيش طلب 🔒',
-          closed: !isOpen,
-          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
-          onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
-        });
-      }).join('') + '</div>';
+    // الحالة بتيجي من الووركر لكل منتج لوحده: 0 = مقفول (الباقات باينة + «مفيش طلب»)، 1 = عادي
+    var closedNote = function (label) {
+      return '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
+        + '🔒 ' + sgEsc(label) + ' — مفيش طلب'
+        + '</div>';
     };
-    return closedBanner
-      + group('شعبية — استلام كاش', POP_CASH_ITEMS, 'cash')
-      + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash')
-      + group('استلام شدات UC', POP_UC_ITEMS, 'uc');
+    var group = function (title, list, payout, closedLabel) {
+      var anyOpen = list.some(function (p) { return sgPopItemOpen(p.id); });
+      return '<div class="sg-pkg-group">' + sgEsc(title) + '</div>'
+        + (anyOpen ? '' : closedNote(closedLabel))
+        + '<div class="sg-pkg-grid">' + list.map(function (p) {
+          var open = sgPopItemOpen(p.id);
+          var isUc = payout === 'uc';
+          return sgPkgCard({
+            id: p.id, tag: sgCleanTag(p.badge),
+            amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
+            sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
+            cta: open ? 'اطلب الآن' : 'مفيش طلب 🔒',
+            closed: !open,
+            desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
+            onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
+          });
+        }).join('') + '</div>';
+    };
+    var popCash = POP_CASH_ITEMS.filter(function (p) { return p.id !== 'pop-heli-cash'; });
+    var fawriList = POP_CASH_ITEMS.filter(function (p) { return p.id === 'pop-heli-cash'; });
+    return group('شعبية — استلام كاش', popCash, 'cash', 'شراء الشعبية')
+      + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash', 'الجحفلة')
+      + group('الفوري', fawriList, 'cash', 'الفوري')
+      + group('استلام شدات UC', POP_UC_ITEMS, 'uc', 'شراء الشعبية والجحفلة');
   }
 
   function sgUcCards() {
