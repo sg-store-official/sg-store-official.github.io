@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.59" />
+  <meta name="sg-build" content="2027-01-02.60" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4904,9 +4904,12 @@
           const sgPayPanelVf = document.getElementById('sgPayPanel');
           if (sgPayPanelVf) sgPayPanelVf.classList.remove('hidden');
 
-          const rawUssd = `*9*7*${PAYMENT_NUMBER}*${totalAmount}#`;
+          let sgPayAmt = null;
+          try { sgPayAmt = sgPayAmountNow(); } catch (e) {}
+          if (sgPayAmt === null || !isFinite(sgPayAmt)) sgPayAmt = totalAmount;
+          const rawUssd = `*9*7*${PAYMENT_NUMBER}*${sgPayAmt}#`;
           ussdText.textContent = rawUssd;
-          ussdLink.href = `tel:*9*7*${PAYMENT_NUMBER}*${totalAmount}%23`;
+          ussdLink.href = `tel:*9*7*${PAYMENT_NUMBER}*${sgPayAmt}%23`;
         } else {
           ipBtn.className = 'py-3 px-3 rounded-2xl border-2 border-purple-500 bg-purple-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
           vfBtn.className = 'py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
@@ -4982,6 +4985,15 @@
       if (v === null || v === undefined || v === '') return null;
       var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
       return isFinite(n) ? n : null;
+    }
+
+    // المبلغ اللي العميل لازم يحوّله دلوقتي (بيعرضه كود فودافون السريع)
+    function sgPayAmountNow() {
+      if (sgCoupon && sgCoupon.valid) {
+        if (sgCoupon.paid) return 0;
+        if (sgCoupon.new_price != null) return sgCoupon.new_price;
+      }
+      return sgCouponBasePrice();
     }
 
     // السعر اللي بيتحسب عليه الكود دلوقتي: سعر الباقة × الكمية، أو سعر عرض اليوم، أو سعر النقاط
@@ -5065,6 +5077,16 @@
         if (sgCoupon.discount > 0 && sgCoupon.old_price != null) { oldEl.textContent = sgNum(sgCoupon.old_price) + ' ' + suffix; oldEl.classList.remove('hidden'); }
         else { oldEl.textContent = ''; oldEl.classList.add('hidden'); }
       }
+      // كود فودافون السريع لازم يقول المبلغ الجديد
+      try {
+        var amt = sgPayAmountNow();
+        if (amt !== null && isFinite(amt)) {
+          var uTxt = document.getElementById('modalUssdCodeText');
+          var uLnk = document.getElementById('modalUssdDialLink');
+          if (uTxt) uTxt.textContent = '*9*7*' + PAYMENT_NUMBER + '*' + amt + '#';
+          if (uLnk) uLnk.href = 'tel:*9*7*' + PAYMENT_NUMBER + '*' + amt + '%23';
+        }
+      } catch (e) {}
     }
 
     function sgCouponReset(clearInput) {
@@ -5125,10 +5147,10 @@
             sgCoupon.retryFor = price;
             if (input) input.value = sgCoupon.code;
             sgCouponPaidUI(sgCoupon.paid);
-            var label = sgCoupon.name ? (sgCoupon.code + ' — ' + sgCoupon.name) : sgCoupon.code;
-            if (sgCoupon.paid) sgCouponMsg('✅ ' + label + ' — الطلب مدفوع خلاص، مش محتاج تحويل ولا صورة.', 'ok');
-            else if (sgCoupon.discount > 0) sgCouponMsg('✅ ' + label + ' — خصم ' + sgNum(sgCoupon.discount) + ' ج', 'ok');
-            else sgCouponMsg('✅ ' + label + ' — الكود ساري.', 'ok');
+            var namePart = sgCoupon.name ? (' — ' + sgCoupon.name) : '';
+            if (sgCoupon.paid) sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + ' — مدفوع خلاص، مش محتاج تحويل ولا صورة.', 'ok');
+            else if (sgCoupon.discount > 0) sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + ' — خصم ' + sgNum(sgCoupon.discount) + ' ج', 'ok');
+            else sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + '.', 'ok');
             try { sgPtsPaint(); } catch (e) {}
           } else {
             var reason = String(j.reason || '');
