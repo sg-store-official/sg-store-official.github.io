@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.56" />
+  <meta name="sg-build" content="2027-01-02.57" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1606,6 +1606,14 @@
     #sgPtsNear .bar i{display:block;height:100%;background:linear-gradient(90deg,#00D4FF,#34D399);border-radius:99px}
     #sgPtsNear .m{display:flex;justify-content:space-between;font-size:10px;font-weight:900;color:#8FA6C4;margin-top:5px}
     #sgPtsNear .x{position:absolute;top:6px;inset-inline-start:8px;background:transparent;border:0;color:#94A3B8;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;font-family:inherit}
+    /* شارة متوسط وقت الشحن (من الووركر، من طلبات حقيقية) */
+    #sgShipStrip{display:flex;align-items:center;gap:9px;margin:10px 12px 0;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.32);border-radius:14px;padding:9px 12px;font-size:11px;font-weight:900;color:#BDEBFF;line-height:1.5}
+    #sgShipStrip.hidden{display:none}
+    #sgShipStrip .ic{width:26px;height:26px;border-radius:9px;background:rgba(0,212,255,.18);display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+    #sgShipStrip b{color:#EAF6FF}
+    /* ميعاد إرسال الشحن في نافذة الطلب */
+    .sg-sched-chip{font-size:11.5px;font-weight:900;padding:8px 12px;border-radius:12px;background:#101D2F;border:1px solid rgba(255,255,255,.10);color:#B9C9DE;cursor:pointer;font-family:inherit}
+    .sg-sched-chip.on{background:rgba(0,212,255,.16);border-color:rgba(0,212,255,.55);color:#EAF6FF}
     .sg-pkg-group{font-size:13px;font-weight:900;color:#fff;margin:16px 2px 7px;padding-right:9px;border-right:3px solid var(--sg-blue);scroll-margin-top:64px;line-height:1.3;}
 
     /* ---------- game tabs + duration filter ---------- */
@@ -1976,6 +1984,12 @@
       </div>
       <div class="sg-dots" id="heroDots"><span class="on"></span><span></span><span></span></div>
     </section>
+
+    <!-- متوسط وقت الشحن: بييجي من الووركر من طلبات حقيقية — مخفي لو مفيش عينة -->
+    <div id="sgShipStrip" class="hidden" aria-live="polite">
+      <span class="ic" aria-hidden="true">⏱</span>
+      <span class="tx">متوسط وقت الشحن <b id="sgShipAvg">—</b> — من آخر <b id="sgShipSample">—</b> طلب</span>
+    </div>
 
     <!-- ===== تتبع الطلب ===== -->
     <section class="sg-track" id="sgTrack" aria-label="تتبع طلبك">
@@ -2511,6 +2525,7 @@
         <div class="flex flex-wrap gap-2 text-xs font-black">
           <a href="/about.html" class="px-3 py-2 rounded-xl bg-electric/15 border border-electric/40 text-electric hover:bg-electric/25 transition">مين احنا — حكاية SG STORE</a>
           <a href="/warranty.html" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-200 hover:border-electric transition">الضمان والشروط</a>
+          <a href="/offers.html" class="px-3 py-2 rounded-xl bg-electric/15 border border-electric/40 text-electric hover:bg-electric/25 transition">العروض — عرض اليوم واللي فات</a>
         </div>
       </nav>
 
@@ -2641,6 +2656,21 @@
               +
             </button>
           </div>
+        </div>
+
+        <div id="modalScheduleRow" class="pt-3 border-t border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-black text-slate-200">ميعاد إرسال الشحن</span>
+            <span class="text-[10px] font-black text-slate-400">اختياري</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="sg-sched-chip on" data-sched="now" onclick="sgSchedulePick('now', this)">دلوقتي</button>
+            <button type="button" class="sg-sched-chip" data-sched="today20" onclick="sgSchedulePick('today20', this)">النهاردة ٨ م</button>
+            <button type="button" class="sg-sched-chip" data-sched="tom14" onclick="sgSchedulePick('tom14', this)">بكرة ٢ م</button>
+            <button type="button" class="sg-sched-chip" data-sched="custom" onclick="sgSchedulePick('custom', this)">أحدد ميعاد</button>
+          </div>
+          <input id="modalScheduleInput" type="datetime-local" class="hidden w-full rounded-xl bg-obsidian border border-slate-700 px-3 py-2 text-sm font-black text-white" onchange="sgScheduleFromInput()" />
+          <p id="modalScheduleHint" class="text-[10px] font-bold text-slate-400">الطلب بيوصلنا على طول، والشحن بيتنفذ في الميعاد اللي تختاره.</p>
         </div>
       </div>
 
@@ -3216,6 +3246,7 @@
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
           sgTelegramLine('كود الخصم', d.code),
+          sgTelegramLine('ميعاد الشحن', d.dueLabel),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
         const text = rows.join('\n');
@@ -3240,6 +3271,7 @@
         fd.set('pkgId', d.pkgId || '');
         fd.set('usePoints', d.usePoints || '0');
         fd.set('qty', String(d.qty || 1));
+        if (d.dueTs) { fd.set('due_ts', String(d.dueTs)); fd.set('due_label', String(d.dueLabel || '')); }
         if (file) fd.set('photo', file, file.name || 'receipt.jpg');
 
         report('sending');
@@ -4521,6 +4553,77 @@
         box.classList.add('hidden');
       });
     }
+    // ===== ميعاد إرسال الشحن: الموقع بيحوّل الاختيار لوقت جاهز (due_ts) وبيبعته مع الطلب =====
+    var sgSchedule = { mode: 'now', ts: null, label: '' };
+    function sgScheduleReset() {
+      sgSchedule = { mode: 'now', ts: null, label: '' };
+      var chips = document.querySelectorAll('.sg-sched-chip');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', i === 0);
+      var input = document.getElementById('modalScheduleInput');
+      if (input) { input.classList.add('hidden'); input.value = ''; }
+      var hint = document.getElementById('modalScheduleHint');
+      if (hint) hint.textContent = 'الطلب بيوصلنا على طول، والشحن بيتنفذ في الميعاد اللي تختاره.';
+    }
+    function sgScheduleLabelFromDate(d) {
+      try {
+        var day = d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+        var h = d.getHours();
+        var h12 = h % 12; if (h12 === 0) h12 = 12;
+        return day + ' ' + h12 + (h < 12 ? ' ص' : ' م');
+      } catch (e) { return ''; }
+    }
+    function sgSchedulePick(mode, btn) {
+      var chips = document.querySelectorAll('.sg-sched-chip');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === btn);
+      var input = document.getElementById('modalScheduleInput');
+      var hint = document.getElementById('modalScheduleHint');
+      sgSchedule.mode = mode;
+      if (mode === 'custom') {
+        if (input) {
+          input.classList.remove('hidden');
+          if (!input.value) {
+            var dd = new Date(Date.now() + 2 * 3600000);
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+            input.value = dd.getFullYear() + '-' + pad(dd.getMonth() + 1) + '-' + pad(dd.getDate()) + 'T' + pad(dd.getHours()) + ':' + pad(dd.getMinutes());
+          }
+          sgScheduleFromInput();
+        }
+        return;
+      }
+      if (input) input.classList.add('hidden');
+      var now = Date.now();
+      var ts = null, label = '';
+      if (mode === 'today20') {
+        var d20 = new Date(); d20.setHours(20, 0, 0, 0);
+        if (d20.getTime() <= now + 5 * 60000) { d20.setDate(d20.getDate() + 1); label = 'بكرة ٨ م'; }
+        else { label = 'النهاردة ٨ م'; }
+        ts = d20.getTime();
+      } else if (mode === 'tom14') {
+        var d14 = new Date(); d14.setDate(d14.getDate() + 1); d14.setHours(14, 0, 0, 0);
+        ts = d14.getTime(); label = 'بكرة ٢ م';
+      }
+      sgSchedule.ts = ts; sgSchedule.label = label;
+      if (hint) hint.textContent = ts ? ('هيتشحن: ' + label + ' — الطلب بيوصلنا على طول.') : 'الطلب بيوصلنا على طول، والشحن بيتنفذ في الميعاد اللي تختاره.';
+    }
+    function sgScheduleFromInput() {
+      var input = document.getElementById('modalScheduleInput');
+      var hint = document.getElementById('modalScheduleHint');
+      if (!input || !input.value) { sgSchedule.ts = null; sgSchedule.label = ''; return; }
+      var d = new Date(input.value);
+      if (!isFinite(d.getTime())) { sgSchedule.ts = null; sgSchedule.label = ''; return; }
+      sgSchedule.ts = d.getTime();
+      sgSchedule.label = String(sgScheduleLabelFromDate(d) || '').slice(0, 40);
+      if (hint) hint.textContent = 'هيتشحن: ' + sgSchedule.label;
+    }
+    // بترجع الميعاد لو في المدى اللي الووركر بيقبله (من دلوقتي − ساعة لـ +٣٠ يوم)
+    function sgScheduleDue() {
+      var ts = sgSchedule && sgSchedule.ts;
+      if (!ts) return null;
+      var now = Date.now();
+      if (ts < now - 3600000 || ts > now + 30 * 86400000) return null;
+      return { ts: ts, label: String(sgSchedule.label || '').slice(0, 40) };
+    }
+
     function sgPtsLoad(pkgId, done) {
       if (!pkgId || typeof fetch !== 'function') { if (done) done(); return; }
       if (sgPts.cache[pkgId] !== undefined) { if (done) done(); return; }
@@ -4570,8 +4673,30 @@
         .catch(function () {});
     })();
 
+    // ===== متوسط وقت الشحن (من /shipping) — مخفي لو مفيش عينة =====
+    (function () {
+      var box = document.getElementById('sgShipStrip');
+      if (!box || typeof fetch !== 'function') return;
+      fetch(SG_BOT_API + '/shipping', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || j.ok === false) return;
+          var sample = Number(j.sample);
+          var avg = Number(j.avg_minutes);
+          if (!isFinite(sample) || sample <= 0 || !isFinite(avg) || avg <= 0) { box.classList.add('hidden'); return; }
+          var mins = Math.round(avg);
+          var avgEl = document.getElementById('sgShipAvg');
+          var smpEl = document.getElementById('sgShipSample');
+          if (avgEl) avgEl.textContent = mins + ' دقيقة';
+          if (smpEl) smpEl.textContent = String(sample);
+          box.classList.remove('hidden');
+        })
+        .catch(function () {});
+    })();
+
     function openModalUI() {
       sgUsePoints = false;
+      try { sgScheduleReset(); } catch (e) {}
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
       if (doneReset) doneReset.classList.add('hidden');
@@ -5011,6 +5136,8 @@
         giftName: '',
         pkgId: (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '',
         usePoints: sgUsePoints ? '1' : '0',
+        dueTs: (function () { try { var d = sgScheduleDue(); return d ? d.ts : ''; } catch (e) { return ''; } })(),
+        dueLabel: (function () { try { var d = sgScheduleDue(); return d ? d.label : ''; } catch (e) { return ''; } })(),
         qty: item.repeatable ? (Number(checkoutState.quantity) || 1) : 1,
         file: shotFile,
         onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },

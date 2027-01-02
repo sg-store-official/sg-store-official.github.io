@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>العروض — SG STORE</title>
+<meta name="description" content="عرض اليوم في SG STORE وأرشيف العروض اللي فاتت: باقات شدات وجواهر وكوينز بسعر أقل لمدة يوم." />
+<meta name="theme-color" content="#0A1220" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A1220; --card:#131F33; --line:rgba(255,255,255,.10);
+    --cy:#00D4FF; --txt:#E7EDF6; --mut:#8FA6C4; --amber:#FCD34D; --green:#34D399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,18,32,.94);backdrop-filter:blur(8px);z-index:5}
+  .brand{display:flex;align-items:center;gap:9px}
+  .logo{width:34px;height:34px;border-radius:11px;background:var(--cy);color:#07101C;display:grid;place-items:center;font-weight:900;font-size:13px}
+  .brand b{display:block;font-size:14px;font-weight:900;line-height:1.1}
+  .brand i{display:block;font-style:normal;font-size:9.5px;color:var(--mut);font-weight:800}
+  .pill{font-size:11.5px;font-weight:900;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#D6E2F2;background:#101D2F}
+  main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+  h1{font-size:19px;font-weight:900;margin:4px 0 12px}
+  .deal{background:linear-gradient(180deg,rgba(0,212,255,.16),rgba(0,212,255,.03));border:1px solid rgba(0,212,255,.45);border-radius:18px;padding:15px}
+  .tag{display:inline-block;font-size:9.5px;font-weight:900;color:#07101C;background:var(--cy);border-radius:999px;padding:4px 9px}
+  .deal h2{margin:9px 0 2px;font-size:19px;font-weight:900}
+  .deal .g{font-size:11px;color:#AFC6DC}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .price{font-size:25px;font-weight:900;color:var(--cy);font-variant-numeric:tabular-nums;direction:ltr}
+  .old{font-size:11.5px;color:var(--mut);margin-top:1px}
+  .old s{opacity:.85}
+  .off{font-size:11px;font-weight:900;color:var(--amber);background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.38);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .btn{display:block;text-align:center;margin-top:13px;background:var(--cy);color:#07101C;border-radius:13px;padding:12px;font-size:13.5px;font-weight:900}
+  .sec{margin:18px 0 9px;font-size:13px;font-weight:900;color:#CBD9EA}
+  .past{display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 12px}
+  .item .l b{display:block;font-size:12.5px;font-weight:900}
+  .item .l span{display:block;font-size:10px;color:var(--mut);margin-top:2px}
+  .item .r{text-align:left;flex:0 0 auto}
+  .item .r b{font-size:13px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+  .item .r span{display:block;font-size:10px;color:#7E93AD;text-decoration:line-through;font-variant-numeric:tabular-nums}
+  .empty{background:var(--card);border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:16px;text-align:center;font-size:12px;color:var(--mut)}
+  .foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .foot a{font-size:11px;font-weight:900;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#D6E2F2}
+  .credit{margin-top:12px;text-align:center;font-size:11px;color:#7E93AD;font-weight:800}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <span class="logo">SG</span>
+    <span><b>SG STORE</b><i>شحن ألعاب بالـ ID</i></span>
+  </div>
+  <a class="pill" href="/">المتجر</a>
+</div>
+
+<main>
+  <h1>العروض</h1>
+
+  <section id="todayBox">
+    <div class="empty">بنجيب عرض النهاردة…</div>
+  </section>
+
+  <div class="sec" id="pastTitle" hidden>عروض فاتت</div>
+  <div class="past" id="pastBox"></div>
+
+  <div class="foot">
+    <a href="/">ارجع للمتجر</a>
+    <a href="/warranty.html">الضمان والشروط</a>
+    <a href="/about.html">عن المتجر</a>
+  </div>
+  <div class="credit" dir="ltr">Designed &amp; developed by Sohail</div>
+</main>
+
+<script>
+(function () {
+  var API = 'https://sg-store-relay.sgstore.workers.dev';
+  var todayBox = document.getElementById('todayBox');
+  var pastBox = document.getElementById('pastBox');
+  var pastTitle = document.getElementById('pastTitle');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function groupOf(game) {
+    var g = String(game || '');
+    if (g.indexOf('ببجي') >= 0) return 'pubg';
+    if (g.indexOf('فري فاير') >= 0) return 'freefire';
+    if (g.indexOf('فيفا') >= 0) return 'fifa';
+    if (g.indexOf('بيس') >= 0) return 'pes';
+    return '';
+  }
+  function linkOf(d) {
+    var g = groupOf(d && d.game);
+    if (g && d && d.pkgId) return '/?g=' + encodeURIComponent(g) + '&p=' + encodeURIComponent(d.pkgId);
+    return '/';
+  }
+  function dayLabel(day) {
+    var s = String(day || '').trim();
+    if (!s) return '';
+    var d = new Date(s + (s.length === 10 ? 'T12:00:00' : ''));
+    if (!isFinite(d.getTime())) return s;
+    try { return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return s; }
+  }
+  function offText(d) {
+    if (d && Number(d.percent) > 0) return 'خصم ' + Number(d.percent) + '٪';
+    if (d && Number(d.off) > 0) return 'توفير ' + Number(d.off) + ' ج';
+    return 'عرض';
+  }
+
+  function renderToday(d) {
+    if (!d || !d.pkgId) {
+      todayBox.innerHTML = '<div class="empty">مفيش عرض النهاردة — بننزل عرض كل يوم، ارجع لنا بكرة.</div>';
+      return;
+    }
+    todayBox.innerHTML =
+      '<div class="deal">' +
+        '<span class="tag">عرض اليوم</span>' +
+        '<h2>' + esc(d.title || '') + '</h2>' +
+        '<div class="g">' + esc(d.game || '') + (d.day ? ' · ' + esc(dayLabel(d.day)) : '') + '</div>' +
+        '<div class="row">' +
+          '<div>' +
+            '<div class="price">' + esc(d.deal_price) + '</div>' +
+            '<div class="old">بدل <s>' + esc(d.price) + '</s> ج</div>' +
+          '</div>' +
+          '<div class="off">' + esc(offText(d)) + '</div>' +
+        '</div>' +
+        '<a class="btn" href="' + esc(linkOf(d)) + '">اطلب العرض</a>' +
+      '</div>';
+  }
+
+  function renderPast(list, today) {
+    var todayDay = today && today.day ? String(today.day) : '';
+    var items = (Array.isArray(list) ? list : []).filter(function (d) {
+      if (!d) return false;
+      if (todayDay && String(d.day) === todayDay && String(d.pkgId) === String(today.pkgId)) return false;
+      return true;
+    });
+    if (!items.length) { pastTitle.hidden = true; pastBox.innerHTML = ''; return; }
+    pastTitle.hidden = false;
+    pastBox.innerHTML = items.map(function (d) {
+      return '<a class="item" href="' + esc(linkOf(d)) + '">' +
+        '<div class="l"><b>' + esc(d.title || '') + '</b><span>' + esc(d.game || '') + (d.day ? ' · ' + esc(dayLabel(d.day)) : '') + '</span></div>' +
+        '<div class="r"><b>' + esc(d.deal_price) + ' ج</b><span>' + esc(d.price) + ' ج</span></div>' +
+      '</a>';
+    }).join('');
+  }
+
+  if (typeof fetch !== 'function') {
+    todayBox.innerHTML = '<div class="empty">المتصفح مش بيسمح بتحميل العروض.</div>';
+    return;
+  }
+  fetch(API + '/deals?limit=14', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || j.ok === false) { renderToday(null); return; }
+      renderToday(j.today);
+      renderPast(j.past, j.today);
+    })
+    .catch(function () { renderToday(null); });
+})();
+</script>
+<script src="/assets/sg-push-client.js" defer></script>
+</body>
+</html>
