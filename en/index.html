@@ -469,6 +469,9 @@
           '<button class="btn-order" type="button" onclick="SG_openOrder(\'' + g.key + '\',\'' + p.id + '\')">Order</button></div>' +
         '</article>';
       }).join('') + '</div>';
+      if (key === 'pubg') {
+        html += '<p style="font-size:11px;font-weight:800;color:#8FA3BC;margin:8px 2px 0;line-height:1.5">Every 100 points = 25 EGP off. The points price asks for points equal to the discount.</p>';
+      }
     }
     document.getElementById('gamePanel').innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {

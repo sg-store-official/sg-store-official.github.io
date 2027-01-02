@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.54" />
+  <meta name="sg-build" content="2027-01-02.55" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5722,7 +5722,12 @@
           : '<div class="sg-pkg-total">شحن بالـ ID</div>',
         price: p.price, open: 'openPubgOrderModal', desc: desc
       });
-    }).join('') + '</div>' + sgCalcBlock() + sgBudgetBlock('pubg');
+    }).join('') + '</div>' + sgPtsRuleNote() + sgCalcBlock() + sgBudgetBlock('pubg');
+  }
+
+  // السطر العام تحت الكتالوج — شرح قاعدة النقاط الجديدة (١٠٠ نقطة = ٢٥ ج)
+  function sgPtsRuleNote() {
+    return '<div class="sg-gs-note" style="margin:8px 2px 0">كل ١٠٠ نقطة = ٢٥ جنيه خصم. سعر النقاط بيطلب نقاط على قد الخصم.</div>';
   }
 
   function sgCalcBlock() {
