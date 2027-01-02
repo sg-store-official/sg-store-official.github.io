@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.63" />
+  <meta name="sg-build" content="2027-01-02.64" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5393,7 +5393,20 @@
         dueLabel: (function () { try { var d = sgScheduleDue(); return d ? d.label : ''; } catch (e) { return ''; } })(),
         qty: item.repeatable ? (Number(checkoutState.quantity) || 1) : 1,
         file: shotFile,
-        onResult: function (state) { sgSetShotStatus(modalShotStatus, state); },
+        onResult: function (state) {
+          // الطلب المدفوع بالكود مفيش معاه صورة تحويل — الرسالة بتتغير
+          if (sgPaidCoupon) {
+            if (state === 'ok') {
+              modalShotStatus.className = 'text-xs sm:text-sm font-black leading-relaxed text-emerald-300';
+              modalShotStatus.textContent = '✅ الطلب اتبعت — مدفوع بالكود، مش محتاج تحويل ولا صورة.';
+              modalShotStatus.classList.remove('hidden');
+            } else {
+              sgSetShotStatus(modalShotStatus, null);
+            }
+            return;
+          }
+          sgSetShotStatus(modalShotStatus, state);
+        },
       });
 
       // بنحفظ الطلب على الجهاز دا بس (مفيش حسابات): عشان «كرر الطلب» والـ ID
