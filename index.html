@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-01.51" />
+  <meta name="sg-build" content="2027-01-01.52" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2968,6 +2968,24 @@
       });
       return changed;
     }
+    // ===== شغالة ولا مقفولة: الحالة بتيجي من الووركر (shopiyaOpen) في /catalog =====
+    // مفيش حالة = زي الأول مقفولة. أي قيمة غير 0/1/true/false بتتجاهل.
+    var sgShopiyaOpen = false;
+    function sgShopiyaFlagOf(j) {
+      if (!j || typeof j !== 'object') return null;
+      var v = j.shopiyaOpen;
+      if (v === undefined) v = j.shopiya_open;
+      if (v === undefined && j.settings && typeof j.settings === 'object') {
+        v = (j.settings.shopiyaOpen !== undefined) ? j.settings.shopiyaOpen : j.settings.shopiya_open;
+      }
+      if (v === undefined || v === null) return null;
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'number') return v === 1 ? true : (v === 0 ? false : null);
+      var s = String(v).trim().toLowerCase();
+      if (s === '1' || s === 'true' || s === 'on' || s === 'open') return true;
+      if (s === '0' || s === 'false' || s === 'off' || s === 'closed') return false;
+      return null;
+    }
     // علامة الزيارة الشخصية: ?me=1 مرة واحدة بتتخزن في المتصفح، وبعدها كل نداء للكتالوج بيبعتها
     function sgMeParam() {
       try {
@@ -2981,7 +2999,10 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var n = sgCatalogApply(j);
-          if (!n) return;
+          var flag = sgShopiyaFlagOf(j);
+          var flagChanged = (flag !== null && flag !== sgShopiyaOpen);
+          if (flag !== null) sgShopiyaOpen = flag;
+          if (!n && !flagChanged) return;
           try { if (typeof sgCurrentGame !== 'undefined' && sgCurrentGame) sgRenderTab(); } catch (e) {}
           try { sgDealApply(); } catch (e) {}
         })
@@ -4283,11 +4304,12 @@
     }
 
     function openPopularitySellModal(itemId, defaultPayoutType) {
-      // مقفولة مؤقتًا — أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
-      try { showToast('شراء الشعبية والجحفلة — مفيش طلب 🔒'); } catch (e) {}
-      try { sgTab = 'popularity'; } catch (e) {}
-      return;
-      // eslint-disable-next-line no-unreachable
+      // لو الشعبية مقفولة من لوحة المتجر: أي لينك قديم يوصل هنا يلاقي نفس الحالة مش خطأ
+      if (!sgShopiyaOpen) {
+        try { showToast('شراء الشعبية والجحفلة — مفيش طلب 🔒'); } catch (e) {}
+        try { sgTab = 'popularity'; } catch (e) {}
+        return;
+      }
       const allPop = [...POP_CASH_ITEMS, ...POP_JAHFALA_ITEMS, ...POP_UC_ITEMS];
       const found = allPop.find((x) => x.id === itemId);
       if (!found) return;
@@ -5630,8 +5652,9 @@
   }
 
   function sgPopularityGroups() {
-    // الشعبية والجحفلة مقفولة مؤقتًا: الباقات باينة زي ما هي، بس مفيش زرار طلب عليها
-    var closedBanner = '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
+    // الحالة بتيجي من الووركر: 0 = مقفولة (الباقات باينة + «مفيش طلب»)، 1 = عادية بزرار طلب
+    var isOpen = !!sgShopiyaOpen;
+    var closedBanner = isOpen ? '' : '<div class="sg-gs-note" style="border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);color:#FBBF24;font-weight:900">'
       + '🔒 شراء الشعبية والجحفلة — مفيش طلب'
       + '</div>';
     var group = function (title, list, payout) {
@@ -5641,9 +5664,10 @@
           id: p.id, tag: sgCleanTag(p.badge),
           amountHtml: '<span class="sg-amt-txt">' + sgEsc(p.title) + '</span>',
           sub: p.subtitle, price: p.customDisplay || p.unitValue, priceUnit: isUc ? 'UC' : 'ج.م',
-          cta: 'مفيش طلب 🔒',
-          closed: true,
-          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.'
+          cta: isOpen ? 'اطلب الآن' : 'مفيش طلب 🔒',
+          closed: !isOpen,
+          desc: sgEsc(p.subtitle) + ' — بنستلم بياناتك ونتواصل معاك على واتساب.',
+          onclick: 'openPopularitySellModal(' + JSON.stringify(String(p.id)) + ',' + JSON.stringify(payout) + ')'
         });
       }).join('') + '</div>';
     };
