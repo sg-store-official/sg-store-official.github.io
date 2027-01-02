@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.67" />
+  <meta name="sg-build" content="2027-01-02.69" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -3059,14 +3059,17 @@
     function sgPopItemOpen(itemId) {
       if (!sgShopiyaOpen) return false;
       var id = String(itemId || '');
+      // «كل هيلي فوري» قاعد في قسم الشعبية وبيمشي على المفتاح الرئيسي
+      if (id === 'pop-heli-cash') return true;
       if (id.indexOf('jahfala') >= 0 || id.indexOf('gahfla') >= 0) return !!sgJahfalaOpen;
-      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0 || id.indexOf('fory') >= 0) return !!sgForyOpen;
+      if (id.indexOf('fawri') >= 0 || id.indexOf('fory') >= 0) return !!sgForyOpen;
       return true;
     }
     function sgPopClosedLabel(itemId) {
       var id = String(itemId || '');
+      if (id === 'pop-heli-cash') return 'شراء الشعبية';
       if (id.indexOf('jahfala') >= 0 || id.indexOf('gahfla') >= 0) return 'الجحفلة';
-      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0) return 'الفوري';
+      if (id.indexOf('fawri') >= 0 || id.indexOf('fory') >= 0) return 'الفوري';
       return 'شراء الشعبية';
     }
     // علامة الزيارة الشخصية: ?me=1 مرة واحدة بتتخزن في المتصفح، وبعدها كل نداء للكتالوج بيبعتها
@@ -6202,14 +6205,15 @@
           });
         }).join('') + '</div>';
     };
+    // «كل هيلي فوري» قاعد مع قسم الشعبية اللي فوق الجحفلة (قرار صاحب المتجر) — مفيش قسم فوري لوحده
     var popCash = POP_CASH_ITEMS.filter(function (p) { return p.id !== 'pop-heli-cash'; });
     var fawriList = POP_CASH_ITEMS.filter(function (p) { return p.id === 'pop-heli-cash'; });
+    var cashGroup = popCash.concat(fawriList);
     // التاب كله مقفول: بانر واحد فوق بدل ما نكرر «مفيش طلب» على كل قسم
     var masterOff = sgShopiyaOpen ? '' : closedNote('مفيش طلب دلوقتي');
     return masterOff
-      + group('شعبية — استلام كاش', popCash, 'cash', 'شراء الشعبية')
+      + group('شعبية — استلام كاش', cashGroup, 'cash', 'شراء الشعبية')
       + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash', 'الجحفلة')
-      + group('الفوري', fawriList, 'cash', 'الفوري')
       + group('استلام شدات UC', POP_UC_ITEMS, 'uc', 'شراء الشعبية والجحفلة');
   }
 
