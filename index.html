@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.58" />
+  <meta name="sg-build" content="2027-01-02.59" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -1736,6 +1736,14 @@
     .sg-disc-in::placeholder{letter-spacing:0;font-weight:700;color:#64748B;}
     .sg-disc-in:focus{border-color:var(--sg-blue);}
     .sg-disc-hint{font-size:11px;font-weight:700;color:#94A3B8;margin-top:5px;}
+    /* كود الخصم: خانة + زرار تطبيق + سطر الحالة */
+    .sg-cpn-row{display:flex;gap:8px;align-items:stretch;}
+    .sg-cpn-row .sg-disc-in{flex:1;min-width:0;text-align:left;}
+    .sg-cpn-btn{flex:0 0 auto;border:0;border-radius:14px;background:var(--sg-blue);color:#04121C;font-family:inherit;font-weight:900;font-size:13px;padding:0 16px;cursor:pointer;}
+    .sg-cpn-btn:disabled{opacity:.55;cursor:default;}
+    .sg-cpn-msg{font-size:11px;font-weight:800;color:#94A3B8;margin-top:6px;line-height:1.6;min-height:0;}
+    .sg-cpn-msg.ok{color:#6EE7B7;}
+    .sg-cpn-msg.err{color:#FDA4AF;}
 
     /* ---------- ليه تشتري مننا ---------- */
     .sg-why{background:var(--sg-card);border:1px solid var(--sg-line);border-radius:16px;padding:13px 13px 5px;}
@@ -2626,6 +2634,7 @@
             <div id="modalTotalPrice" class="text-2xl sm:text-3xl font-black text-electric num-tabular">
               65 L.E
             </div>
+            <div id="modalOldPrice" class="hidden text-[11px] font-black text-slate-400 line-through num-tabular mt-0.5"></div>
           </div>
         </div>
 
@@ -2735,18 +2744,23 @@
           <p class="text-[11px] font-bold text-slate-400 mt-1.5">لو كتبته، هنقدر نكلمك على تيليجرام كمان. مش إلزامي.</p>
         </div>
 
-        <div>
+        <div id="modalCouponBox">
           <label for="modalDiscountInput" class="sg-disc-lbl">كود خصم (اختياري)</label>
-          <input
-            id="modalDiscountInput"
-            type="text"
-            dir="ltr"
-            autocomplete="off"
-            maxlength="24"
-            placeholder="WELCOME10"
-            class="sg-disc-in"
-          />
-          <p class="sg-disc-hint">لو معاك كود، اكتبه هنا — بيوصل مع الطلب.</p>
+          <div class="sg-cpn-row">
+            <input
+              id="modalDiscountInput"
+              type="text"
+              dir="ltr"
+              autocomplete="off"
+              maxlength="24"
+              placeholder="WELCOME10"
+              class="sg-disc-in"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();sgCouponApply();}"
+              onchange="sgCouponType()"
+            />
+            <button type="button" id="modalCouponBtn" class="sg-cpn-btn" onclick="sgCouponApply()">تطبيق</button>
+          </div>
+          <p id="modalCouponMsg" class="sg-cpn-msg"></p>
         </div>
 
         <div id="modalReceiverFieldWrapper" class="hidden">
@@ -2823,6 +2837,11 @@
           </div>
         </div>
 
+        <div id="modalPaidNote" class="hidden rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-3">
+          <div class="text-sm font-black text-emerald-300">✅ مدفوع خلاص</div>
+          <p class="text-[11px] font-bold text-emerald-200 mt-1 leading-relaxed">الكود ده بيغطي سعر الباقة — مش محتاج تحويل ولا صورة تحويل. اضغط «اطلب الآن» وخلاص.</p>
+        </div>
+
         <div class="pt-1" id="modalShotWrapper">
           <div class="block text-sm font-black text-slate-200 mb-2">صورة التحويل <span class="text-red-400">*</span></div>
           <label for="modalReceiptInput" class="sg-drop" id="sgDropBox">
@@ -2858,7 +2877,7 @@
 
         <div id="modalDoneBox" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-400/40 p-4 space-y-2.5">
           <p id="modalDoneTitle" class="text-sm sm:text-base font-black text-emerald-300">طلبك اتبعت</p>
-          <p class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
+          <p id="modalDoneSub" class="text-xs sm:text-sm font-black text-white leading-relaxed">الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.</p>
           <p id="modalShotStatus" class="hidden text-xs sm:text-sm font-black leading-relaxed"></p>
           <div id="modalPaySummary" class="hidden rounded-xl border border-emerald-400/30 bg-black/30 p-3 space-y-1.5">
             <div id="modalPayOrigRow" class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-black text-slate-300">
@@ -3246,6 +3265,7 @@
           sgTelegramLine('واتساب العميل', d.contact),
           sgTelegramLine('تيليجرام العميل', d.tg ? '@' + String(d.tg).replace(/^@/, '') : ''),
           sgTelegramLine('كود الخصم', d.code),
+          sgTelegramLine('حالة الدفع', d.paid ? 'مدفوع خلاص (كوبون)' : ''),
           sgTelegramLine('ميعاد الشحن', d.dueLabel),
           sgTelegramLine('الوقت', sgTelegramTime()),
         ].filter(Boolean);
@@ -3266,6 +3286,7 @@
         fd.set('name', customerName || '');
         fd.set('tg', d.tg || '');
         fd.set('code', d.code || '');
+        if (d.coupon) fd.set('coupon', String(d.coupon));
         fd.set('gift', d.gift || '');
         fd.set('giftName', d.giftName || '');
         fd.set('pkgId', d.pkgId || '');
@@ -4494,6 +4515,8 @@
         if (priceEl) priceEl.textContent = plain;
         if (barEl) barEl.textContent = plain;
       }
+      // لو في كود خصم ساري، سعره هو اللي يظهر
+      try { sgCouponPaint(); } catch (e) {}
     }
 
     // العميل بيختار يستخدم نقاطه ولا لأ — الافتراضي إنها مش مستخدمة
@@ -4696,6 +4719,7 @@
     function openModalUI() {
       sgUsePoints = false;
       try { sgScheduleReset(); } catch (e) {}
+      try { sgCouponReset(true); } catch (e) {}
       const backdrop = document.getElementById('orderModalBackdrop');
       const doneReset = document.getElementById('modalDoneBox');
       if (doneReset) doneReset.classList.add('hidden');
@@ -4948,6 +4972,186 @@
       }
     }
 
+    // ===== كود الخصم (كوبون): التحقق عند الووركر قبل الطلب =====
+    // GET /coupon?code=..&pkgId=..&price=..  →  {ok, valid, code, name, paid, type, value, discount, new_price, old_price, capped, scope, pkgId}
+    // لو مش صالح: {ok, valid:false, code, name, reason}  والأسباب: unknown / off / expired / used-up / wrong-package / no-discount
+    var sgCoupon = { code: '', valid: false, paid: false, discount: 0, new_price: null, old_price: null, name: '', sent_price: null, retryFor: null };
+    var sgCouponSeq = 0;
+
+    function sgCouponNum(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+      return isFinite(n) ? n : null;
+    }
+
+    // السعر اللي بيتحسب عليه الكود دلوقتي: سعر الباقة × الكمية، أو سعر عرض اليوم، أو سعر النقاط
+    function sgCouponBasePrice() {
+      var item = checkoutState.item;
+      if (!item) return null;
+      var qty = Number(checkoutState.quantity) || 1;
+      var p = Number(item.unitPrice) * qty;
+      try {
+        if (sgDeal && SG_CURRENT_PKG && String(SG_CURRENT_PKG.id) === String(sgDeal.pkgId) && qty === 1) p = Number(sgDeal.deal_price);
+      } catch (e) {}
+      try {
+        if (sgUsePoints && SG_CURRENT_PKG) {
+          var pi = sgPts.cache[SG_CURRENT_PKG.id];
+          if (pi && pi.price > 0 && pi.need > 0 && sgPts.balance !== null && sgPts.balance >= pi.need) p = Number(pi.price);
+        }
+      } catch (e) {}
+      return isFinite(p) ? Math.round(p * 100) / 100 : null;
+    }
+
+    function sgCouponMsg(text, kind) {
+      var el = document.getElementById('modalCouponMsg');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = 'sg-cpn-msg' + (kind ? ' ' + kind : '');
+    }
+
+    // الشاشة بتاعة «مدفوع خلاص»: بتخفي التحويل والصورة والوسيلة، وبتظهر تنبيه مدفوع
+    function sgCouponPaidUI(on) {
+      ['modalMethodHeading', 'modalMethodButtons', 'sgPayPanel', 'paymentInfoBox', 'vodafoneUssdBox', 'modalShotWrapper', 'modalReminderBox'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !!on);
+      });
+      var note = document.getElementById('modalPaidNote');
+      if (note) note.classList.toggle('hidden', !on);
+      var shot = document.getElementById('modalReceiptInput');
+      if (shot) { if (on) shot.removeAttribute('required'); else shot.setAttribute('required', ''); }
+      var ptsRow = document.getElementById('modalUsePtsRow');
+      if (ptsRow && on) { ptsRow.classList.add('hidden'); ptsRow.classList.remove('flex'); }
+    }
+
+    function sgCouponPaint() {
+      if (!sgCoupon.valid) return;
+      var item = checkoutState.item;
+      if (!item) return;
+      var suffix = item.unitSuffix || 'L.E';
+      var priceEl = document.getElementById('modalTotalPrice');
+      var lbl = document.getElementById('modalTotalLabel');
+      var barEl = document.getElementById('sgBarTotal');
+      var barLbl = document.getElementById('sgBarLabel');
+      var oldEl = document.getElementById('modalOldPrice');
+
+      // السعر الأساسي اتغير (كمية / نقاط / عرض) → نعيد التحقق لوحدنا
+      if (!sgCoupon.paid) {
+        var base = sgCouponBasePrice();
+        if (base !== null && sgCoupon.sent_price !== null && base !== sgCoupon.sent_price && sgCoupon.retryFor !== base) {
+          sgCoupon.retryFor = base;
+          try { sgCouponApply(true); } catch (e) {}
+          return;
+        }
+      }
+
+      if (sgCoupon.paid) {
+        if (lbl) lbl.textContent = 'مدفوع خلاص';
+        if (barLbl) barLbl.textContent = 'مدفوع خلاص';
+        if (priceEl) priceEl.textContent = 'مدفوع';
+        if (barEl) barEl.textContent = 'مدفوع';
+        if (oldEl) {
+          if (sgCoupon.old_price != null) { oldEl.textContent = sgNum(sgCoupon.old_price) + ' ' + suffix; oldEl.classList.remove('hidden'); }
+          else { oldEl.textContent = ''; oldEl.classList.add('hidden'); }
+        }
+        return;
+      }
+      if (sgCoupon.new_price == null) return;
+      var label = sgCoupon.discount > 0 ? 'الإجمالي بعد الخصم' : 'الإجمالي';
+      if (lbl) lbl.textContent = label;
+      if (barLbl) barLbl.textContent = label;
+      if (priceEl) priceEl.textContent = sgNum(sgCoupon.new_price) + ' ' + suffix;
+      if (barEl) barEl.textContent = sgNum(sgCoupon.new_price) + ' ' + suffix;
+      if (oldEl) {
+        if (sgCoupon.discount > 0 && sgCoupon.old_price != null) { oldEl.textContent = sgNum(sgCoupon.old_price) + ' ' + suffix; oldEl.classList.remove('hidden'); }
+        else { oldEl.textContent = ''; oldEl.classList.add('hidden'); }
+      }
+    }
+
+    function sgCouponReset(clearInput) {
+      sgCouponSeq++;
+      var was = sgCoupon.valid;
+      sgCoupon = { code: '', valid: false, paid: false, discount: 0, new_price: null, old_price: null, name: '', sent_price: null, retryFor: null };
+      var oldEl = document.getElementById('modalOldPrice');
+      if (oldEl) { oldEl.textContent = ''; oldEl.classList.add('hidden'); }
+      if (clearInput !== false) {
+        var input = document.getElementById('modalDiscountInput');
+        if (input) input.value = '';
+        sgCouponMsg('لو معاك كود خصم، اكتبه واضغط تطبيق.', '');
+      }
+      if (was) {
+        sgCouponPaidUI(false);
+        try { updateModalContent(); } catch (e) {}
+      }
+    }
+
+    // لما العميل يخلص كتابة الكود ويخرج من الخانة
+    function sgCouponType() {
+      var input = document.getElementById('modalDiscountInput');
+      var code = input ? String(input.value || '').trim() : '';
+      if (!code) { sgCouponReset(false); sgCouponMsg('لو معاك كود خصم، اكتبه واضغط تطبيق.', ''); return; }
+      if (sgCoupon.valid && sgCoupon.code === code.replace(/\s+/g, ' ').toUpperCase()) return;
+      if (code.length < 4) return;
+      sgCouponApply();
+    }
+
+    function sgCouponApply(silent) {
+      var input = document.getElementById('modalDiscountInput');
+      var code = input ? String(input.value || '').trim().replace(/\s+/g, ' ').toUpperCase() : '';
+      if (input && code) input.value = code;
+      if (!code) { sgCouponReset(false); sgCouponMsg('اكتب كود الخصم الأول.', 'err'); return; }
+      var pkg = (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '';
+      var price = sgCouponBasePrice();
+      if (!pkg || price === null) { sgCouponMsg('مقدرناش نحسب سعر الباقة. اقفل النافذة وافتحها تاني.', 'err'); return; }
+      var btn = document.getElementById('modalCouponBtn');
+      if (btn) { btn.disabled = true; if (!silent) btn.textContent = '...'; }
+      if (!silent) sgCouponMsg('بنتأكد من الكود...', '');
+      var seq = ++sgCouponSeq;
+      var url = SG_BOT_API + '/coupon?code=' + encodeURIComponent(code) + '&pkgId=' + encodeURIComponent(pkg) + '&price=' + encodeURIComponent(price);
+      fetch(url, { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (seq !== sgCouponSeq) return;
+          if (!j || j.ok === false) { sgCouponReset(false); sgCouponMsg('مقدرناش نتحقق من الكود دلوقتي. جرّب تاني.', 'err'); return; }
+          if (j.valid) {
+            sgCoupon.code = String(j.code || code).toUpperCase();
+            sgCoupon.valid = true;
+            sgCoupon.paid = !!j.paid;
+            sgCoupon.discount = sgCouponNum(j.discount) || 0;
+            sgCoupon.new_price = sgCouponNum(j.new_price);
+            sgCoupon.old_price = sgCouponNum(j.old_price);
+            if (sgCoupon.old_price === null) sgCoupon.old_price = price;
+            sgCoupon.name = String(j.name || '');
+            sgCoupon.sent_price = price;
+            sgCoupon.retryFor = price;
+            if (input) input.value = sgCoupon.code;
+            sgCouponPaidUI(sgCoupon.paid);
+            var label = sgCoupon.name ? (sgCoupon.code + ' — ' + sgCoupon.name) : sgCoupon.code;
+            if (sgCoupon.paid) sgCouponMsg('✅ ' + label + ' — الطلب مدفوع خلاص، مش محتاج تحويل ولا صورة.', 'ok');
+            else if (sgCoupon.discount > 0) sgCouponMsg('✅ ' + label + ' — خصم ' + sgNum(sgCoupon.discount) + ' ج', 'ok');
+            else sgCouponMsg('✅ ' + label + ' — الكود ساري.', 'ok');
+            try { sgPtsPaint(); } catch (e) {}
+          } else {
+            var reason = String(j.reason || '');
+            var map = {
+              'unknown': 'الكود مش موجود. اتأكد منه واكتبه تاني.',
+              'off': 'الكود ده متوقف.',
+              'expired': 'الكود ده انتهت مدته.',
+              'used-up': 'الكود ده خلص عدد استخداماته.',
+              'wrong-package': 'الكود ده مش على الباقة دي.',
+              'no-discount': 'الكود مش بيعمل خصم على الباقة دي.'
+            };
+            sgCouponReset(false);
+            sgCouponMsg('❌ ' + (map[reason] || 'الكود مش صالح.'), 'err');
+          }
+        })
+        .catch(function () {
+          if (seq !== sgCouponSeq) return;
+          sgCouponReset(false);
+          sgCouponMsg('مقدرناش نتحقق من الكود دلوقتي. جرّب تاني.', 'err');
+        })
+        .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'تطبيق'; } });
+    }
+
     function submitModalOrder(channel) {
       const item = checkoutState.item;
       if (!item) return;
@@ -4957,7 +5161,8 @@
       const modalReceiptError = document.getElementById('modalReceiptError');
       if (modalReceiptError) { modalReceiptError.textContent = ''; modalReceiptError.classList.add('hidden'); }
       const isSellMode = checkoutState.mode === 'sell';
-      if (!shotFile && !isSellMode) {
+      const sgPaidCoupon = !!(!isSellMode && sgCoupon.valid && sgCoupon.paid);
+      if (!shotFile && !isSellMode && !sgPaidCoupon) {
         const idElTop = document.getElementById('modalPlayerIdInput');
         const needsIdTop = !(checkoutState.mode === 'sell' && checkoutState.paymentMethod !== 'uc');
         if (needsIdTop && idElTop && !idElTop.value.trim()) {
@@ -4988,7 +5193,14 @@
       const modalWaInput = document.getElementById('modalWhatsappInput');
       const modalTgInput = document.getElementById('modalTelegramInput');
       const modalDiscountInput = document.getElementById('modalDiscountInput');
-      const discountCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').slice(0, 24) : '';
+      const typedCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 24) : '';
+      // كود مكتوب ومش متأكد منه: بنتحقق منه الأول قبل ما الطلب يتبعت
+      if (!isSellMode && typedCode && !(sgCoupon.valid && sgCoupon.code === typedCode)) {
+        showToast('بنتأكد من كود الخصم... اضغط «اطلب الآن» تاني بعد ثانية.');
+        try { sgCouponApply(); } catch (e) {}
+        return;
+      }
+      const discountCode = sgCoupon.valid ? sgCoupon.code : '';
       const customerName = modalNameInput ? modalNameInput.value.trim() : '';
       let customerTg = modalTgInput ? modalTgInput.value.trim() : '';
       customerTg = customerTg
@@ -5057,6 +5269,11 @@
           displayTotal = ptsInfo.price + ' ' + item.unitSuffix;
         }
       }
+      // كود الخصم: السعر اللي بيتقال في الرسالة هو سعر الكود
+      if (!isSell && sgCoupon.valid) {
+        if (sgCoupon.paid) displayTotal = 'مدفوع';
+        else if (sgCoupon.new_price != null) displayTotal = sgNum(sgCoupon.new_price) + ' ' + item.unitSuffix;
+      }
 
       let formattedMessage = '';
 
@@ -5111,8 +5328,14 @@
         const idLineLabel = item.requiresId ? (item.idKind === 'text' ? 'بيانات الحساب' : 'ID اللاعب') : 'ملاحظات';
         lines.push(`• ${idLineLabel}: ${playerIdVal || 'شحن ID'}`);
         lines.push(`• وسيلة الدفع: ${paymentLabel}`);
-        if (discountCode) lines.push(`• كود الخصم: ${discountCode}`);
-        lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
+        if (discountCode) {
+          var cpnLine = '• كود الخصم: ' + discountCode;
+          if (sgPaidCoupon) cpnLine += ' (مدفوع خلاص)';
+          else if (sgCoupon.discount > 0) cpnLine += ' — خصم ' + sgNum(sgCoupon.discount) + ' ج';
+          lines.push(cpnLine);
+        }
+        if (sgPaidCoupon) lines.push('• مدفوع بالكود — مش محتاج تحويل ولا صورة 📸');
+        else lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
         formattedMessage = lines.join('\n');
       }
 
@@ -5131,6 +5354,8 @@
         customerName: customerName,
         tg: customerTg,
         code: discountCode,
+        coupon: sgCoupon.valid ? sgCoupon.code : '',
+        paid: sgPaidCoupon ? '1' : '',
         gift: '',
         giftName: '',
         pkgId: (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '',
@@ -5157,6 +5382,12 @@
       // الطلب مش بيروح واتساب خلاص: بيتبعت على تيليجرام بس.
       window.__sgOrderText = formattedMessage || '';
 
+      const doneSub = document.getElementById('modalDoneSub');
+      if (doneSub) {
+        doneSub.textContent = sgPaidCoupon
+          ? 'الطلب وصل — مدفوع بالكود، والشحن يبدأ على طول.'
+          : 'الطلب وصل ومعاه صورة التحويل، والشحن يبدأ أول ما نتأكد إن التحويل وصل.';
+      }
       const doneBox = document.getElementById('modalDoneBox');
       if (doneBox) {
         doneBox.classList.remove('hidden');
