@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.53" />
+  <meta name="sg-build" content="2027-01-02.54" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -2548,16 +2548,6 @@
           >
             🛡️ قناة الضمانات (@sgstoree3)
           </a>
-
-          <button
-            type="button"
-            id="sgPushBtn"
-            data-label-off="🔔 شغّل الإشعارات"
-            data-label-on="الإشعارات شغالة ✓"
-            class="px-4 py-2.5 rounded-xl bg-slate-500/15 hover:bg-slate-500/25 border border-slate-500/40 text-slate-200 font-black text-xs sm:text-sm transition cursor-pointer"
-          >
-            🔔 شغّل الإشعارات
-          </button>
         </div>
       </div>
     </div>
@@ -2615,7 +2605,7 @@
 
         <div id="modalUsePtsRow" class="hidden items-center justify-between gap-3 rounded-xl bg-obsidian/80 border border-electric/35 px-3 py-2.5">
           <div class="space-y-0.5">
-            <div class="text-[11px] sm:text-xs font-black text-slate-100">استخدم نقاطك</div>
+            <div class="text-[11px] sm:text-xs font-black text-slate-100" id="modalUsePtsLabel">استخدم نقاطك</div>
             <div id="modalUsePtsHint" class="text-[10px] font-bold text-slate-400"></div>
           </div>
           <input id="modalUsePts" type="checkbox" class="w-5 h-5 accent-emerald-500 cursor-pointer" onchange="sgUsePtsToggle(this.checked)">
@@ -4421,18 +4411,36 @@
       const plain = (item.unitPrice * checkoutState.quantity) + ' ' + item.unitSuffix;
       const isPubg = SG_CURRENT_PKG && SG_CURRENT_PKG.g === 'pubg';
 
-      // القاعدة عامة: أي باقة بيرجع لها الووركر سعر نقاط (pts_price) بتاخد السويتش — مفيش حد أدنى ثابت هنا
+      // القاعدة عامة: أي باقة بيرجع لها الووركر سعر نقاط (pts_price) بتاخد السويتش
+      // وشرط استخدام النقاط بقى رصيد العميل >= pts_need بتاع الباقة (مش ١٠٠ ثابتة).
       // الباقات اللي ملهاش pts_price (شدات صغيرة، فيفا، فري فاير، بيس، شعبية) مفيش عندها كلام عن نقاط.
       const info = SG_CURRENT_PKG ? sgPts.cache[SG_CURRENT_PKG.id] : null;
       const ptsPrice = info && info.price ? info.price : null;
+      const need = info && info.need ? info.need : null;
       const bal = sgPts.balance;
-      const canUse = !!(ptsPrice && bal !== null && bal >= 100);
+      const hasPts = !!(ptsPrice && need);
+      const canUse = !!(hasPts && bal !== null && bal >= need);
+      const shortBal = !!(hasPts && bal !== null && bal < need);
+      const showRow = canUse || shortBal;
       const ptsRow = document.getElementById('modalUsePtsRow');
+      const ptsLabel = document.getElementById('modalUsePtsLabel');
       const ptsBox = document.getElementById('modalUsePts');
       const ptsHint = document.getElementById('modalUsePtsHint');
-      if (ptsRow) { ptsRow.classList.toggle('hidden', !canUse); ptsRow.classList.toggle('flex', canUse); }
-      if (ptsBox) ptsBox.checked = canUse && sgUsePoints;
-      if (ptsHint) ptsHint.textContent = canUse ? ('رصيدك ' + bal + ' نقطة — سعر النقاط ' + ptsPrice + ' ' + item.unitSuffix) : '';
+      if (ptsRow) { ptsRow.classList.toggle('hidden', !showRow); ptsRow.classList.toggle('flex', showRow); }
+      if (ptsLabel) {
+        ptsLabel.textContent = canUse
+          ? 'استخدم نقاطك'
+          : (shortBal ? ('سعر النقاط ' + ptsPrice + ' ' + item.unitSuffix) : 'استخدم نقاطك');
+      }
+      if (ptsBox) {
+        ptsBox.checked = canUse && sgUsePoints;
+        ptsBox.classList.toggle('hidden', !canUse);
+      }
+      if (ptsHint) {
+        ptsHint.textContent = canUse
+          ? ('رصيدك ' + bal + ' نقطة — سعر النقاط ' + ptsPrice + ' ' + item.unitSuffix + ' · ' + need + ' نقطة')
+          : (shortBal ? ('محتاج ' + need + ' نقطة (معاك ' + bal + ')') : '');
+      }
       const useNow = canUse && sgUsePoints;
       if (useNow) {
         setLabel('الإجمالي بعد نقاطك');
@@ -4461,6 +4469,12 @@
       var n = Number(s);
       return isFinite(n) ? n : null;
     }
+    function sgPtsNeedOf(j) {
+      if (!j || j.ok === false) return null;
+      var n = sgPtsNum(j.pts_need);
+      if (n === null) n = sgPtsNum(j.pts_min_uc);
+      return (n !== null && n > 0) ? Math.round(n) : null;
+    }
     function sgPtsPriceOf(j) {
       if (!j || j.ok === false) return null;
       var p = sgPtsNum(j.pts_price);
@@ -4480,7 +4494,7 @@
       fetch(SG_BOT_API + '/price?pkgId=' + encodeURIComponent(pkgId), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          sgPts.cache[pkgId] = { price: sgPtsPriceOf(j), min: sgPtsNum(j.pts_min_uc), list: sgPtsNum(j.price) };
+          sgPts.cache[pkgId] = { price: sgPtsPriceOf(j), need: sgPtsNeedOf(j), min: sgPtsNum(j.pts_min_uc), list: sgPtsNum(j.price) };
           if (done) done();
         })
         .catch(function () { if (done) done(); });
@@ -4880,7 +4894,7 @@
       // لو العميل معلّم «استخدم نقاطك» السعر اللي بيتبعت هو سعر النقاط
       if (!isSell && sgUsePoints && SG_CURRENT_PKG) {
         const ptsInfo = sgPts.cache[SG_CURRENT_PKG.id];
-        if (ptsInfo && ptsInfo.price > 0 && sgPts.balance !== null && sgPts.balance >= 100) {
+        if (ptsInfo && ptsInfo.price > 0 && ptsInfo.need > 0 && sgPts.balance !== null && sgPts.balance >= ptsInfo.need) {
           displayTotal = ptsInfo.price + ' ' + item.unitSuffix;
         }
       }

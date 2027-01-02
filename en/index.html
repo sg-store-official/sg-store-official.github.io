@@ -250,8 +250,6 @@
       <a href="https://t.me/SG_STORE_1" target="_blank" rel="noopener noreferrer">Telegram @SG_STORE_1</a>
       <a href="https://wa.me/SG_STORE_X" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="../" hreflang="ar" lang="ar">العربية</a>
-      <button type="button" id="sgPushBtn" data-label-off="🔔 Turn on notifications" data-label-on="Notifications on ✓"
-        style="border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-weight:900;color:#D6E2F2;background:transparent;font-family:inherit;font-size:11.5px;cursor:pointer">🔔 Turn on notifications</button>
     </div>
     <p style="margin:0">SG STORE · Egypt · Open daily 10:00–24:00 Cairo time · Prices in Egyptian pounds (EGP).</p>
   </div>
@@ -566,7 +564,8 @@
       .then(function (j) {
         ptsState.cache[pkgId] = {
           list: j && j.ok !== false ? priceNum(j.price) : null,
-          pts: j && j.ok !== false ? priceNum(j.pts_price) : null
+          pts: j && j.ok !== false ? priceNum(j.pts_price) : null,
+          need: j && j.ok !== false ? (priceNum(j.pts_need) || priceNum(j.pts_min_uc)) : null
         };
         if (done) done();
       })
@@ -586,7 +585,9 @@
     var listPrice = (info && info.list > 0) ? info.list : Number(p.price);
     var ptsPrice = (info && info.pts > 0) ? info.pts : null;
     var bal = ptsState.balance;
-    var canUse = !!(ptsPrice && bal !== null && bal >= 100);
+    var need = (info && info.need > 0) ? info.need : null;
+    var canUse = !!(ptsPrice && need && bal !== null && bal >= need);
+    var shortBal = !!(ptsPrice && need && bal !== null && bal < need);
     var usePts = canUse && usePtsChoice;
     var box = document.getElementById('sumBox');
     if (!box) return;
@@ -610,23 +611,29 @@
     } else if (extra && extra.parentNode) {
       extra.parentNode.removeChild(extra);
     }
-    // the switch: only when the customer has 100+ points and this package has a points price
+    // the switch: needs this package's pts_need, and the balance has to cover it
     var row = box.querySelector('[data-pts-switch]');
-    if (canUse) {
+    if (canUse || shortBal) {
       if (!row) {
         row = document.createElement('div');
         row.className = 'sum-row';
         row.setAttribute('data-pts-switch', '1');
         row.style.alignItems = 'center';
-        row.innerHTML = '<span>Use your points <small style="opacity:.7">(' + bal + ' pts)</small></span>'
-          + '<input type="checkbox" id="usePtsBox" style="width:18px;height:18px;accent-color:#34D399;cursor:pointer">';
         var tr2 = box.querySelector('.sum-total');
         if (tr2 && tr2.parentNode) tr2.parentNode.insertBefore(row, tr2);
-        var cb = row.querySelector('input');
-        if (cb) cb.addEventListener('change', function () { usePtsChoice = !!cb.checked; try { paintOrderPrice(); } catch (e) {} });
       }
-      var cb2 = row.querySelector('input');
-      if (cb2) cb2.checked = usePtsChoice;
+      if (canUse) {
+        row.innerHTML = '<span>Use your points <small style="opacity:.7">(' + bal + ' pts · needs ' + need + ')</small></span>'
+          + '<input type="checkbox" id="usePtsBox" style="width:18px;height:18px;accent-color:#34D399;cursor:pointer">';
+        var cb = row.querySelector('input');
+        if (cb) {
+          cb.checked = usePtsChoice;
+          cb.addEventListener('change', function () { usePtsChoice = !!cb.checked; try { paintOrderPrice(); } catch (e) {} });
+        }
+      } else {
+        row.innerHTML = '<span>Points price <small style="opacity:.7">(needs ' + need + ' pts · you have ' + bal + ')</small></span>'
+          + '<b class="num">' + money(ptsPrice) + '</b>';
+      }
     } else if (row && row.parentNode) {
       row.parentNode.removeChild(row);
     }
