@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.66" />
+  <meta name="sg-build" content="2027-01-02.67" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -3031,12 +3031,12 @@
     // ===== شغالة ولا مقفولة: الحالة بتيجي من الووركر في /catalog =====
     // shopiyaOpen للشعبية، jahfalaOpen للجحفلة، fawriOpen للفوري (هيلي فوري).
     // مفيش حالة = مقفولة. أي قيمة غير 0/1/true/false بتتجاهل.
-    var sgShopiyaOpen = false;
+    var sgShopiyaOpen = false;   // المفتاح الرئيسي للتاب كله
     var sgJahfalaOpen = false;
-    var sgFawriOpen = false;
+    var sgForyOpen = false;      // الفوري (هيلي فوري) — اسم الحقل عند الووركر foryOpen
     var SG_FLAG_SHOPIYA = ['shopiyaOpen', 'shopiya_open', 'shopOpen'];
     var SG_FLAG_JAHFALA = ['jahfalaOpen', 'jahfala_open', 'gahflaOpen', 'gahfla_open', 'jahfala'];
-    var SG_FLAG_FAWRI = ['fawriOpen', 'fawri_open', 'instantOpen', 'instant_open', 'fawri'];
+    var SG_FLAG_FORY = ['foryOpen', 'fory_open', 'fawriOpen', 'fawri_open', 'instantOpen'];
     function sgOpenFlagOf(j, keys) {
       if (!j || typeof j !== 'object') return null;
       var pick = function (src) {
@@ -3054,12 +3054,14 @@
       if (str === '0' || str === 'false' || str === 'off' || str === 'closed') return false;
       return null;
     }
-    // كل باقة بتمشي على حالة منتجها: باقات الجحفلة (كاش أو UC) على الجحفلة، الهيلي الفوري على الفوري، والباقي شعبية
+    // المفتاح الرئيسي shopiyaOpen بيقفل التاب كله. وهو مفتوح، كل منتج بيمشي على حالته:
+    // باقات الجحفلة (كاش أو UC) على jahfalaOpen، الهيلي الفوري على foryOpen، والباقي شعبية.
     function sgPopItemOpen(itemId) {
+      if (!sgShopiyaOpen) return false;
       var id = String(itemId || '');
       if (id.indexOf('jahfala') >= 0 || id.indexOf('gahfla') >= 0) return !!sgJahfalaOpen;
-      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0) return !!sgFawriOpen;
-      return !!sgShopiyaOpen;
+      if (id === 'pop-heli-cash' || id.indexOf('fawri') >= 0 || id.indexOf('fory') >= 0) return !!sgForyOpen;
+      return true;
     }
     function sgPopClosedLabel(itemId) {
       var id = String(itemId || '');
@@ -3082,11 +3084,11 @@
           var n = sgCatalogApply(j);
           var fShop = sgOpenFlagOf(j, SG_FLAG_SHOPIYA);
           var fJah = sgOpenFlagOf(j, SG_FLAG_JAHFALA);
-          var fFaw = sgOpenFlagOf(j, SG_FLAG_FAWRI);
+          var fFory = sgOpenFlagOf(j, SG_FLAG_FORY);
           var flagChanged = false;
           if (fShop !== null && fShop !== sgShopiyaOpen) { sgShopiyaOpen = fShop; flagChanged = true; }
           if (fJah !== null && fJah !== sgJahfalaOpen) { sgJahfalaOpen = fJah; flagChanged = true; }
-          if (fFaw !== null && fFaw !== sgFawriOpen) { sgFawriOpen = fFaw; flagChanged = true; }
+          if (fFory !== null && fFory !== sgForyOpen) { sgForyOpen = fFory; flagChanged = true; }
           if (!n && !flagChanged) return;
           try { if (typeof sgCurrentGame !== 'undefined' && sgCurrentGame) sgRenderTab(); } catch (e) {}
           try { sgDealApply(); } catch (e) {}
@@ -6183,8 +6185,9 @@
     };
     var group = function (title, list, payout, closedLabel) {
       var anyOpen = list.some(function (p) { return sgPopItemOpen(p.id); });
+      var note = (!anyOpen && sgShopiyaOpen) ? closedNote(closedLabel) : '';
       return '<div class="sg-pkg-group">' + sgEsc(title) + '</div>'
-        + (anyOpen ? '' : closedNote(closedLabel))
+        + note
         + '<div class="sg-pkg-grid">' + list.map(function (p) {
           var open = sgPopItemOpen(p.id);
           var isUc = payout === 'uc';
@@ -6201,7 +6204,10 @@
     };
     var popCash = POP_CASH_ITEMS.filter(function (p) { return p.id !== 'pop-heli-cash'; });
     var fawriList = POP_CASH_ITEMS.filter(function (p) { return p.id === 'pop-heli-cash'; });
-    return group('شعبية — استلام كاش', popCash, 'cash', 'شراء الشعبية')
+    // التاب كله مقفول: بانر واحد فوق بدل ما نكرر «مفيش طلب» على كل قسم
+    var masterOff = sgShopiyaOpen ? '' : closedNote('مفيش طلب دلوقتي');
+    return masterOff
+      + group('شعبية — استلام كاش', popCash, 'cash', 'شراء الشعبية')
       + group('الجحفلة', POP_JAHFALA_ITEMS, 'cash', 'الجحفلة')
       + group('الفوري', fawriList, 'cash', 'الفوري')
       + group('استلام شدات UC', POP_UC_ITEMS, 'uc', 'شراء الشعبية والجحفلة');
