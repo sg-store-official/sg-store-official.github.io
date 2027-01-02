@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.64" />
+  <meta name="sg-build" content="2027-01-02.65" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -4987,6 +4987,31 @@
       return isFinite(n) ? n : null;
     }
 
+    // ===== حساب العميل: الكوبون للمسجلين بس =====
+    var sgAcc = { checked: false, logged: false, busy: false, err: false };
+    function sgAccLoad(cb) {
+      if (sgAcc.checked) { if (cb) cb(sgAcc.logged); return; }
+      if (sgAcc.busy) { setTimeout(function () { sgAccLoad(cb); }, 250); return; }
+      sgAcc.busy = true;
+      fetch(SG_BOT_API + '/account/me', { credentials: 'include', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) return null; return r.json(); })
+        .then(function (j) { sgAcc.logged = !!(j && j.ok === true); sgAcc.err = false; })
+        .catch(function () { sgAcc.logged = false; sgAcc.err = true; })
+        .then(function () { sgAcc.checked = true; sgAcc.busy = false; if (cb) cb(sgAcc.logged); });
+    }
+    function sgCouponAccountMsg() {
+      var el = document.getElementById('modalCouponMsg');
+      if (!el) return;
+      if (sgAcc.err) {
+        el.className = 'sg-cpn-msg err';
+        el.textContent = 'مقدرناش نتأكد من حسابك دلوقتي. جرّب تاني بعد شوية.';
+        return;
+      }
+      el.className = 'sg-cpn-msg err';
+      el.innerHTML = 'كود الخصم للمسجلين بس. اعمل حساب على الموقع الأول أو سجّل دخول، وبعدها اكتب الكود تاني. '
+        + '<a href="' + SG_BOT_API + '/account" target="_blank" rel="noopener" style="color:#7DD3FC;font-weight:900;text-decoration:underline">افتح حسابي</a>';
+    }
+
     // المبلغ اللي العميل لازم يحوّله دلوقتي (بيعرضه كود فودافون السريع)
     function sgPayAmountNow() {
       if (sgCoupon && sgCoupon.valid) {
@@ -5094,6 +5119,9 @@
       } catch (e) {}
     }
 
+    // بنعرف حالة الحساب بدري عشان رسالة الكوبون تطلع على طول
+    try { sgAccLoad(); } catch (e) {}
+
     function sgCouponReset(clearInput) {
       sgCouponSeq++;
       var was = sgCoupon.valid;
@@ -5126,6 +5154,16 @@
       var code = input ? String(input.value || '').trim().replace(/\s+/g, ' ').toUpperCase() : '';
       if (input && code) input.value = code;
       if (!code) { sgCouponReset(false); sgCouponMsg('اكتب كود الخصم الأول.', 'err'); return; }
+      // الكوبون للمسجلين بس — بنتأكد من الحساب قبل أي تحقق من الكود
+      if (!sgAcc.checked) {
+        sgCouponMsg('بنتأكد من حسابك...', '');
+        sgAccLoad(function (logged) {
+          if (!logged) { sgCouponAccountMsg(); return; }
+          sgCouponApply(silent);
+        });
+        return;
+      }
+      if (!sgAcc.logged) { sgCouponAccountMsg(); return; }
       var pkg = (SG_CURRENT_PKG && SG_CURRENT_PKG.id) ? String(SG_CURRENT_PKG.id) : '';
       var price = sgCouponBasePrice();
       if (!pkg || price === null) { sgCouponMsg('مقدرناش نحسب سعر الباقة. اقفل النافذة وافتحها تاني.', 'err'); return; }
@@ -5225,7 +5263,9 @@
       const typedCode = modalDiscountInput ? modalDiscountInput.value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 24) : '';
       // كود مكتوب ومش متأكد منه: بنتحقق منه الأول قبل ما الطلب يتبعت
       if (!isSellMode && typedCode && !(sgCoupon.valid && sgCoupon.code === typedCode)) {
-        showToast('بنتأكد من كود الخصم... اضغط «اطلب الآن» تاني بعد ثانية.');
+        showToast((sgAcc.checked && !sgAcc.logged)
+          ? 'كود الخصم للمسجلين بس — اعمل حساب على الموقع الأول.'
+          : 'بنتأكد من كود الخصم... اضغط «اطلب الآن» تاني بعد ثانية.');
         try { sgCouponApply(); } catch (e) {}
         return;
       }
