@@ -216,6 +216,14 @@
     <p class="text-[13px] font-normal text-slate-400 mt-4 text-center" dir="ltr">Designed &amp; developed by Sohail</p>
   </main>
 
+  <!-- زرار الدعم: ثابت تحت في صفحة الطلب، بيفتح بوت الدعم برقم الطلب جاهز -->
+  <div id="sgSupportBar" hidden class="fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-2" style="background:linear-gradient(180deg,rgba(9,10,15,0),rgba(9,10,15,.92) 45%)">
+    <a id="sgSupportLink" href="https://t.me/SGSTORESupport_bot" target="_blank" rel="noopener noreferrer"
+       class="flex items-center justify-center gap-2 w-full max-w-2xl mx-auto rounded-2xl bg-sky-500 hover:bg-sky-400 text-obsidian px-4 py-3.5 text-sm font-black shadow-lg transition">
+      💬 في مشكلة في طلبك؟ كلّم الدعم
+    </a>
+  </div>
+
   <script>
     const SG_BOT_API = 'https://sg-store-relay.sgstore.workers.dev';
     const SG_REVIEWS_TG = { enabled: true, kind: 'review' };
@@ -269,6 +277,16 @@
 
       if (!/^[0-9A-Z]{6}$/.test(id)) { show(sNotFound); idText.textContent = '—'; return; }
       idText.textContent = id;
+
+      // زرار الدعم الثابت: بيفتح البوت برقم الطلب جاهز (نفس طريقة لينك التنبيه)
+      (function () {
+        var bar = document.getElementById('sgSupportBar');
+        var lnk = document.getElementById('sgSupportLink');
+        if (!bar || !lnk) return;
+        lnk.href = 'https://t.me/SGSTORESupport_bot?start=' + encodeURIComponent(id);
+        bar.hidden = false;
+        document.body.style.paddingBottom = '92px';
+      })();
 
       let timer = null;
       let stopped = false;
