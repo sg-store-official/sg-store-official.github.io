@@ -12,7 +12,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="alternate" hreflang="ar" href="https://sg-store-official.github.io/" />
   <link rel="alternate" hreflang="en" href="https://sg-store-official.github.io/en/" />
-  <meta name="sg-build" content="2027-01-02.60" />
+  <meta name="sg-build" content="2027-01-02.61" />
 
   <!-- ================================================================
        SG STORE — إعدادات حدث هدايا الشراء (PUBG Mobile Purchase Gifts)
@@ -5147,10 +5147,12 @@
             sgCoupon.retryFor = price;
             if (input) input.value = sgCoupon.code;
             sgCouponPaidUI(sgCoupon.paid);
-            var namePart = sgCoupon.name ? (' — ' + sgCoupon.name) : '';
-            if (sgCoupon.paid) sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + ' — مدفوع خلاص، مش محتاج تحويل ولا صورة.', 'ok');
-            else if (sgCoupon.discount > 0) sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + ' — خصم ' + sgNum(sgCoupon.discount) + ' ج', 'ok');
-            else sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + namePart + '.', 'ok');
+            if (sgCoupon.paid) {
+              sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال — مدفوع خلاص، مش محتاج تحويل ولا صورة.', 'ok');
+            } else {
+              var cpnTail = sgCoupon.name ? (' — ' + sgCoupon.name) : (sgCoupon.discount > 0 ? (' — خصم ' + sgNum(sgCoupon.discount) + ' ج') : '');
+              sgCouponMsg('✅ كود ' + sgCoupon.code + ' شغال' + cpnTail + '.', 'ok');
+            }
             try { sgPtsPaint(); } catch (e) {}
           } else {
             var reason = String(j.reason || '');
